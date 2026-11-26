@@ -1,0 +1,118 @@
+{
+  "schema_version": "argus.cert_lstm_score_protocol.v1",
+  "population": "CERT r4.2 original primary train; only the calibration role of each fixed S4 L0 fold",
+  "model_seed": 42,
+  "hidden_size": 32,
+  "sequence_length": 5,
+  "channels": 75,
+  "batch_size": 128,
+  "checkpoint_selection": "historical; weights frozen",
+  "packages": {
+    "torch": "2.12.0",
+    "numpy": "2.4.4",
+    "scikit-learn": "1.8.0"
+  },
+  "bindings": [
+    {
+      "fold": 1,
+      "job": "L1_L0_seed42",
+      "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/9d3accb153b56f8c2ce9991cab9f38eda41d4127061ab95e25157624f557ebf6/cert_operating_candidate_679e1e425703479f8d70ab9dda491e6a",
+      "manifest_sha256": "151105ac2ae3a51b378a273e612068571d9c2354a21434613f63c6c848d90faa",
+      "files": {
+        "model.pt": "f857a224cdd870d19b2444f86d56c44aa8075a07b20e53330bb0722beea7f75f",
+        "feature_state.json": "490a3db0cb01bcc67a2cdee9b892dd0d52492030da6a90572db530cbe361426b",
+        "contract.json": "4e209362acae0da71da80fe236e9e0ad16e33843a68383f84aed335d8b63c82d",
+        "config.json": "ac511304c49fe383949df977be164e8be97379ff8385d5c7f7f238303c34924a",
+        "operating_points.json": "2304a63ee673b390cec3dc2b7ece918cdd64775ef24fa7340b71545a22a1abaa",
+        "predictions_calibration.npz": "6374e5c584d45859d03b24aca024dfdcfb5c270449e481af9860e5ec3cc14515",
+        "validation_inputs.npz": "c0225dea084b44a60d6dc5aae7af77c72c2be4c8346c83a946d4f2f33acf8c84"
+      },
+      "windows": 26322,
+      "positives": 77
+    },
+    {
+      "fold": 2,
+      "job": "L2_L0_seed42",
+      "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/2081ad5e091fedc4f4078352b70ea1491d21c9aeab374c7fa43ae442b9d45cc8/cert_operating_candidate_497cccfc791d4cfba66937d8a0fec76e",
+      "manifest_sha256": "bca3c929a0f5e33b6f4e5ee1affb2f4a73eac5697e8423b04bb258e90fcd5804",
+      "files": {
+        "model.pt": "e41744a802d25cc299480f549e778075480c896b28a2a1b3f09bc0f864faa811",
+        "feature_state.json": "826a0b2b89eee4b1408612dd1725be8d8227387c461f7d6c30d75ce401fc0928",
+        "contract.json": "b5bdf888b55ab9a44e2a4939b2814a0e7369bbf819b24be9c076547db6873fc8",
+        "config.json": "ac511304c49fe383949df977be164e8be97379ff8385d5c7f7f238303c34924a",
+        "operating_points.json": "5e141ca2b422f3954669f9128d9730f9450f5ce5a703f17f6c142eabb4058313",
+        "predictions_calibration.npz": "cb5b4e988d23b929485d9d0fd73e6a1e2360e0ae5298ec5bf221e4adc0caa283",
+        "validation_inputs.npz": "6c0ad61d32991e85e9cf84b78adc4d18b0ba673f26b92ed27678c38ce710f14a"
+      },
+      "windows": 26178,
+      "positives": 91
+    },
+    {
+      "fold": 3,
+      "job": "L3_L0_seed42",
+      "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/d6b6d070977bf0a7b424fe97f51c7c6adc284ca3b9ae889d72bfa1b887ddf89b/cert_operating_candidate_53abb0da62ea494983b727bf7fc40d01",
+      "manifest_sha256": "40032246fac645bb3f37f34d9bf95703975467758e39cd40f4764bf952d5104b",
+      "files": {
+        "model.pt": "66ce2c060bca6f8f981ab3ec39cd77d142506452209db27dbf56a1fdcf16ad4c",
+        "feature_state.json": "e3c2f43fee38075e71dc635391d1541a2ff0061e7853f8fbdcb39060ed3924a0",
+        "contract.json": "6d22e8475d24d0d7d53bd8755af87299c6a91e9831884f073e81dcaef3462997",
+        "config.json": "ac511304c49fe383949df977be164e8be97379ff8385d5c7f7f238303c34924a",
+        "operating_points.json": "2473bcc17c37a6d616ff87366ad1280ee3597812aac07ee0fef3b29b6c36ca79",
+        "predictions_calibration.npz": "710f4c221a6f0a0242744e4acd88c0376580e367b9194688de92d65c68602566",
+        "validation_inputs.npz": "d88b3e0d11b2c58f06560a135a92450f18aa7903c36383fc35b0d4c6e52f0dc8"
+      },
+      "windows": 26220,
+      "positives": 92
+    }
+  ],
+  "sources": {
+    "src/inference.py": "d6c3ed19cd5e3f1c35c2623a37331d4abfe677c1a63fff909568e2cd6afe9431",
+    "src/cert_model_variants.py": "d59bca94520abaa4c0ec4157e5f2da8b8d6558d83335a84c325232a58ebc7f2e",
+    "src/cert_operating_point.py": "2e49e0a4163cd8c556d3af008a4bfacf1454b6224b7972f9cb2482002ca77fc4",
+    "src/cert_references.py": "504c180966559849435b206990bceedda7b02d0ef1b869cf0859689f09fb3f0a"
+  },
+  "hypothesis": "Excluding five history-availability terms from endpoint MSE improves ranking and attainable recall at FP1 on calibration.",
+  "scores": {
+    "A": "torch float32 mean of 75 squared endpoint residuals in original schema order",
+    "B": "torch float32 mean of 70 squared endpoint residuals in original schema order after excluding the named five",
+    "excluded_from_B_only": [
+      "cold_start",
+      "history_missing",
+      "prior7_events_log1p",
+      "prior30_events_log1p",
+      "prior30_days_log1p"
+    ]
+  },
+  "fidelity": "All A scores must equal saved calibration scores elementwise. Apply saved FP1 threshold with >= and match every saved FP1 flag before calibrating B. Stop on any mismatch.",
+  "diagnostic": "Per fold and class: sum of squared endpoint errors over five channels divided by sum over all 75 across the same rows, float64 accumulation; zero denominator is null.",
+  "operating_point": {
+    "A": "reuse sealed fp1_per_1000",
+    "B": "calibration only, all distinct scores plus finite reject-all; >=; maximize TP subject to FP <= floor(background/1000), then minimize FP then maximize threshold; retain ineligible threshold if recall < 0.5"
+  },
+  "gate": {
+    "requires_all_three_complete": true,
+    "more_folds_with_eligible_FP1": "B > A",
+    "minimum_recall": "B >= A",
+    "arithmetic_mean_fold_average_precision": "B > A",
+    "pass_action": "propose a separately registered group-separated validation",
+    "otherwise": "close this alternative; preserve results",
+    "undefined_required_metric_or_failed_job": "incomplete; no progression"
+  },
+  "budget": {
+    "registration_model_calls": 0,
+    "registration_calibrations": 0,
+    "model_fits": 0,
+    "preprocessing_fits": 0,
+    "future_full_fold_reconstructions": 3,
+    "new_thresholds": 3,
+    "workers": 1,
+    "cpu_threads": 1,
+    "wall_minutes": 60,
+    "max_peak_rss_gib": 8,
+    "retries": 0
+  },
+  "outputs": [
+    "all fold class counts, prevalence, threshold, eligible flag, TP FP FN TN, precision recall F1, FP/1000, average precision, five-channel share by class, elapsed time and peak RSS",
+    "retain failures and undefined metrics; no pooled AP or independent confirmation"
+  ]
+}
