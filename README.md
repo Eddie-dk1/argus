@@ -17,9 +17,9 @@ These figures come from three previously used development folds with model seed 
 
 ## Project status
 
-S3 delivered frozen inference and replay. S4 completed the baseline investigations and bounded model comparisons. S6.3 completed the personal-history and group-weight experiment. **Next is S6.4**, a paired analysis of which errors changed, how false alarms are distributed across accounts, and how much the gains vary across groups.
+S3 delivered frozen inference and replay. S4 completed the baseline investigations and bounded model comparisons. S6.3 completed the personal-history and group-weight experiment. [S6.4 paired analysis](docs/s6-paired-assessment.md) and the [RF experiment](docs/s6-rf-experiment.md) are complete. The [Isolation Forest comparison](docs/s6-if-experiment.md) stopped after all nine internal pairs. Neither variant reached the operating target on any rotation.
 
-The synthetic benchmark covers random forest, isolation forest and an LSTM autoencoder. Spectra Lab UI and evaluation on CICIDS2017 and CSE-CIC-IDS2018 remain planned. The published v0.2.0 release documents the historical synthetic reference.
+The synthetic benchmark covers random forest, isolation forest and an LSTM autoencoder. Spectra Lab has a [local frozen run and profile viewer](docs/s5-frozen-overview.md). The [CICIDS2017 model comparison and frozen Friday evaluation](docs/s8-cicids2017-comparison.md) found low Friday recall for the Thursday-selected HGB. CSE-CIC-IDS2018 intake is next. The published v0.2.0 release documents the historical synthetic reference.
 
 ## Setup
 
@@ -87,6 +87,20 @@ See [inference](docs/s3-frozen-inference.md),
 [diagnosis](docs/s3-frozen-diagnostics.md) and
 [scenario protocol](docs/s3-synthetic-scenarios.md).
 
+## Live experiment progress
+
+```bash
+python3 tools/cert_quality_progress.py --study "$QUALITY_STUDY" --cycle B
+```
+
+Open the printed localhost address in a Codex browser panel. The light observer
+refreshes every four seconds: completed/failed/reused attempts, current model,
+phase, session time and recent primary-profile metrics. Inner and outer checks
+are labeled separately. It reads ledger metadata only, serves no dataset or
+weights, and does not start training or change selection/budgets. Cycle A is
+also supported. Active time is a wall-clock estimate; finalized time comes
+from the recorded session. Missing executor evidence stays explicitly unfinished.
+
 ## Historical synthetic reference
 
 The complete legacy reproduction command is:
@@ -129,13 +143,14 @@ metrics. Source data, checkpoints, thresholds and state remain authoritative.
 
 ## Project scope and documentation
 
-Argus is a research prototype. Spectra Lab is the planned single research
-workspace; EventLens is its historical investigation name. There is no shipped
-web UI, live collector or production SIEM integration.
+Argus is a research prototype. Spectra Lab is the local research workspace. Its run overview links false alarms and missed detections to [saved window-level decisions](docs/s5-frozen-errors.md). EventLens is its historical investigation name. Live collection and production SIEM integration are outside the current implementation.
 
 - [Permanent repository rules](AGENTS.md) and [contributing](CONTRIBUTING.md)
+- [Comprehensive S1–S4 report and remaining work](docs/s1-s4-comprehensive-report.md)
 - [Architecture](docs/architecture.md), [roadmap](docs/roadmap.md)
-- [Next S4 quality plan](docs/s4-model-quality-plan.md)
+- [Completed S4 quality plan](docs/s4-model-quality-plan.md)
+- [S4 quality synthesis and fixed-case review](docs/s4-quality-synthesis.md)
+- [Next bounded quality protocol](docs/s6-personal-context-plan.md)
 - [Dataset research](docs/datasets.md), [feature contracts](docs/features.md)
 - [Spectra implementation plan](docs/spectra-lab-implementation-plan.md)
 - [Design requirements](docs/design.md), [literature](docs/literature-review.md)
