@@ -15,7 +15,7 @@ CPU_THREAD_VARIABLES = ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THRE
 
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(description=__doc__)
-    result.add_argument('--root', type=Path, required=True, help='Existing output root; every command creates a new UUID directory')
+    result.add_argument('--root', type=Path, required=True, help='Existing output root; artifacts are isolated and study resume is explicit')
     commands = result.add_subparsers(dest='command', required=True)
     for name in ('inspect', 'replay', 'scenario'):
         command = commands.add_parser(name)
@@ -38,14 +38,65 @@ def parser() -> argparse.ArgumentParser:
     command.add_argument('--model-variants', type=Path, required=True)
     command.add_argument('--operating-points', type=Path, required=True)
     command.add_argument('--config', type=Path, default=PROJECT / 'configs/s3_frozen_diagnostics_v1.json')
+    for name in ('investigate', 'references'):
+        command = commands.add_parser(name, help='Run the fixed CERT diagnostic protocol or view its sealed artifact')
+        source = command.add_mutually_exclusive_group(required=True)
+        source.add_argument('--artifact', type=Path, help='View existing sealed evidence without replay')
+        source.add_argument('--processed', type=Path, help='CERT processed source root for a new fixed diagnostic run')
+        command.add_argument('--expected-manifest')
+        command.add_argument('--config', type=Path)
+        if name == 'investigate':
+            command.add_argument('--raw-root', type=Path)
+        else:
+            command.add_argument('--investigation', type=Path)
+    command = commands.add_parser('quality-study', help='Plan, inspect or explicitly execute the bounded S4 study')
+    command.add_argument('--action', choices=('plan', 'status', 'run'), default='plan')
+    command.add_argument('--processed', type=Path)
+    command.add_argument('--plan', type=Path)
+    command.add_argument('--study', type=Path)
+    command.add_argument('--cycle', choices=('A', 'B'))
+    command.add_argument('--config', type=Path, default=PROJECT / 'configs/cert_s4_comparison_engine_v1.json')
+    command = commands.add_parser('spectra', help='View saved run metadata and profiles on loopback')
+    command.add_argument('--run', type=Path, action='append', default=[],
+                         help='Registered candidate under --root; repeat for additional runs')
+    command.add_argument('--port', type=int, default=8765)
     return result
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
+    if args.command == 'spectra':
+        from serve_spectra import serve
+        serve(args.root, args.run, args.port)
+        return 0
     # Before importing numpy/sklearn/PyTorch, retain the original CPU replay settings.
     for name in CPU_THREAD_VARIABLES:
         os.environ[name] = '1'
+    if args.command in ('investigate', 'references'):
+        if args.artifact:
+            extra = args.raw_root if args.command == 'investigate' else args.investigation
+            if extra or args.config:
+                raise ValueError('A sealed artifact view does not take extraction/config arguments')
+            from cert_evidence_view import view
+            print(view(args.artifact, args.root, args.command, expected_manifest=args.expected_manifest))
+            return 0
+        if args.expected_manifest:
+            raise ValueError('--expected-manifest applies to --artifact views')
+        extra = args.raw_root if args.command == 'investigate' else args.investigation
+        if extra is None:
+            raise ValueError('New investigate needs --raw-root; new references needs --investigation')
+        script = 'run_cert_investigation.py' if args.command == 'investigate' else 'run_cert_references.py'
+        option = '--raw-root' if args.command == 'investigate' else '--investigation'
+        command = [sys.executable, str(PROJECT / 'src' / script), '--root', str(args.root), '--processed', str(args.processed), option, str(extra)]
+        if args.config:
+            command += ['--config', str(args.config)]
+        return subprocess.run(command, check=False).returncode
+    if args.command == 'quality-study':
+        command = [sys.executable, str(PROJECT / 'src/run_cert_quality_study.py'), '--root', str(args.root), '--action', args.action, '--config', str(args.config)]
+        for key in ('processed', 'plan', 'study', 'cycle'):
+            if getattr(args, key) is not None:
+                command += ['--'+key, str(getattr(args, key))]
+        return subprocess.run(command, check=False).returncode
     if args.command == 'diagnose':
         # Keep the established test-access/write audit guard in its own process.
         return subprocess.run([sys.executable, str(PROJECT / 'src/run_frozen_diagnostics.py'),

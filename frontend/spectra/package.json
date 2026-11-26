@@ -1,0 +1,14 @@
+{
+  "name": "argus-spectra",
+  "private": true,
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "vite": "7.3.7"
+  }
+}

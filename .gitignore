@@ -33,6 +33,7 @@ docs/*stage_*.md
 *.docx
 *.pdf
 *.html
+!tools/cert_quality_progress.html
 src/build_practice_*.py
 src/build_stage*_report.py
 src/build_stage*_presentation.py
@@ -72,3 +73,7 @@ results/experiments/
 !results/plots/roc_auc_comparison.png
 !results/plots/roc_curve_autoencoder.png
 !results/plots/roc_curve_baseline.png
+
+/frontend/spectra/node_modules/
+/frontend/spectra/dist/
+!frontend/spectra/index.html
