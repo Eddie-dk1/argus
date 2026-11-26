@@ -122,9 +122,10 @@ data.
 
 ### Argus scope
 
-The first implementation will download only `MachineLearningCSV.zip`. Raw PCAPs
-will be added only if Argus later evaluates a new feature extractor. The loader
-will preserve source day/file metadata before concatenation.
+S8.1 uses the `MachineLearningCSV.zip` representation. The
+[intake report](s8-cicids2017-intake.md) records the acquisition source,
+archive identity, capture-day assignment and limits of flow-level provenance.
+PCAP acquisition is reserved for a separate feature-extraction question.
 
 Primary experiments will include:
 
@@ -136,14 +137,15 @@ Primary experiments will include:
 
 ### Acquisition checklist
 
-- [ ] Download `MachineLearningCSV.zip` from the official CIC page directly to
-  the external data root.
-- [ ] Record archive and extracted-file sizes and SHA-256 hashes.
-- [ ] Preserve the original daily CSV files as immutable raw inputs.
-- [ ] Normalize whitespace in column names and labels without overwriting raw
-  data.
-- [ ] Count duplicate rows, missing values, positive/negative infinity, constant
-  columns, repeated headers, and class distribution per source file.
+- [x] Identify the release and store a pinned mirror copy on the external SSD.
+  Byte equivalence to a publisher-supplied digest remains unverified.
+- [x] Record archive and member sizes, hashes and the original ordered header in
+  the [intake manifest](../results/cicids2017_intake_v1/manifest.json).
+- [x] Preserve the daily CSVs in the original ZIP and audit them in place.
+- [x] Count duplicates, cross-split overlaps, conflicting labels, numeric
+  issues, finite constants, repeated headers and class support.
+- [ ] Apply the registered normalization and exclusion rules during S8.3
+  preparation. The original headers and label bytes are preserved in S8.1.
 
 ### Known limitations and controls
 

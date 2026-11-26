@@ -1,0 +1,806 @@
+{
+  "rule_version": "cicids2017-ml-intake-v1",
+  "archive": "MachineLearningCSV.zip",
+  "archive_bytes": 235102953,
+  "archive_sha256": "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928",
+  "publisher": "https://www.unb.ca/cic/datasets/ids-2017.html",
+  "acquisition_url": "https://huggingface.co/datasets/bencorn/CICIDS2017/resolve/811c007f08d693a8a8b4226c197c138391806ce6/csvs/MachineLearningCSV.zip",
+  "columns_in_order": [
+    " Destination Port",
+    " Flow Duration",
+    " Total Fwd Packets",
+    " Total Backward Packets",
+    "Total Length of Fwd Packets",
+    " Total Length of Bwd Packets",
+    " Fwd Packet Length Max",
+    " Fwd Packet Length Min",
+    " Fwd Packet Length Mean",
+    " Fwd Packet Length Std",
+    "Bwd Packet Length Max",
+    " Bwd Packet Length Min",
+    " Bwd Packet Length Mean",
+    " Bwd Packet Length Std",
+    "Flow Bytes/s",
+    " Flow Packets/s",
+    " Flow IAT Mean",
+    " Flow IAT Std",
+    " Flow IAT Max",
+    " Flow IAT Min",
+    "Fwd IAT Total",
+    " Fwd IAT Mean",
+    " Fwd IAT Std",
+    " Fwd IAT Max",
+    " Fwd IAT Min",
+    "Bwd IAT Total",
+    " Bwd IAT Mean",
+    " Bwd IAT Std",
+    " Bwd IAT Max",
+    " Bwd IAT Min",
+    "Fwd PSH Flags",
+    " Bwd PSH Flags",
+    " Fwd URG Flags",
+    " Bwd URG Flags",
+    " Fwd Header Length",
+    " Bwd Header Length",
+    "Fwd Packets/s",
+    " Bwd Packets/s",
+    " Min Packet Length",
+    " Max Packet Length",
+    " Packet Length Mean",
+    " Packet Length Std",
+    " Packet Length Variance",
+    "FIN Flag Count",
+    " SYN Flag Count",
+    " RST Flag Count",
+    " PSH Flag Count",
+    " ACK Flag Count",
+    " URG Flag Count",
+    " CWE Flag Count",
+    " ECE Flag Count",
+    " Down/Up Ratio",
+    " Average Packet Size",
+    " Avg Fwd Segment Size",
+    " Avg Bwd Segment Size",
+    " Fwd Header Length",
+    "Fwd Avg Bytes/Bulk",
+    " Fwd Avg Packets/Bulk",
+    " Fwd Avg Bulk Rate",
+    " Bwd Avg Bytes/Bulk",
+    " Bwd Avg Packets/Bulk",
+    "Bwd Avg Bulk Rate",
+    "Subflow Fwd Packets",
+    " Subflow Fwd Bytes",
+    " Subflow Bwd Packets",
+    " Subflow Bwd Bytes",
+    "Init_Win_bytes_forward",
+    " Init_Win_bytes_backward",
+    " act_data_pkt_fwd",
+    " min_seg_size_forward",
+    "Active Mean",
+    " Active Std",
+    " Active Max",
+    " Active Min",
+    "Idle Mean",
+    " Idle Std",
+    " Idle Max",
+    " Idle Min",
+    " Label"
+  ],
+  "resolved_core": {
+    "flow_duration": " Flow Duration",
+    "total_fwd_packets": " Total Fwd Packets",
+    "total_backward_packets": " Total Backward Packets",
+    "flow_bytes_per_second": "Flow Bytes/s",
+    "flow_packets_per_second": " Flow Packets/s",
+    "label": " Label"
+  },
+  "duplicate_normalized_names": [
+    "fwd_header_length"
+  ],
+  "files": [
+    {
+      "member": "MachineLearningCVE/Monday-WorkingHours.pcap_ISCX.csv",
+      "day": "Monday",
+      "capture_date": "2017-07-03",
+      "split": "train",
+      "bytes": 176927918,
+      "rows_after_header": 529918,
+      "records_indexed": 529918,
+      "malformed_width": 0,
+      "repeated_header": 0,
+      "empty_label": 0,
+      "labels": {
+        "BENIGN": 529918
+      },
+      "cells_by_position": {
+        "missing": {
+          "15": 64
+        },
+        "nonnumeric": {},
+        "pos_inf": {
+          "15": 373,
+          "16": 437
+        },
+        "neg_inf": {},
+        "negative_out_of_domain": {
+          "2": 15,
+          "15": 9,
+          "16": 15,
+          "17": 15,
+          "19": 15,
+          "20": 512,
+          "35": 23,
+          "36": 17,
+          "56": 23,
+          "70": 23
+        },
+        "window_minus_one": {
+          "67": 224495,
+          "68": 299094
+        },
+        "invalid_port": {},
+        "noninteger_count": {},
+        "min_above_max": {},
+        "repeated_column_disagreement": {}
+      },
+      "rows_by_issue": {
+        "missing": 64,
+        "nonnumeric": 0,
+        "pos_inf": 437,
+        "neg_inf": 0,
+        "negative_out_of_domain": 535,
+        "window_minus_one": 299094,
+        "invalid_port": 0,
+        "noninteger_count": 0,
+        "min_above_max": 0,
+        "repeated_column_disagreement": 0,
+        "any_numeric_issue_excluding_window_minus_one": 972
+      },
+      "sha256": "852c4beb34eda186f32561fa79df7a0747e92e1a6535b01270820dd9ffe17f34",
+      "finite_constant_positions": {
+        "32": 0.0,
+        "33": 0.0,
+        "34": 0.0,
+        "50": 0.0,
+        "57": 0.0,
+        "58": 0.0,
+        "59": 0.0,
+        "60": 0.0,
+        "61": 0.0,
+        "62": 0.0
+      }
+    },
+    {
+      "member": "MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv",
+      "day": "Tuesday",
+      "capture_date": "2017-07-04",
+      "split": "train",
+      "bytes": 135078995,
+      "rows_after_header": 445909,
+      "records_indexed": 445909,
+      "malformed_width": 0,
+      "repeated_header": 0,
+      "empty_label": 0,
+      "labels": {
+        "BENIGN": 432074,
+        "FTP-Patator": 7938,
+        "SSH-Patator": 5897
+      },
+      "cells_by_position": {
+        "missing": {
+          "15": 201
+        },
+        "nonnumeric": {},
+        "pos_inf": {
+          "15": 63,
+          "16": 264
+        },
+        "neg_inf": {},
+        "negative_out_of_domain": {
+          "20": 505,
+          "35": 11,
+          "36": 5,
+          "56": 11,
+          "70": 11,
+          "2": 17,
+          "16": 17,
+          "17": 17,
+          "19": 17
+        },
+        "window_minus_one": {
+          "67": 200128,
+          "68": 256599
+        },
+        "invalid_port": {},
+        "noninteger_count": {},
+        "min_above_max": {},
+        "repeated_column_disagreement": {}
+      },
+      "rows_by_issue": {
+        "missing": 201,
+        "nonnumeric": 0,
+        "pos_inf": 264,
+        "neg_inf": 0,
+        "negative_out_of_domain": 516,
+        "window_minus_one": 256599,
+        "invalid_port": 0,
+        "noninteger_count": 0,
+        "min_above_max": 0,
+        "repeated_column_disagreement": 0,
+        "any_numeric_issue_excluding_window_minus_one": 779
+      },
+      "sha256": "52b8692ae8c7d2ed04671fe2b98335693c0a92c7ab157d8c8b534d6523080851",
+      "finite_constant_positions": {
+        "32": 0.0,
+        "33": 0.0,
+        "34": 0.0,
+        "50": 0.0,
+        "57": 0.0,
+        "58": 0.0,
+        "59": 0.0,
+        "60": 0.0,
+        "61": 0.0,
+        "62": 0.0
+      }
+    },
+    {
+      "member": "MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv",
+      "day": "Wednesday",
+      "capture_date": "2017-07-05",
+      "split": "train",
+      "bytes": 225166395,
+      "rows_after_header": 692703,
+      "records_indexed": 692703,
+      "malformed_width": 0,
+      "repeated_header": 0,
+      "empty_label": 0,
+      "labels": {
+        "BENIGN": 440031,
+        "DoS slowloris": 5796,
+        "DoS Slowhttptest": 5499,
+        "DoS Hulk": 231073,
+        "DoS GoldenEye": 10293,
+        "Heartbleed": 11
+      },
+      "cells_by_position": {
+        "missing": {
+          "15": 1008
+        },
+        "nonnumeric": {},
+        "pos_inf": {
+          "15": 289,
+          "16": 1297
+        },
+        "neg_inf": {},
+        "negative_out_of_domain": {
+          "2": 21,
+          "15": 16,
+          "16": 21,
+          "17": 21,
+          "19": 21,
+          "20": 749,
+          "25": 11,
+          "35": 1,
+          "56": 1,
+          "70": 1
+        },
+        "window_minus_one": {
+          "67": 203253,
+          "68": 335475
+        },
+        "invalid_port": {},
+        "noninteger_count": {},
+        "min_above_max": {},
+        "repeated_column_disagreement": {}
+      },
+      "rows_by_issue": {
+        "missing": 1008,
+        "nonnumeric": 0,
+        "pos_inf": 1297,
+        "neg_inf": 0,
+        "negative_out_of_domain": 750,
+        "window_minus_one": 335475,
+        "invalid_port": 0,
+        "noninteger_count": 0,
+        "min_above_max": 0,
+        "repeated_column_disagreement": 0,
+        "any_numeric_issue_excluding_window_minus_one": 2047
+      },
+      "sha256": "893c27dc968bf7a8adef1689f90be55ca4a4dc3088fb63d6ff247ac56856df2a",
+      "finite_constant_positions": {
+        "32": 0.0,
+        "33": 0.0,
+        "34": 0.0,
+        "50": 0.0,
+        "57": 0.0,
+        "58": 0.0,
+        "59": 0.0,
+        "60": 0.0,
+        "61": 0.0,
+        "62": 0.0
+      }
+    },
+    {
+      "member": "MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "day": "Thursday",
+      "capture_date": "2017-07-06",
+      "split": "validation",
+      "bytes": 83102436,
+      "rows_after_header": 288602,
+      "records_indexed": 288602,
+      "malformed_width": 0,
+      "repeated_header": 0,
+      "empty_label": 0,
+      "labels": {
+        "BENIGN": 288566,
+        "Infiltration": 36
+      },
+      "cells_by_position": {
+        "missing": {
+          "15": 18
+        },
+        "nonnumeric": {},
+        "pos_inf": {
+          "15": 189,
+          "16": 207
+        },
+        "neg_inf": {},
+        "negative_out_of_domain": {
+          "2": 4,
+          "15": 4,
+          "16": 4,
+          "17": 4,
+          "19": 4,
+          "20": 353
+        },
+        "window_minus_one": {
+          "67": 102433,
+          "68": 164351
+        },
+        "invalid_port": {},
+        "noninteger_count": {},
+        "min_above_max": {},
+        "repeated_column_disagreement": {}
+      },
+      "rows_by_issue": {
+        "missing": 18,
+        "nonnumeric": 0,
+        "pos_inf": 207,
+        "neg_inf": 0,
+        "negative_out_of_domain": 353,
+        "window_minus_one": 164351,
+        "invalid_port": 0,
+        "noninteger_count": 0,
+        "min_above_max": 0,
+        "repeated_column_disagreement": 0,
+        "any_numeric_issue_excluding_window_minus_one": 560
+      },
+      "sha256": "6bcda3857c2504676034e3ea57762d38393cc734cb377a726bd5cb153961b1b5",
+      "finite_constant_positions": {
+        "32": 0.0,
+        "34": 0.0,
+        "57": 0.0,
+        "58": 0.0,
+        "59": 0.0,
+        "60": 0.0,
+        "61": 0.0,
+        "62": 0.0
+      }
+    },
+    {
+      "member": "MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "day": "Thursday",
+      "capture_date": "2017-07-06",
+      "split": "validation",
+      "bytes": 52023263,
+      "rows_after_header": 170366,
+      "records_indexed": 170366,
+      "malformed_width": 0,
+      "repeated_header": 0,
+      "empty_label": 0,
+      "labels": {
+        "BENIGN": 168186,
+        "Web Attack \u00ef\u00bf\u00bd Brute Force": 1507,
+        "Web Attack \u00ef\u00bf\u00bd XSS": 652,
+        "Web Attack \u00ef\u00bf\u00bd Sql Injection": 21
+      },
+      "cells_by_position": {
+        "missing": {
+          "15": 20
+        },
+        "nonnumeric": {},
+        "pos_inf": {
+          "15": 115,
+          "16": 135
+        },
+        "neg_inf": {},
+        "negative_out_of_domain": {
+          "20": 263,
+          "2": 11,
+          "15": 10,
+          "16": 11,
+          "17": 11,
+          "19": 11
+        },
+        "window_minus_one": {
+          "67": 81911,
+          "68": 102373
+        },
+        "invalid_port": {},
+        "noninteger_count": {},
+        "min_above_max": {},
+        "repeated_column_disagreement": {}
+      },
+      "rows_by_issue": {
+        "missing": 20,
+        "nonnumeric": 0,
+        "pos_inf": 135,
+        "neg_inf": 0,
+        "negative_out_of_domain": 263,
+        "window_minus_one": 102373,
+        "invalid_port": 0,
+        "noninteger_count": 0,
+        "min_above_max": 0,
+        "repeated_column_disagreement": 0,
+        "any_numeric_issue_excluding_window_minus_one": 398
+      },
+      "sha256": "d67066211fb1689c78406f1506f4c44704ecb92088353d5c96d96d6474eb819d",
+      "finite_constant_positions": {
+        "32": 0.0,
+        "33": 0.0,
+        "34": 0.0,
+        "50": 0.0,
+        "57": 0.0,
+        "58": 0.0,
+        "59": 0.0,
+        "60": 0.0,
+        "61": 0.0,
+        "62": 0.0
+      }
+    },
+    {
+      "member": "MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "day": "Friday",
+      "capture_date": "2017-07-07",
+      "split": "test",
+      "bytes": 77123859,
+      "rows_after_header": 225745,
+      "records_indexed": 225745,
+      "malformed_width": 0,
+      "repeated_header": 0,
+      "empty_label": 0,
+      "labels": {
+        "BENIGN": 97718,
+        "DDoS": 128027
+      },
+      "cells_by_position": {
+        "missing": {
+          "15": 4
+        },
+        "nonnumeric": {},
+        "pos_inf": {
+          "15": 30,
+          "16": 34
+        },
+        "neg_inf": {},
+        "negative_out_of_domain": {
+          "20": 108,
+          "25": 6,
+          "2": 2,
+          "15": 2,
+          "16": 2,
+          "17": 2,
+          "19": 2
+        },
+        "window_minus_one": {
+          "67": 32925,
+          "68": 88299
+        },
+        "invalid_port": {},
+        "noninteger_count": {},
+        "min_above_max": {},
+        "repeated_column_disagreement": {}
+      },
+      "rows_by_issue": {
+        "missing": 4,
+        "nonnumeric": 0,
+        "pos_inf": 34,
+        "neg_inf": 0,
+        "negative_out_of_domain": 108,
+        "window_minus_one": 88299,
+        "invalid_port": 0,
+        "noninteger_count": 0,
+        "min_above_max": 0,
+        "repeated_column_disagreement": 0,
+        "any_numeric_issue_excluding_window_minus_one": 142
+      },
+      "sha256": "6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee",
+      "finite_constant_positions": {
+        "32": 0.0,
+        "33": 0.0,
+        "34": 0.0,
+        "50": 0.0,
+        "57": 0.0,
+        "58": 0.0,
+        "59": 0.0,
+        "60": 0.0,
+        "61": 0.0,
+        "62": 0.0
+      }
+    },
+    {
+      "member": "MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "day": "Friday",
+      "capture_date": "2017-07-07",
+      "split": "test",
+      "bytes": 76906168,
+      "rows_after_header": 286467,
+      "records_indexed": 286467,
+      "malformed_width": 0,
+      "repeated_header": 0,
+      "empty_label": 0,
+      "labels": {
+        "BENIGN": 127537,
+        "PortScan": 158930
+      },
+      "cells_by_position": {
+        "missing": {
+          "15": 15
+        },
+        "nonnumeric": {},
+        "pos_inf": {
+          "15": 356,
+          "16": 371
+        },
+        "neg_inf": {},
+        "negative_out_of_domain": {
+          "20": 176,
+          "2": 36,
+          "15": 36,
+          "16": 36,
+          "17": 36,
+          "19": 36
+        },
+        "window_minus_one": {
+          "67": 60210,
+          "68": 76942
+        },
+        "invalid_port": {},
+        "noninteger_count": {},
+        "min_above_max": {},
+        "repeated_column_disagreement": {}
+      },
+      "rows_by_issue": {
+        "missing": 15,
+        "nonnumeric": 0,
+        "pos_inf": 371,
+        "neg_inf": 0,
+        "negative_out_of_domain": 176,
+        "window_minus_one": 76942,
+        "invalid_port": 0,
+        "noninteger_count": 0,
+        "min_above_max": 0,
+        "repeated_column_disagreement": 0,
+        "any_numeric_issue_excluding_window_minus_one": 547
+      },
+      "sha256": "ca1824c51bfbb7b3c72290a11be04366ba8815878c6a1cc5c44cb1cee269e99b",
+      "finite_constant_positions": {
+        "32": 0.0,
+        "33": 0.0,
+        "34": 0.0,
+        "50": 0.0,
+        "57": 0.0,
+        "58": 0.0,
+        "59": 0.0,
+        "60": 0.0,
+        "61": 0.0,
+        "62": 0.0
+      }
+    },
+    {
+      "member": "MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "day": "Friday",
+      "capture_date": "2017-07-07",
+      "split": "test",
+      "bytes": 58316725,
+      "rows_after_header": 191033,
+      "records_indexed": 191033,
+      "malformed_width": 0,
+      "repeated_header": 0,
+      "empty_label": 0,
+      "labels": {
+        "BENIGN": 189067,
+        "Bot": 1966
+      },
+      "cells_by_position": {
+        "missing": {
+          "15": 28
+        },
+        "nonnumeric": {},
+        "pos_inf": {
+          "15": 94,
+          "16": 122
+        },
+        "neg_inf": {},
+        "negative_out_of_domain": {
+          "2": 9,
+          "16": 9,
+          "17": 9,
+          "19": 9,
+          "20": 225,
+          "15": 8
+        },
+        "window_minus_one": {
+          "67": 95834,
+          "68": 118419
+        },
+        "invalid_port": {},
+        "noninteger_count": {},
+        "min_above_max": {},
+        "repeated_column_disagreement": {}
+      },
+      "rows_by_issue": {
+        "missing": 28,
+        "nonnumeric": 0,
+        "pos_inf": 122,
+        "neg_inf": 0,
+        "negative_out_of_domain": 225,
+        "window_minus_one": 118419,
+        "invalid_port": 0,
+        "noninteger_count": 0,
+        "min_above_max": 0,
+        "repeated_column_disagreement": 0,
+        "any_numeric_issue_excluding_window_minus_one": 347
+      },
+      "sha256": "53a41c24d570ea83b7ac55b2e94df94e7a8216aeb80a2af0246b6bc8bb543000",
+      "finite_constant_positions": {
+        "32": 0.0,
+        "33": 0.0,
+        "34": 0.0,
+        "50": 0.0,
+        "57": 0.0,
+        "58": 0.0,
+        "59": 0.0,
+        "60": 0.0,
+        "61": 0.0,
+        "62": 0.0
+      }
+    }
+  ],
+  "duplicates": {
+    "release": {
+      "exact_excess": 308381,
+      "exact_rows_in_duplicate_groups": 403550,
+      "cross_split_exact_rows": 126317,
+      "cross_split_vector_rows": 132348,
+      "conflicting_family_vector_rows": 7020,
+      "conflicting_binary_vector_rows": 7020,
+      "cross_split_exact_groups": 28024,
+      "cross_split_vector_groups": 28644,
+      "conflicting_family_vectors": 698,
+      "conflicting_binary_vectors": 698
+    },
+    "split_pairs": {
+      "train/validation": {
+        "vector_groups": 14531,
+        "exact_groups": 14490
+      },
+      "train/test": {
+        "vector_groups": 15250,
+        "exact_groups": 15233
+      },
+      "validation/test": {
+        "vector_groups": 10975,
+        "exact_groups": 10409
+      }
+    },
+    "days": {
+      "Monday": {
+        "exact_excess": 26935,
+        "exact_rows_in_duplicate_groups": 36873,
+        "cross_split_exact_rows": 2927,
+        "cross_split_vector_rows": 2927,
+        "conflicting_family_vector_rows": 3,
+        "conflicting_binary_vector_rows": 3
+      },
+      "Tuesday": {
+        "exact_excess": 24065,
+        "exact_rows_in_duplicate_groups": 32398,
+        "cross_split_exact_rows": 19555,
+        "cross_split_vector_rows": 19555,
+        "conflicting_family_vector_rows": 33,
+        "conflicting_binary_vector_rows": 33
+      },
+      "Wednesday": {
+        "exact_excess": 81909,
+        "exact_rows_in_duplicate_groups": 92644,
+        "cross_split_exact_rows": 33014,
+        "cross_split_vector_rows": 37358,
+        "conflicting_family_vector_rows": 5274,
+        "conflicting_binary_vector_rows": 5274
+      },
+      "Thursday": {
+        "exact_excess": 45761,
+        "exact_rows_in_duplicate_groups": 59349,
+        "cross_split_exact_rows": 35743,
+        "cross_split_vector_rows": 36357,
+        "conflicting_family_vector_rows": 629,
+        "conflicting_binary_vector_rows": 629
+      },
+      "Friday": {
+        "exact_excess": 87351,
+        "exact_rows_in_duplicate_groups": 129273,
+        "cross_split_exact_rows": 35078,
+        "cross_split_vector_rows": 36151,
+        "conflicting_family_vector_rows": 1081,
+        "conflicting_binary_vector_rows": 1081
+      }
+    },
+    "members": {
+      "MachineLearningCVE/Monday-WorkingHours.pcap_ISCX.csv": {
+        "exact_excess": 26935,
+        "exact_rows_in_duplicate_groups": 36873,
+        "cross_split_exact_rows": 2927,
+        "cross_split_vector_rows": 2927,
+        "conflicting_family_vector_rows": 3,
+        "conflicting_binary_vector_rows": 3
+      },
+      "MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv": {
+        "exact_excess": 24065,
+        "exact_rows_in_duplicate_groups": 32398,
+        "cross_split_exact_rows": 19555,
+        "cross_split_vector_rows": 19555,
+        "conflicting_family_vector_rows": 33,
+        "conflicting_binary_vector_rows": 33
+      },
+      "MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv": {
+        "exact_excess": 81909,
+        "exact_rows_in_duplicate_groups": 92644,
+        "cross_split_exact_rows": 33014,
+        "cross_split_vector_rows": 37358,
+        "conflicting_family_vector_rows": 5274,
+        "conflicting_binary_vector_rows": 5274
+      },
+      "MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": {
+        "exact_excess": 35630,
+        "exact_rows_in_duplicate_groups": 45044,
+        "cross_split_exact_rows": 20379,
+        "cross_split_vector_rows": 20986,
+        "conflicting_family_vector_rows": 620,
+        "conflicting_binary_vector_rows": 620
+      },
+      "MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": {
+        "exact_excess": 6066,
+        "exact_rows_in_duplicate_groups": 8841,
+        "cross_split_exact_rows": 15364,
+        "cross_split_vector_rows": 15371,
+        "conflicting_family_vector_rows": 9,
+        "conflicting_binary_vector_rows": 9
+      },
+      "MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": {
+        "exact_excess": 2633,
+        "exact_rows_in_duplicate_groups": 3940,
+        "cross_split_exact_rows": 6649,
+        "cross_split_vector_rows": 6657,
+        "conflicting_family_vector_rows": 11,
+        "conflicting_binary_vector_rows": 11
+      },
+      "MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": {
+        "exact_excess": 72353,
+        "exact_rows_in_duplicate_groups": 107704,
+        "cross_split_exact_rows": 11649,
+        "cross_split_vector_rows": 12705,
+        "conflicting_family_vector_rows": 1060,
+        "conflicting_binary_vector_rows": 1060
+      },
+      "MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv": {
+        "exact_excess": 6888,
+        "exact_rows_in_duplicate_groups": 10112,
+        "cross_split_exact_rows": 16780,
+        "cross_split_vector_rows": 16789,
+        "conflicting_family_vector_rows": 10,
+        "conflicting_binary_vector_rows": 10
+      }
+    }
+  }
+}

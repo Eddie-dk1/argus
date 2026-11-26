@@ -12,8 +12,10 @@ the post-SSD order. Planned Spectra paths below are not yet current behavior.
 If `ARGUS_DATA_ROOT` is not set, Argus uses the ignored `data/` directory in
 the repository. This default is suitable for the small synthetic scenario.
 
-For public datasets on macOS, first confirm the real mounted volume in Finder
-and inspect it. Replace the example name with the actual SSD mount:
+Download public datasets directly to the connected SSD. Keep download staging,
+large audit indexes, and extracted or processed copies on that volume as well.
+On macOS, first confirm the real mounted volume in Finder and inspect it.
+Replace the example name with the actual SSD mount:
 
 ```bash
 df -h "/Volumes/ArgusData"
