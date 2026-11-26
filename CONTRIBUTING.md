@@ -15,8 +15,22 @@ quality contribution: a new experiment, diagnosis, or preservation check.
 An API/UI change alone is not an improvement in detection quality.
 
 Current priority: the [seven-part S4 quality plan](docs/s4-model-quality-plan.md).
-It is approved but not executed. Its bounded experiments precede the Spectra
-UI work; implementation still follows one separately verified part per request.
+Its [step-1 protocol and controls](docs/s4-protocol-and-controls.md) are frozen;
+[step 2](docs/s4-error-investigation.md) verifies source-level errors and model
+disagreements; [step 3](docs/s4-normal-references.md) adds fit-only normal
+references and exact frozen LSTM residuals; [step 4](docs/s4-comparison-engine.md)
+implements context ratios, bounded comparison execution and the unified CLI.
+[Step 5](docs/s4-hgb-cycle-a.md) completed 69 HGB fits: primary FP1 reduced
+false alarms but regressed recall/F1; the separate legacy F1 profile improved
+without promotion. [Step 6](docs/s4-rf-lstm-cycle-b.md) completed 43 new RF/LSTM
+fits and 8 exact reuses; primary hypotheses were not supported. [Step 7](docs/s4-quality-synthesis.md)
+completed paired synthesis and reanalysis of the same90 cases. S4 is complete;
+active models/profiles remain unchanged. The next quality priority is the
+[declared S6 personal-context/group-weight protocol](docs/s6-personal-context-plan.md):
+[S6.1](docs/s6-fit-population-amendment.md) verified the training population against all 12 H0 controls. [S6.2](docs/s6-personal-runtime.md) sealed the versioned worker, 12 feature states and the empty ledger. [S6.3](docs/s6-factorial-experiment.md) used all 30 new fit attempts. [S6.4](docs/s6-paired-assessment.md) and the [RF comparison](docs/s6-rf-experiment.md) are complete. The [Isolation Forest experiment](docs/s6-if-experiment.md) stopped at its internal gate. The [LSTM-AE audit](docs/s6-lstm-residual-audit.md) verified residual coverage and identified the inputs for a frozen calibration replay.
+The success targets are prospective, not measured improvements.
+Bounded experiments precede the Spectra UI
+work; implementation follows one separately verified part per request.
 
 ## Before Changing an Experiment
 
@@ -60,11 +74,18 @@ HGB remains the CERT research candidate; RF/IF/LSTM remain comparisons. Change
 the active model only after a predeclared quality/stability/cost comparison.
 Sequence models require justified event ordering and exact window membership.
 
-The [three-part S3 plan](docs/s3-frozen-inference.md) proceeds one part per
-request, without new research fits or calibration. Tiny generated fixture
-models test functionality only. Snapshot the existing worktree before each
-part and save a report and independently applicable incremental patch; do not
-combine previous uncommitted work into a single commit.
+The [three-part S3 plan](docs/s3-frozen-inference.md) is complete, without new
+research fits or calibration. Tiny generated fixture models test functionality
+only. For every S4 part, snapshot the existing worktree before changes and
+save a report and independently applicable incremental patch; do not combine
+previous uncommitted work into a single commit.
+
+For subsequent long research runs, the owner prefers a light live progress
+view. Use the [read-only observer](tools/cert_quality_progress.py) against a
+supported study ledger, or a lightweight read-only stage view for analysis.
+Show real completed/failed/reused attempts and the
+current job; keep inner and outer results visibly separate. Do not invent epoch
+progress or let the observer fit, select thresholds, retry jobs or reset budgets.
 
 Read [`docs/experimental-protocol.md`](docs/experimental-protocol.md) before
 changing splits, features, thresholds, or metrics.
