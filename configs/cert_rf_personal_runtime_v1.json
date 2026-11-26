@@ -1,0 +1,12 @@
+{
+  "study": "rf_step2_7A7BA152-A018-42A5-BC15-2C1E51392456",
+  "sources": {
+    "src/run_cert_rf_personal.py": "d09cb98b467b4d4a1a7cae43ab11de9d2105753cbc8991a00148e3c994140da7",
+    "src/run_cert_s6.py": "ade2d0f824755d069bb50791cbaa5b94990d27d727d394b10f3ffefac6ef3e46",
+    "configs/cert_s6_runtime_v2.json": "0c0e93f778e71335f788c69deea29ea80818ea61411396bf66a0f71033c04407",
+    "docs/s6-rf-personal-comparison.md": "861f35c1540f8dd637d48d8e7a7789bad8c1649fba255b47422329f52841919f",
+    "configs/cert_s6_personal_context_v2.json": "2c6de3d7ac6e894ea5c07678fcba557fad6bf5c7a7356355620450a52632c251"
+  },
+  "plan": "d89d08c3c0b3e9813ba67783ab4aa4dfd8145466a3903344e8dd6cf21d81a353",
+  "ledger": "d9588479e801f8c47bace8fd31f94575f57ddc69639cb9d42690e96ceb08d9be"
+}
