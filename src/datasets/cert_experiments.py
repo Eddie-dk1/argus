@@ -152,6 +152,11 @@ def feature_values(frame, context_path, state, dependency_path=None, file_usb_de
     values = pd.concat([base_values(frame), history_values(frame, context_path, state, dependency_path)], axis=1)
     if state['policy'] in cert_file_usb.POLICIES:
         values = pd.concat([values, cert_file_usb.values(frame, state, file_usb_dependency_path)], axis=1)
+    if state.get('context_ratios'):
+        from datasets.cert_context import VARIANT, ratio_values
+        if state['context_ratios']['variant'] != VARIANT:
+            raise ValueError('Unsupported context feature variant')
+        values = pd.concat([values, ratio_values(frame)], axis=1)
     return values
 
 
@@ -192,6 +197,8 @@ def prepare_cert_frame(frame, context_path, daily_contract, config, days_path, r
     from utils import save_json
     frame = frame.reset_index(drop=True)
     policy = config['features']['history_policy']
+    if config['features'].get('context_variant'):
+        raise ValueError('Build context variant by augmenting its exact base preparation')
     if (config['scenario'] != 'cert_r4_2' or policy not in POLICIES
             or daily_contract['feature_set'] != FEATURE_SET or daily_contract['feature_columns'] != FEATURES):
         raise ValueError('Unsupported CERT preparation contract')
