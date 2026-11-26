@@ -1,0 +1,406 @@
+{
+  "schema": "argus.cert_s6_hgb_threshold_protocol.v1",
+  "registered": "2026-11-19",
+  "status": "registered",
+  "hypothesis": "Median leave-one-connected-group-out FP1 cutoff improves transfer at fixed H0 scores.",
+  "population": "CERT r4.2 original primary train; historical S4 five-active-day endpoints only; repeated inner roles",
+  "model": "H0 HGB rolling75",
+  "model_seed": 42,
+  "partition_seeds": [
+    343,
+    344,
+    345
+  ],
+  "additional_seeds": 0,
+  "group_source": {
+    "daily_id": "cert_days_2ccb63d841e14a84940cc01a16c1a9f2",
+    "manifest_sha256": "784b9271685251aecf2124955a4f1469263825cb12368220cb00d45d0bcb86e6",
+    "file": "account_split.json",
+    "sha256": "f63e4dbc2a30f89b97be68cdfcade0694071df2677d692c40224089395d35a24",
+    "lookup": "accounts[endpoint account_id].group; provenance only"
+  },
+  "sources": {
+    "configs/cert_s6_personal_context_v2.json": "2c6de3d7ac6e894ea5c07678fcba557fad6bf5c7a7356355620450a52632c251",
+    "configs/cert_s6_fit_bindings_v2.json": "20e30624bfa3c1327b57b40cfe13544ae0ab51ef785e0784e1fa43f37a6edd06",
+    "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/cycles/A/complete.json": "7ceac2e6a602ce45de421def4691311d87754ae06371679e8c4e91779a03c46d",
+    "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/cycles/A/summary.json": "7a54f814358f75765863f402cbd40ff7af9a5c2398834c85617bb296e0817609",
+    "src/cert_operating_point.py": "2e49e0a4163cd8c556d3af008a4bfacf1454b6224b7972f9cb2482002ca77fc4",
+    "src/utils.py": "3f94dbf5a6af2f0f65db5cb9b4dd3aaa958a12cb35dc4af0765fbca423b3a6dd",
+    "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/plan/inner/fold_1.json": "a840c85ef004377d03ef32a9a7f76ba10213e0d3b37cda78e269823c689fe4df",
+    "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/plan/folds/fold_1.json": "9ee21ca7bf1f5236c2ae75df67c0ac9766b6307bdea3fded1e2aa0629645e9de",
+    "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/plan/inner/fold_2.json": "86c7099ab2e30835c442b14e1edbaf262261dc88cff8be3ed764c5e5920ca3a9",
+    "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/plan/folds/fold_2.json": "13900fec6d9b2ed69cc3cdaccc48d813a12aae188fd298afb3a3bc9ee42e8544",
+    "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/plan/inner/fold_3.json": "36de314c4c9727e961611ab2ec0dccfa085da18ee7b923caf03a77c5489009c4",
+    "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/plan/folds/fold_3.json": "ece64c8c2eb325490f057e92e4c9d7ef19fdc51ef47c14b9d83b1c91b4f18ea4"
+  },
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "scikit-learn": "1.8.0"
+  },
+  "rotations": [
+    {
+      "job": "H1_H0_inner1",
+      "fit_parts": [
+        2,
+        3,
+        4
+      ],
+      "roles": {
+        "calibration": {
+          "part": 1,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/294dcbe37d65b1bee165eceecc953d5b6aa87e52417fca38afa5e782b49cdbb9/cert_operating_candidate_68479e288fda4889b44138e05dd43c1e",
+          "manifest_sha256": "ba81a2d264e7f52ee427b9b3389c86f1b4ffa5e8cd0b49de365ac1c6cc4432ee",
+          "predictions_sha256": "3110073a4ebdd682e6e49d2ce35b1116a4333fb02c6f355be651abd82d95001a",
+          "inputs_sha256": "9c0f8164b681dc46bbf2f859e9a5d1e7d28e9c21690c2e315ed1a95aef799f61",
+          "ordered_ids_sha256": "8cacbaff26ab025d5d50950385267df52071eda1c15e42f545f75eb591682cc4",
+          "ordered_groups_sha256": "23e196ca0ae03b210272db064f5c14f5cecff420ddc0232dc6515d3d204c5873",
+          "groups": 81,
+          "endpoints": 26205,
+          "positives": 83
+        },
+        "selection": {
+          "part": 0,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/294dcbe37d65b1bee165eceecc953d5b6aa87e52417fca38afa5e782b49cdbb9/cert_operating_assessment_dfb2f7dd933b491dbb8aba833520bcbc",
+          "manifest_sha256": "2d9535d66dc933b2ea3ffa2ae7ccaede8dee9350aca422cb98f59c5f1f61b271",
+          "predictions_sha256": "ed9a6a946beb7bea091a1391387db17f2efdc1d27c95b8a0ed139442e04574e2",
+          "inputs_sha256": "305e6437bcb316cc7f26a10bf9a92dafad0dc5bec2c12e28d80cb18713d54eb5",
+          "ordered_ids_sha256": "30575cc4f7b2fc40987201592a6eec89294d2aca141674d94699e79bb8e037ac",
+          "ordered_groups_sha256": "c82252959810c9b9b97c774d2457ac23bacfd5f403bd425c720f94baae78b9ff",
+          "groups": 79,
+          "endpoints": 26347,
+          "positives": 76
+        }
+      },
+      "model_sha256": "49a5da08e231b12b2c687e20a98bd233fd0eb2f8162536316c680e0858be1a3a",
+      "profile_sha256": "500985b3cd150e1dae379e4ab3e3011ac89a3cc79c3d7f98852b77d473db7f65",
+      "historical_threshold": 0.9265521263520435
+    },
+    {
+      "job": "H1_H0_inner2",
+      "fit_parts": [
+        0,
+        3,
+        4
+      ],
+      "roles": {
+        "calibration": {
+          "part": 2,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/b6958843c7cdadabf8b40621b61c875e541d0a2f42c355df07aa1207f826943b/cert_operating_candidate_319cd1e644014417a8bc2429bc62cdf8",
+          "manifest_sha256": "1169c943b4ca35976b8406379cb2f33bc76afed4dd412e5de101e3fb3c38dfee",
+          "predictions_sha256": "e85c48e8a27ec260a9a9522e190dc91bb72da359d9fb39a99fae5233f774e1cf",
+          "inputs_sha256": "ed602d6a1bdac70fc28ebb65a053a37ecbfb3a76c3a96809bfca61d18c7ba07d",
+          "ordered_ids_sha256": "f1ed5a22bbcd23a91f4d8bd2ff0e8c9076706b10e54e72679105a2c176cc94bc",
+          "ordered_groups_sha256": "a061ffb045919d02cf48961921a59fed9c752843854ec58bb20905ffd41da971",
+          "groups": 80,
+          "endpoints": 26198,
+          "positives": 93
+        },
+        "selection": {
+          "part": 1,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/b6958843c7cdadabf8b40621b61c875e541d0a2f42c355df07aa1207f826943b/cert_operating_assessment_6b49bc9d5a934469811291f2dc615fcc",
+          "manifest_sha256": "3499d287b4b552d856d26ff2ce25cdb22fd1ce562692aa2b3a1668c3fcbe6b92",
+          "predictions_sha256": "43e95bf487224f86ba3d3f887e77124f5b44013add14166d2b59298e8e363bbe",
+          "inputs_sha256": "e42af18f5af7d53881a649f38ae6c308c6293f10d62e89ddab2c6f6c20b2a798",
+          "ordered_ids_sha256": "8cacbaff26ab025d5d50950385267df52071eda1c15e42f545f75eb591682cc4",
+          "ordered_groups_sha256": "23e196ca0ae03b210272db064f5c14f5cecff420ddc0232dc6515d3d204c5873",
+          "groups": 81,
+          "endpoints": 26205,
+          "positives": 83
+        }
+      },
+      "model_sha256": "bdf0a0b7d0beaccbf4a5d7fbeffd76bd944e614e88433a513ab72a4f8bf4bf77",
+      "profile_sha256": "5554b8b383f2edafcb7529d00aa3934fa09a15ec7e0fe2810886765f15a50970",
+      "historical_threshold": 0.9625466341866602
+    },
+    {
+      "job": "H1_H0_inner3",
+      "fit_parts": [
+        0,
+        1,
+        4
+      ],
+      "roles": {
+        "calibration": {
+          "part": 3,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/4d9eb127ac38344f298f333c8c28e5bef6dc2a7f3f545dc7a34aa1e4c1c4a464/cert_operating_candidate_19985618932f4d8cab19e4ae32ceac84",
+          "manifest_sha256": "54de7605d7e32fbe2d76bb7d6541871a901e3c6876aa8b76861748672c7c2f2f",
+          "predictions_sha256": "04986a459256fae4bc136349b8544e12302fb6b48e7b416d48f1595d4c36c0b1",
+          "inputs_sha256": "47515034bc8645751f1059bc7e3d65049affa0b8f763d78b4436f53d2d4e9841",
+          "ordered_ids_sha256": "4125472392bb83ea621f22525b064a82e85ff5fa80130a3311c652959da194e2",
+          "ordered_groups_sha256": "eac32164befc22b2a6d323b75eccd4bcfe29cef1293b2c1fda62daab4431d52f",
+          "groups": 78,
+          "endpoints": 26245,
+          "positives": 97
+        },
+        "selection": {
+          "part": 2,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/4d9eb127ac38344f298f333c8c28e5bef6dc2a7f3f545dc7a34aa1e4c1c4a464/cert_operating_assessment_ff5c8cfc272b448db5ed6e201beddf7b",
+          "manifest_sha256": "25026becf17a8e9c1010c7cd407491b9120103167f107c1f46a1785d2250741c",
+          "predictions_sha256": "55d52ff7c8e1950ca1cbe3f79b7516c856abd01e4821f6d774850ea99c5f1b76",
+          "inputs_sha256": "5e59d21897e8d62db98016177a0556d63f0fbf77a80419563587d26f1d7319df",
+          "ordered_ids_sha256": "f1ed5a22bbcd23a91f4d8bd2ff0e8c9076706b10e54e72679105a2c176cc94bc",
+          "ordered_groups_sha256": "a061ffb045919d02cf48961921a59fed9c752843854ec58bb20905ffd41da971",
+          "groups": 80,
+          "endpoints": 26198,
+          "positives": 93
+        }
+      },
+      "model_sha256": "ced5326e4a65efbeb4414e642228489701694e4af3ed234aeec98b0582fb4eff",
+      "profile_sha256": "aacfc169b733104af131df5d33757cdb56eb74684a7783892b6b1f52abd94a3d",
+      "historical_threshold": 0.8415458687975022
+    },
+    {
+      "job": "H2_H0_inner1",
+      "fit_parts": [
+        2,
+        3,
+        4
+      ],
+      "roles": {
+        "calibration": {
+          "part": 1,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/e2fe87b8b978e4026b012b1e65d05c3c558824b491db5c50197eb3898cf34897/cert_operating_candidate_7003667387d64888a93f4ae2900142e4",
+          "manifest_sha256": "599820155c78e69a761ba29b2ec3ca1905f983e5c3b48850a0f5d66a8b7d53c0",
+          "predictions_sha256": "99e35b4fa17d17c2868a28d6eb89eaa52a32f516e4c73e441c162fd45a507caf",
+          "inputs_sha256": "ba728bd77ce6ad453daa1ad573e6e0220662b0421f749ba4ecfe58f74b5c284e",
+          "ordered_ids_sha256": "107caf7f0d327cc9a09ecfbd35f2bfb055554c9fa83be71032ef274161707955",
+          "ordered_groups_sha256": "6525fd516de0d4a9e16947a7ad0768f55b14e111d328dc48f44d4695fdbc1eab",
+          "groups": 79,
+          "endpoints": 26311,
+          "positives": 79
+        },
+        "selection": {
+          "part": 0,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/e2fe87b8b978e4026b012b1e65d05c3c558824b491db5c50197eb3898cf34897/cert_operating_assessment_c9c8adf8d3f0438b9f1bfcfd569b906d",
+          "manifest_sha256": "d7c3e9e3c765938c8ec4cd88d86e454bf9c15e70445cfec28a2099ff1b386360",
+          "predictions_sha256": "fbead37df3e2a3bdd77355acd0ecd2c36d6b6a3d6efaa56ace866155ce905a5c",
+          "inputs_sha256": "07b65430c6c0db6b4dd293a2302eb5d72bde93c18b1560ca2aa503a13ef4cdb6",
+          "ordered_ids_sha256": "45a5469c6d930dd13d234c1641e9073a0b09593cf34bb48a1ddce4ecf67a8874",
+          "ordered_groups_sha256": "901955b5ddf029e83bdd68ed6153e9e3a79a92a0b2f7b108fa4659a2f49deb4b",
+          "groups": 77,
+          "endpoints": 26178,
+          "positives": 91
+        }
+      },
+      "model_sha256": "19871d590861746e08a170e4ba65ea33d6688380ee782306d71f5d9f9e7ed3f1",
+      "profile_sha256": "634bf84e58a9983a1bc868fdefcaaeb60ad0994bc28bd30dedcdeb8b89501d4d",
+      "historical_threshold": 0.7283259218337069
+    },
+    {
+      "job": "H2_H0_inner2",
+      "fit_parts": [
+        0,
+        3,
+        4
+      ],
+      "roles": {
+        "calibration": {
+          "part": 2,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/ed045757d55e08caf22899f4f498923cb0e26fa5775105ff04d6cb6ba024911f/cert_operating_candidate_705ff32a90184215af3f059b31c3a115",
+          "manifest_sha256": "f1963bebfc359371023489df490d956bc43d8e17ef79842a008f07f564530f5a",
+          "predictions_sha256": "495d8d8bb19d7571c4ee1cc810616c6eea45150258e3c88bed2644785dd0cd70",
+          "inputs_sha256": "2792fc424f3be5bfac64956962697a53e1db8ea4e85677ae6987b91e3c708069",
+          "ordered_ids_sha256": "68bff028756eb869f7c55ffe9b806a8aff25f2162e4a20674bf52bddcf29364c",
+          "ordered_groups_sha256": "42b1d15a7cc541faae25852cefbd65651b1d39ebe16e21e4c93b3095178741a9",
+          "groups": 80,
+          "endpoints": 26192,
+          "positives": 71
+        },
+        "selection": {
+          "part": 1,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/ed045757d55e08caf22899f4f498923cb0e26fa5775105ff04d6cb6ba024911f/cert_operating_assessment_9e6c790e655e4098999a55c2c40fd3e6",
+          "manifest_sha256": "37b065efc41c67d964c556bb3e9707e8c2810d3f59118f94a4463ed7ef3707ef",
+          "predictions_sha256": "c096221bf2a90d0b991d5cce46ec5ee1ddfa2d0304a157cd7c9cb55402e1f912",
+          "inputs_sha256": "63c5ac125fbfd90b452a6280d1fab749b6a0e8c6794996a993b7a893d6cd2849",
+          "ordered_ids_sha256": "107caf7f0d327cc9a09ecfbd35f2bfb055554c9fa83be71032ef274161707955",
+          "ordered_groups_sha256": "6525fd516de0d4a9e16947a7ad0768f55b14e111d328dc48f44d4695fdbc1eab",
+          "groups": 79,
+          "endpoints": 26311,
+          "positives": 79
+        }
+      },
+      "model_sha256": "3abbf4f46c908f4f37ef995e75b7afb8bf6d8088656ad2741413827dc083b37d",
+      "profile_sha256": "b4b61a70479e2a6e9e2faa6bdae8d7a0e4ac80466fdc098e05311176daac18f1",
+      "historical_threshold": 0.8823491815652177
+    },
+    {
+      "job": "H2_H0_inner3",
+      "fit_parts": [
+        0,
+        1,
+        4
+      ],
+      "roles": {
+        "calibration": {
+          "part": 3,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/288ba7174d8a9a5ac197af7854d75654c99a64f82a5304df00e4cdf70d605c6b/cert_operating_candidate_95fde82f567d465f88766e994f7841e0",
+          "manifest_sha256": "51e118fe72c6b78e11655db7c93d61e5e56d36615567759e6a75e2961915ca49",
+          "predictions_sha256": "6331f2eb72d48ef03094ed9846c7a742a71317f78f1a7abf085b81cf179e3716",
+          "inputs_sha256": "5da3eb34e7d90b85fafb878e3a0359cf074ccd7f5e25e9aadce55cf28dcc4a6d",
+          "ordered_ids_sha256": "e91f80e266979e44e0ad6c3863854a8fd4abf2df220032a0e493d6f07cc22c74",
+          "ordered_groups_sha256": "0eb7cb3ed972c2d3785130322e3cc85813373a344f2a2428505180e45964ec24",
+          "groups": 80,
+          "endpoints": 26217,
+          "positives": 88
+        },
+        "selection": {
+          "part": 2,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/288ba7174d8a9a5ac197af7854d75654c99a64f82a5304df00e4cdf70d605c6b/cert_operating_assessment_52181d9cab104c4e8a18a420c0352d97",
+          "manifest_sha256": "d4f13b515051a293ef98ecb8a4eef195f4094c7dd1a4434e4bb1ce2e13d31d9e",
+          "predictions_sha256": "c79d6a179dfbcbcf8f8cb86bbc54238795429377d2aea8625c57ba46afbcb2ef",
+          "inputs_sha256": "89247753289b2e3adb76b8e41df4c9ecaa6e8ec3e58b8bb949d2e74329d738a5",
+          "ordered_ids_sha256": "68bff028756eb869f7c55ffe9b806a8aff25f2162e4a20674bf52bddcf29364c",
+          "ordered_groups_sha256": "42b1d15a7cc541faae25852cefbd65651b1d39ebe16e21e4c93b3095178741a9",
+          "groups": 80,
+          "endpoints": 26192,
+          "positives": 71
+        }
+      },
+      "model_sha256": "88db5b638c8a3a3f2bb35d1aacb3238185dde50502f1f21ee0ea8840f8aee012",
+      "profile_sha256": "04627c61ab16c3102e9724c139c87b918f7882c0f564a2f67c7e5d063a4248e2",
+      "historical_threshold": 0.9254456485990028
+    },
+    {
+      "job": "H3_H0_inner1",
+      "fit_parts": [
+        2,
+        3,
+        4
+      ],
+      "roles": {
+        "calibration": {
+          "part": 1,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/9d5e1074d38028ac5f5f655cc31325efe2eb45daf01353beeb6f062bf248dc8a/cert_operating_candidate_5190b42639b346fab1ffa58a772318f8",
+          "manifest_sha256": "44d0f93b30857e4ae218e1b4b601dee0c80f74a05fae0b5ad2bcadb60e91fc37",
+          "predictions_sha256": "0aec8951d4b27981f300ceb659a98a06a40dfa0d8a6392590923e9d7348e4e1c",
+          "inputs_sha256": "2b40880b67e9d8cc494ec4d0d3f1aa14dce5c2da5513b9fa6f79d62bfff3ea9d",
+          "ordered_ids_sha256": "fb1a909b624d47793b271d48efd0c28b438d66142f641ab87116d80b610ad91e",
+          "ordered_groups_sha256": "2251b82e6722eede381c1a07ac4ab3abb389fb84f1d176eb621e6cf51b63f745",
+          "groups": 79,
+          "endpoints": 26256,
+          "positives": 101
+        },
+        "selection": {
+          "part": 0,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/9d5e1074d38028ac5f5f655cc31325efe2eb45daf01353beeb6f062bf248dc8a/cert_operating_assessment_0fa22e89809d469da36265f5787338e0",
+          "manifest_sha256": "472987baa039f5acd4f251d6b7b5a18ddab9e15e807ea804ff198b7405d986b3",
+          "predictions_sha256": "77640699cca026e9c83bf7f2b2ee43509ec5be1a85fa7c83912d6dfffb954069",
+          "inputs_sha256": "176c64f2def4af1227c462115cf209c0b11796cec3f8b4e92c1f6a36298d229a",
+          "ordered_ids_sha256": "2bc6aef430a3419aaa977ba285c8239733dbf14a4cfbfed1785b6d7ae5f96007",
+          "ordered_groups_sha256": "759303784fdea708ef56a5a9ff192262ebda0fd1c3825934549b69725346eb6f",
+          "groups": 78,
+          "endpoints": 26220,
+          "positives": 92
+        }
+      },
+      "model_sha256": "fca945e70256bf0acc67e8b73626711cbcd9a76a4cabdd2af0ded0bebe6e9ac7",
+      "profile_sha256": "dcd1f031adfebefaff6bac9e5f66f42c9c9e1a7391d22ca5816282be21980661",
+      "historical_threshold": 0.6346206095281598
+    },
+    {
+      "job": "H3_H0_inner2",
+      "fit_parts": [
+        0,
+        3,
+        4
+      ],
+      "roles": {
+        "calibration": {
+          "part": 2,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/aa54dca4cfbbd652e4ac74eb7bd27980df7104d2843918061834acea355cb27d/cert_operating_candidate_aff7292e5b9340a9aa9fa4790e6ea190",
+          "manifest_sha256": "01b8058a10fffa757cac21c6fecdf09b06ea7f57b8c336fcb27f8a1af1545be0",
+          "predictions_sha256": "eef477353fa644ab884bd9a8a7e07b8e503cea73607d4fd339cbc9644cc30ed6",
+          "inputs_sha256": "d2c20cee7fccbec97aceb827bfb7bdd25772ad45e90427aafa010d62787144b1",
+          "ordered_ids_sha256": "370fffb66f7ddf7195b9f482a9062931d559306f4d313737f5e317a7851815ef",
+          "ordered_groups_sha256": "fba7d9f08962f6c08fbc5995240fad8db0b86e88abb5dcf47e234e3ad1b72013",
+          "groups": 78,
+          "endpoints": 26229,
+          "positives": 75
+        },
+        "selection": {
+          "part": 1,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/aa54dca4cfbbd652e4ac74eb7bd27980df7104d2843918061834acea355cb27d/cert_operating_assessment_2dd1ac64c8bd435a8c69161998378606",
+          "manifest_sha256": "76bf3fb73db69113ff3553ae0e8d2f01021d6eb45bd6362ebe7a053559e323ee",
+          "predictions_sha256": "55d3593b8cdfc1804e9eb5233220f547c261e9dc1b33ab783b0d8eb098f7fe64",
+          "inputs_sha256": "7fc6ba0b9e8a43a7e2c52d0bf388004cf8510255cb3fc380e4abddec44faac1b",
+          "ordered_ids_sha256": "fb1a909b624d47793b271d48efd0c28b438d66142f641ab87116d80b610ad91e",
+          "ordered_groups_sha256": "2251b82e6722eede381c1a07ac4ab3abb389fb84f1d176eb621e6cf51b63f745",
+          "groups": 79,
+          "endpoints": 26256,
+          "positives": 101
+        }
+      },
+      "model_sha256": "806355d3db735961d3ca3c5677d8aad4db617ef2a6d81e3bba72576e87ebf8ec",
+      "profile_sha256": "678288efb7256cba67cc9bed43be5d559c1b361aed9c798d5de3328479ec2547",
+      "historical_threshold": 0.866177712219307
+    },
+    {
+      "job": "H3_H0_inner3",
+      "fit_parts": [
+        0,
+        1,
+        4
+      ],
+      "roles": {
+        "calibration": {
+          "part": 3,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/ed316aa87d4234f89bc77ce0ffe253a3174f74b7f7ceb2702947a432e589242a/cert_operating_candidate_2f7342485a3749eaab8da3278a67b3fd",
+          "manifest_sha256": "5c0507e3e8dd08aeb35cd4de09781c5fcb0bffc09d30168d0747f61025bafcc0",
+          "predictions_sha256": "81230f2b6afd6483872b6d4f41e4870e6feb6af2ff81579e33ccc8c2bfa5d383",
+          "inputs_sha256": "fbca8bc13bf468ee2d030e03dc24297c0582891a86bee13e592ebdf43d39696c",
+          "ordered_ids_sha256": "6894a65ebb7b50a9870c10529e8045e2df91dc80a7b312c28dea3c710de4c95a",
+          "ordered_groups_sha256": "5cc23373b851320c60dc77c6c73591553bc72bb954e586cb760bb0dce98c07e9",
+          "groups": 80,
+          "endpoints": 26227,
+          "positives": 87
+        },
+        "selection": {
+          "part": 2,
+          "bundle": "results/experiments/cert_quality_study_b99ae5381cf84e07b4b4f3386f1e663a/ledger/jobs/ed316aa87d4234f89bc77ce0ffe253a3174f74b7f7ceb2702947a432e589242a/cert_operating_assessment_ca7c0edb6ca74f4a813978f8ed32610a",
+          "manifest_sha256": "dcc698b53dbea2e771cd497e6ec00f8c379dab81e3211e71685b7d26857b1825",
+          "predictions_sha256": "5db9c58305a0df2402a0d9db9f411a1a1b3e42d4d6df895ece4eb0898fec2181",
+          "inputs_sha256": "8c9f00fae10ed899708ba9da93b6c3fbb7ac07445655a3bab4fbbdc3fd468c63",
+          "ordered_ids_sha256": "370fffb66f7ddf7195b9f482a9062931d559306f4d313737f5e317a7851815ef",
+          "ordered_groups_sha256": "fba7d9f08962f6c08fbc5995240fad8db0b86e88abb5dcf47e234e3ad1b72013",
+          "groups": 78,
+          "endpoints": 26229,
+          "positives": 75
+        }
+      },
+      "model_sha256": "b117d8b20b2210bdb1848e8f3e68a789a0713452af5cd44624053fa1b4b9f205",
+      "profile_sha256": "998078b54c36210acf8e8dfcca7b66c9345ca1fe12bd6d34319bb91a36430cad",
+      "historical_threshold": 0.6788723705995248
+    }
+  ],
+  "control": "A: sealed fp1_per_1000 cutoff; reproduce historical calibration and selection flags exactly",
+  "alternative": "B: exclude each distinct calibration endpoint group once in lexicographic order. Recompute FP1 on retained rows; one vote per group. Never exclude groups from selection.",
+  "grid": "finite float64 distinct scores and nextafter(max,+inf); >= includes every tie; maximize TP within FP <= floor(retained negatives/1000), then minimize FP, then maximize threshold; retain best even if recall < 0.5",
+  "median": "Sort all finite float64 cutoffs including reject-all; odd: central element; even: float64 arithmetic mean of central pair. No snapping, weighting, clipping or fallback.",
+  "freeze": "Record each omission and retained counts. Apply A and B to full calibration; record eligibility even if false. Persist both cutoffs for all nine rotations; JSON roundtrip must reproduce calibration flags before selection evaluation.",
+  "reporting": "All nine paired selection rows, including calibration-ineligible cases. Separately report calibration eligibility, selection eligibility, class support, TP FP FN TN, precision (null for no alerts), recall, F1, FP per 1000 negatives, paired fold-specific AP, costs and exclusions.",
+  "gate": {
+    "unit": "one inner selection role per rotation",
+    "eligible": "2*TP >= positives and 1000*FP <= negatives",
+    "require": "9 complete pairs; eligible count B>A, minimum recall B>=A, maximum FP/1000 B<=A, using unrounded values; identical within-role AP as fidelity check",
+    "pass_action": "register separate frozen external-development assessment under S6.3 criteria",
+    "fail_action": "close alternative; retain results"
+  },
+  "stop": "Missing class in any required role or retained subset, nonfinite cutoff/score, identity or fidelity mismatch, interruption or exhausted resource: mark incomplete, retain partials, no progression. Never omit a failed rotation/group.",
+  "budget": {
+    "registration_fits": 0,
+    "registration_thresholds": 0,
+    "model_calls": 0,
+    "preprocessing_fits": 0,
+    "model_fits": 0,
+    "control_reuses": 9,
+    "median_cutoffs": 9,
+    "group_exclusions": 715,
+    "workers": 1,
+    "cpu_threads": 1,
+    "wall_minutes": 60,
+    "retries": 0,
+    "ledger": "Single-use ledger; reserve rotation and each exclusion before calculation, including failed attempts. No alternative rule or additional seeds."
+  },
+  "exposure": "Previously inspected development folds. No outer assessment, primary validation or consumed test evaluation in registration or inner execution."
+}
