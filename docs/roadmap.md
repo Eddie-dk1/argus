@@ -1,8 +1,8 @@
 # Roadmap — Argus / Spectra Lab
 
-**Research update, 2026-11-18.** S4 and S6.1–S6.3 are complete. S6.4 paired error analysis is next. The dated roadmap below records the earlier plan. [S6.3 results](s6-factorial-experiment.md)
+**S6.4 завершён.** [Парная оценка и результаты моделей](s6-paired-assessment.md). [S6-RF.1](s6-rf-personal-comparison.md) зарегистрировал сравнение RF. [S6-RF.2](s6-rf-runtime.md) завершён. [S6-RF.3 завершён](s6-rf-experiment.md). Следующий пункт — протокол IF и аудит внутренних scores, затем LSTM-AE.
 
-Updated: 2026-11-14. This is the single chronological roadmap. The [Spectra implementation plan](spectra-lab-implementation-plan.md) defines product scope and code changes; the [experimental protocol](experimental-protocol.md) defines evaluation rules.
+Updated: 2026-11-18. This is the single chronological roadmap. The [Spectra implementation plan](spectra-lab-implementation-plan.md) defines product scope and code changes; the [experimental protocol](experimental-protocol.md) defines evaluation rules.
 
 ## Current state
 
@@ -12,17 +12,38 @@ increments and the common frozen runtime. The [S3 reports](s3-frozen-inference.m
 cover exact saved-result replay, quality diagnosis and verified synthetic raw
 scenarios. CERT raw what-if remains a separate reaggregation task.
 
-The immediate next work is the [seven-part S4 quality plan](s4-model-quality-plan.md),
-**approved but not started**. Error investigation and normal references lead
-into bounded HGB context/regularization experiments and an RF/LSTM comparison.
-Model quality takes priority over the S5 interface. The declared matrix has at
-most 117 new fits, ceiling 120 and up to 12 hours of experiment execution.
+The [seven-part S4 quality plan](s4-model-quality-plan.md) is complete.
+[Steps 1](s4-protocol-and-controls.md), [2](s4-error-investigation.md),
+[3](s4-normal-references.md), [4](s4-comparison-engine.md),
+[5](s4-hgb-cycle-a.md) and [6](s4-rf-lstm-cycle-b.md) delivered frozen
+controls, source-level errors, normal references/residuals, context features
+and bounded comparison execution, followed by69 HGB fits in25.27 minutes.
+CycleB completed51 RF/LSTM jobs in the same study/ledger:43 new fits and8
+exact reuses, no failures. [Step7](s4-quality-synthesis.md) completed paired
+synthesis and the same90-case reanalysis:153 saved result entries,339 fold/profile
+reports and3510 paired case answers, without new fits/scoring/thresholds.
+The closed matrix used112 new fits and8 exact reuses in120 dispatches.
+Model quality takes priority over the S5 interface. [S6.1](s6-fit-population-amendment.md)
+verified nine inner and three final H0 training populations and issued protocol v2.
+[S6.2](s6-personal-runtime.md) verified personal27, group weights and the saved windows, and sealed the unused study ledger.
+[S6.3](s6-factorial-experiment.md) completed all 39 slots with 30 new fits. Selected HGB found 555/646 positive days at 118 false alarms. Fold 3 exceeded its FP budget by seven days. S6.4 paired assessment is complete.
+The [post-S4 research review and work plan](s6-quality-review-and-plan.md)
+records the evidence, success criteria and route to independent evaluation.
+The [original S6 proposal](s6-personal-context-plan.md) records the v1 design.
 
-Current primary HGB rolling development result: precision 52.23%, recall 59.91%,
-F1 0.558039, TP387/FP354/FN259. The target FP≤1/1,000 and recall≥50% fails
-jointly on all three outer folds. The separate legacy F1-control remains
-P59.34%/R60.99%/F1 0.601527, FP270/FN252. Mean within-fold PR-AUC is 0.705642;
-rankings are not pooled across folds. HGB seeds have identical scores.
+Historical primary HGB: P52.23%/R59.91%/F1 0.558039, TP387/FP354/FN259.
+S4 selected H5/H3/H3: P54.06%/R50.46%/F1 0.522018, TP326/FP277/FN320:
+fewer false alarms at the cost of recall/F1. Neither primary procedure meets
+FP≤1/1,000 and recall≥50% jointly on any outer fold. Separate legacy F1
+improves0.601527→0.681818, without profile promotion; fold3 recall47.78%.
+Mean within-fold PR-AUC declines0.705642→0.692083; rankings are not pooled.
+HGB seeds have identical scores within each fold. Active models are unchanged.
+
+CycleB primary RF mean F1 0.290223→0.244053, recall21.27%→17.15% across five
+seeds. LSTM hidden16 finds0/646 positives on each seed; hidden32 finds0/0/2.
+No primary fold/seed meets the joint operational target. Separate profiles and
+all weak results remain. The requested light read-only progress panel is
+available; it does not alter training, selection or detection quality.
 
 All new quality results remain reused development evidence. The CERT test was
 consumed on 2026-11-13; improved-model confirmation needs separately accepted
@@ -35,7 +56,7 @@ Completed in argus-v0.1.0 / argus-v0.2.0:
 - validation-selected thresholds/epoch, metrics, timing and compact reference;
 - public-dataset research, schema fixtures, inspection and external-storage checks.
 
-Still pending: the S4 improvement cycles, independent quality confirmation,
+Still pending: next quality implementation/execution, independent confirmation,
 unified Spectra UI, CERT raw reaggregation and automated configuration studies. New isolated candidates
 preserve their own inputs/models/predictions; legacy root outputs can still be
 overwritten by legacy commands.
@@ -49,9 +70,14 @@ Archived red-heavy concepts are not implementation requirements.
 <a id="resume-after-ssd"></a>
 ## Точка продолжения — S4 и качество моделей
 
-Текущий порядок — [семь пунктов S4](s4-model-quality-plan.md), затем S5 UI и
-более широкий S6 quality/search cycle. S4 выполняется по одному пункту за
-запрос; ни один из новых research fits ещё не запускался.
+Все [семь пунктов S4](s4-model-quality-plan.md) завершены:112 новых fits и8
+exact reuse, затем [итог и fixed-case review](s4-quality-synthesis.md).
+Primary FP1 не достиг совместной цели. Следующий quality приоритет —
+[S6 personal context и training weights](s6-personal-context-plan.md),
+по одному пункту за запрос: сначала реализация/тесты/freeze без research fits,
+затем объявленная матрица39 slots/максимум30 новых fits. S5 UI не блокирует
+quality work; общий search/TPE ещё не реализован. Долгая работа сопровождается
+read-only live прогрессом. Цели будущего цикла не объявляются достигнутыми.
 
 ### Исходная последовательность после SSD — историческая справка
 
