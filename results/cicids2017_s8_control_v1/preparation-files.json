@@ -1,0 +1,17 @@
+{
+  "files": {
+    "preparation.json": "642b92dd2a91852a986ed90614583f04e55041e943acf1588ad3416c13c98b8e",
+    "test/X.bin": "0af778c8f40ee6fad80a30cecf3331178b99517d1206acb2e432d0090b972407",
+    "test/ids.bin": "02382465ba206a93e37383f11a21d532809b15d2b110ccb34d19eeb1dd99d6e3",
+    "test/membership.bin": "fd91bd6a31a198755cc5a99ce20cb64e4267492ffc49cb63245cb5f821f3427c",
+    "test/y.bin": "1d5ce497d88fd6d37c8552635e1fc32b73e4ebbde56006d69633fcb9badb8688",
+    "train/X.bin": "796debb0b46dbff81dc197bc001ffc95bf153a125ac0ab05147a6d4f3ba19604",
+    "train/ids.bin": "ceb97a9816452bd6a8ba44d1dff356b2dd14f3560a8cf05cf8b72ba821f9cbb1",
+    "train/membership.bin": "b40e04e0c865ab976e9d8f8267f020ec56429293a5d10fd52e45f665f50b0162",
+    "train/y.bin": "76c0209e6322a97c1c47613306e5b49acbfd58cb5cc271c5ec995796a998e55f",
+    "validation/X.bin": "5ff5f3ba83cce0c2dc3bf368d8a553e33ed367b840f0e031831adf8f0291007a",
+    "validation/ids.bin": "edb9d52741b72bf67178dd94575f95d5b0c42825e00a03421a3f0bcd01889f1d",
+    "validation/membership.bin": "522d8f7879e8d8f60229efb457012f001af0806ac1516574679aa857ecbbfc88",
+    "validation/y.bin": "4d323cef015ff3fef4857a05e5b3d7857e4516499a07edc7a8392ee49f1d2b5f"
+  }
+}
