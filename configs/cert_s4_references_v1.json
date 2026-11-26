@@ -1,0 +1,90 @@
+{
+  "schema_version": "argus.cert_s4_references.v1",
+  "plan_id": "cert_s4_references_v1",
+  "step": 3,
+  "fixed_on": "2026-11-15",
+  "quality_contribution": "Diagnostic normal references and exact frozen LSTM residuals; no measured detection improvement.",
+  "hypothesis": "Fit-only comparable background windows and residual decomposition make fixed errors inspectable; they do not establish incident causes or improve decisions.",
+  "control": "All existing weights, state, feature order, windows, score policies, thresholds and profiles remain frozen.",
+  "quality_protocol": {
+    "path": "configs/cert_s4_quality_v1.json",
+    "sha256": "7532fdef06f767ef40fc80d65780fb6c5dbaa57067273b5ca65ba6c91a6b404c"
+  },
+  "control_bindings": {
+    "path": "configs/cert_s4_control_bindings_v1.json",
+    "sha256": "2cd879b4db86fcb73e44e7d4538adb1296751d6d62942f4a3fb072771b195d60"
+  },
+  "investigation": {
+    "id": "cert_investigation_f2edecc1cd404527b7c5216fd0a67fb6",
+    "manifest_sha256": "d87ae3aacd92bdb427dcd4268f1608aa51a2c73f6062c2a8d91375c7cba87247",
+    "case_count": 90
+  },
+  "population": "The 90 fixed step-2 cases on reused original-primary-train development assessment folds, four identical feature preparations per fold; original primary validation/test excluded.",
+  "references": {
+    "role": "train of the exact preparation",
+    "normality": "Every window member and actual personal-history dependency is observable-background; absence of observed positives is not proof of benign intent.",
+    "representation": "Original float32 standardized five-active-day sequence, flattened in time/feature order; tabular value comparisons retain original float64 endpoint inputs.",
+    "distance": "Exhaustive RMS distance, float64 accumulation, scipy cdist sqeuclidean; no approximate index.",
+    "maximum": 5,
+    "exclusions": [
+      "self item",
+      "exact numeric duplicate of query or previously selected reference",
+      "shared source events with query, including actual personal-history dependencies",
+      "window-member overlap among returned references"
+    ],
+    "source_overlap": "Hash-bound daily quality report guarantees source-qualified event-ID uniqueness and nonempty days; source overlap is therefore exactly day-membership overlap. Reject missing uniqueness proof. Keep explicit event-set support in the generic search.",
+    "ties": "ascending (distance, item_id)",
+    "cutoff": {
+      "percentile": 95,
+      "method": "linear",
+      "maximum_anchors": 256,
+      "minimum_valid_anchors": 32,
+      "minimum_groups": 2,
+      "anchors": "Take first 256 pool items ordered by (SHA256(preparation_id + colon + item_id), item_id). No random seed.",
+      "neighbours": "Nearest admissible nonduplicate cross-group train window; source overlap with anchor excluded. Compute before opening assessment inputs.",
+      "inadequate": "No cutoff and no reliable reference when fewer than 32 valid anchors or fewer than 2 groups support calibration."
+    },
+    "no_match": "Return no_reliable_reference with explicit reason when cutoff unsupported or every admissible distance exceeds it; fewer than five valid references is reported without padding."
+  },
+  "residuals": {
+    "models": "All 24 frozen LSTM window/endpoint controls, four policies by three folds.",
+    "computation": "Full original assessment order and CPU float32 batch128. Squared residuals retain every time and feature cell; torch reductions match the named saved score exactly.",
+    "groups": [
+      "activity",
+      "logon",
+      "device_usb",
+      "file",
+      "http",
+      "email",
+      "history"
+    ],
+    "summary": "Per-time and per-group mean and contribution to the selected window/endpoint score; non-endpoint contribution is zero for endpoint score.",
+    "interpretation": "Descriptive reconstruction error and value differences, not causal attribution or feature importance."
+  },
+  "objective": [
+    "No train/assessment or group leakage",
+    "Exact exhaustive-search oracle and explicit no-match",
+    "Exact numerical input, membership, frozen score and residual agreement",
+    "Source preservation and independently applicable incremental patch"
+  ],
+  "budget": {
+    "research_fits": 0,
+    "new_decision_threshold_selections": 0,
+    "search_trials": 0,
+    "preparations": 12,
+    "maximum_queries": 360,
+    "maximum_anchors_per_preparation": 256,
+    "maximum_frozen_lstm_reconstructions": 24,
+    "workers": 1,
+    "cpu_threads": 1,
+    "gpu": false,
+    "minimum_free_gib": 30
+  },
+  "seeds": "No stochastic sampling or new model seeds; existing seed42 controls only.",
+  "limits": [
+    "Reused development data, not independent confirmation.",
+    "CERT test consumed 2026-11-13 and not read or rescored.",
+    "No active-model, profile or threshold changes.",
+    "Steps4-7 and new research fits remain separate."
+  ]
+}
