@@ -1,0 +1,129 @@
+{
+  "schema_version": "argus.cert_s4_investigation.v1",
+  "plan_id": "cert_s4_investigation_v1",
+  "step": 2,
+  "fixed_on": "2026-11-15",
+  "quality_contribution": "Source/input-level diagnosis of reused development errors; no detection improvement claim.",
+  "quality_protocol": {
+    "path": "configs/cert_s4_quality_v1.json",
+    "sha256": "7532fdef06f767ef40fc80d65780fb6c5dbaa57067273b5ca65ba6c91a6b404c"
+  },
+  "control_bindings": {
+    "path": "configs/cert_s4_control_bindings_v1.json",
+    "sha256": "2cd879b4db86fcb73e44e7d4538adb1296751d6d62942f4a3fb072771b195d60",
+    "saved_runs": 105,
+    "decision_profiles": 195,
+    "preparations": 12
+  },
+  "primary": {
+    "series": "operating_points",
+    "method": "hist_gradient_boosting",
+    "policy": "file_usb_rolling_v4",
+    "seed": 42,
+    "profile": "fp1_per_1000"
+  },
+  "selection": {
+    "maximum_per_type_per_fold": 5,
+    "outer_folds": [
+      1,
+      2,
+      3
+    ],
+    "type_order": [
+      "FP",
+      "FN",
+      "TP",
+      "TN"
+    ],
+    "ranks": {
+      "FP": "descending score, then item_id",
+      "FN": "ascending score, then item_id",
+      "TN": "ascending absolute score-threshold, then item_id",
+      "TP": "Sort by (score,item_id). Start with k=min(5,n) anchor ranks floor(j*(n-1)/(k-1)), j=0..k-1; n=1 uses rank0. Append remaining ranks by greatest minimum distance to all previously emitted ranks, ties lower rank."
+    },
+    "group_priority": "Per fold and type, scan full rank order once, taking first item of each distinct incident-connected group until limit; then fill remaining slots in the same rank order. No group/score-based exclusions.",
+    "scenario_3": "Append every observable-positive scenario3 endpoint across the same three assessment folds, ordered by (fold,item_id).",
+    "scenario_3_expected_positive_endpoints": 32,
+    "deduplicate_by": "item_id, preserve all selection reasons",
+    "maximum_cases": 92,
+    "case_order": "Base selection in fold/type/rank order, then new scenario3 items in fold/item_id order."
+  },
+  "context": {
+    "model_window_active_days": 5,
+    "subsequent_active_days": 5,
+    "subsequent_scope": "Post-hoc context only, same account/fold role; never an input or explanation of what the model knew.",
+    "history": "Exact per-member rolling7/rolling30, previous-active chain for all earlier vocabulary dependencies, and first5 frozen file/USB members. Separate history outside the model window.",
+    "global_reference": "Saved fit-only state/contract/manifest hashes; no global/scaler refit."
+  },
+  "source_trace": {
+    "population": "Original primary train only. Stream co-located raw/daily metadata, filter permitted selected accounts before aggregation/report joins; no prepared primary validation/test input access.",
+    "raw_policy": "One full stream of each of the five publisher CSVs, SHA-256 checked while reading. Store feature-relevant row fields, source-file hash, record index (not physical line), event ID and membership; omit content, which is not an input.",
+    "reaggregation": "Rebuild every active day of selected accounts in exact (day,second,source_order,raw_record_index) order. Verify source membership and observable labels against saved membership before feature reconstruction.",
+    "numeric_policy": "Exact equality after the same original CSV parser/float32-to-CSV boundaries; do not widen tolerance for numerical inputs or scores.",
+    "feature_reconstruction": "Use saved state and existing pure feature_values only, never fit_global or preprocessing/model fit.",
+    "comparison": "All 105 frozen runs/bundles and 195 profiles. Case comparisons are 35 runs/65 profiles per matching outer fold. Full-batch frozen assessment replay preserves original LSTM batch128 numerical semantics."
+  },
+  "population_diagnostics": {
+    "roles": [
+      "calibration",
+      "assessment"
+    ],
+    "primary_all_endpoints": true,
+    "feature_quantiles": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      1
+    ],
+    "feature_contrasts": [
+      "FP minus TN",
+      "TP minus FN"
+    ],
+    "contrast_scope": "Within-fold standardized saved input values; descriptive associations, not feature importance or causal explanations.",
+    "observed_history_sufficient_minimum_prior30_days": 5,
+    "account_raw_features": [
+      "total_events",
+      "off_hours_events",
+      "file_events",
+      "file_off_hours_events",
+      "connect_count",
+      "device_paired_seconds",
+      "email_events",
+      "email_external_message_count",
+      "email_external_recipient_count"
+    ],
+    "pairwise_controls_seed": 42,
+    "pairwise_controls": [
+      "hgb_primary",
+      "hgb_legacy",
+      "rf_rolling_fp1",
+      "rf_frozen_fp1",
+      "rf_rolling_legacy",
+      "rf_frozen_legacy",
+      "if_rolling",
+      "lstm_window_rolling",
+      "lstm_endpoint_rolling"
+    ],
+    "pairwise_scope": "Same endpoints, pooled decisions only; TP/FP overlap and unique detections. No ensemble selection or pooled score ranks.",
+    "reporting": "Source labels, predictions, observed facts, possible explanations and hypotheses are separate fields; every detailed case retained, no cherry-picking."
+  },
+  "budget": {
+    "research_fits": 0,
+    "new_threshold_selections": 0,
+    "search_trials": 0,
+    "maximum_frozen_model_replays": 105,
+    "raw_scans_per_source": 1,
+    "workers": 1,
+    "cpu_threads": 1,
+    "gpu": false,
+    "minimum_free_gib": 30
+  },
+  "limits": [
+    "Previously explored primary-train development population, not independent confirmation.",
+    "CERT test consumed 2026-11-13; not rescored.",
+    "Scenario3 has one connected group; seeds and equal HGB arrays are not independent support.",
+    "No model/profile/threshold promotion; steps3-7 remain separate."
+  ]
+}
