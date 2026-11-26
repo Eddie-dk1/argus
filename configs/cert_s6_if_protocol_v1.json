@@ -1,0 +1,62 @@
+{
+  "schema_version": "argus.cert_s6_if_protocol.v1",
+  "registered": "2026-11-18",
+  "hypothesis": "Causal personal27 improves IF detection on unseen account groups at FP1.",
+  "population": "CERT r4.2 original primary train only",
+  "roles": "Exact nine inner rotations and three final fold roles from S6 v2",
+  "inputs": {
+    "A": "rolling75",
+    "B": "rolling75+personal27"
+  },
+  "fit": "All background active days in fit role, in original order. No sample weights.",
+  "evaluation": "All aligned five-active-day endpoints of each indicated role; unweighted",
+  "estimator": {
+    "name": "IsolationForest",
+    "sklearn": "1.8.0",
+    "n_estimators": 200,
+    "random_state": 42,
+    "n_jobs": 1,
+    "other_parameters": "sklearn defaults"
+  },
+  "score": "-score_samples",
+  "threshold": {
+    "role": "calibration only",
+    "operator": ">=",
+    "grid": "unique scores plus nextafter(max,+inf)",
+    "objective": [
+      "max TP subject to FP <= floor(background/1000)",
+      "min FP",
+      "max threshold"
+    ],
+    "eligible_recall_min": 0.5
+  },
+  "inner_gate": {
+    "complete_pairs": 9,
+    "more_joint_passes": true,
+    "no_lower_min_recall": true,
+    "no_lower_mean_average_precision": true,
+    "joint": "selection recall >= 0.5 and FP*1000 <= background"
+  },
+  "outer_success": "B calibration eligible and joint assessment pass in each fold; pooled recall and F1 strictly higher, pooled precision, mean fold AP, positive group coverage and TP in each scenario no lower than A.",
+  "budget": {
+    "registration_fits": 0,
+    "registration_thresholds": 0,
+    "inner_new_fits": 18,
+    "conditional_final_new_fits": 3,
+    "conditional_final_reuses": 3,
+    "max_fp1_calibrations": 24,
+    "max_new_preprocessing_fits": 0,
+    "retries": 0,
+    "workers": 1,
+    "threads": 1,
+    "max_wall_hours": 4,
+    "max_rss_gib": 8,
+    "min_free_gib": 30
+  },
+  "sources": {
+    "configs/cert_s4_control_bindings_v1.json": "2cd879b4db86fcb73e44e7d4538adb1296751d6d62942f4a3fb072771b195d60",
+    "configs/cert_s6_fit_bindings_v2.json": "20e30624bfa3c1327b57b40cfe13544ae0ab51ef785e0784e1fa43f37a6edd06",
+    "configs/cert_s6_runtime_v2.json": "0c0e93f778e71335f788c69deea29ea80818ea61411396bf66a0f71033c04407",
+    "src/cert_operating_point.py": "2e49e0a4163cd8c556d3af008a4bfacf1454b6224b7972f9cb2482002ca77fc4"
+  }
+}
