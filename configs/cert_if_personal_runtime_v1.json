@@ -1,0 +1,15 @@
+{
+  "study": "s6_if_runtime_v1",
+  "sources": {
+    "src/run_cert_if_personal.py": "d1fc8803328695d5cafd1f69ec7e7db661e5bcf4b5dcb553a5ecb81c553a8d4c",
+    "src/run_cert_rf_personal.py": "d09cb98b467b4d4a1a7cae43ab11de9d2105753cbc8991a00148e3c994140da7",
+    "configs/cert_s6_if_protocol_v1.json": "26246b98d2c05e4e59bbdb715345832f5003ff5649ded6af3cb4fa4068b24e84",
+    "configs/cert_s6_personal_context_v2.json": "2c6de3d7ac6e894ea5c07678fcba557fad6bf5c7a7356355620450a52632c251",
+    "src/cert_s6_worker.py": "d4ddcb4e5955170705148f74cb084ce9b08925df5fe05999795f6f06981f4881",
+    "src/utils.py": "3f94dbf5a6af2f0f65db5cb9b4dd3aaa958a12cb35dc4af0765fbca423b3a6dd",
+    "src/run_cert_s6.py": "ade2d0f824755d069bb50791cbaa5b94990d27d727d394b10f3ffefac6ef3e46",
+    "src/experiment_tracking.py": "41ad48e165e876ebaee7a7cecd47285806b8a814ead33998ebc52ada678f3b9d"
+  },
+  "plan_sha256": "5ab4bb7ebec38bad33e7b4376d0f24a46991fe1aae12eebc68b640ec8e861139",
+  "initial_ledger_sha256": "bcda13aae8cb978a09bdfda2686ef7b21742065238b39abd351cd05c022b10fe"
+}
