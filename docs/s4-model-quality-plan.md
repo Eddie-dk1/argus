@@ -1,9 +1,16 @@
 # S4 — разбор ошибок и первые улучшения моделей
 
-Согласованный план, 14 ноября 2026 года. **Статус: запланирован; S4 ещё не
-выполнялся.** [S3 завершён](s3-synthetic-scenarios.md). Этот документ сохраняет
-утверждённые границы следующей работы; перечисленные experiments/CLI additions
-пока не являются реализованными возможностями.
+Согласованный план, 14 ноября 2026 года. Обновление 17 ноября: **пункты 1–7
+выполнены — [протокол/контроли](s4-protocol-and-controls.md),
+[разбор ошибок](s4-error-investigation.md),
+[нормальные ориентиры и residuals](s4-normal-references.md),
+[контекстные признаки и механизм сравнения](s4-comparison-engine.md),
+[HGB cycle A](s4-hgb-cycle-a.md), [RF/LSTM cycle B](s4-rf-lstm-cycle-b.md),
+[сводка и повторный разбор случаев](s4-quality-synthesis.md)**.
+[S3 завершён](s3-synthetic-scenarios.md). Завершены112 новых fits и8 exact reuse;
+S4 завершён, primary operational цель не подтверждена. Следующий quality cycle
+объявлен [отдельным протоколом S6](s6-personal-context-plan.md), без запуска fits.
+Этот документ сохраняет утверждённые границы работы.
 
 ## Цель и границы
 
@@ -32,6 +39,11 @@ F1 0,601527, FP270/FN252. Профили не переназначаются п�
   уже использованный CERT test исключаются.
 - Приёмка: controls воспроизводятся, sources сохранены, весь budget однозначен.
 
+Выполнено 15 ноября 2026 года:
+[машинный протокол](../configs/cert_s4_quality_v1.json),
+[105 control bindings / 195 decision profiles](../configs/cert_s4_control_bindings_v1.json)
+и [отчёт пункта 1](s4-protocol-and-controls.md).
+
 ## 2. Разбор FP, FN и расхождений моделей
 
 - Реализовать маршрут source events→account-day→history→features→exact model
@@ -48,6 +60,11 @@ F1 0,601527, FP270/FN252. Профили не переназначаются п�
   assessment и признаки найденных/пропущенных аномалий.
 - Приёмка: JSON/читаемый отчёт, exact inputs/membership, проверяемые source links;
   факты, возможные объяснения и hypotheses разделены.
+
+Выполнено 15 ноября: [протокол пункта 2](../configs/cert_s4_investigation_v1.json),
+[runner](../src/run_cert_investigation.py), 90 подробных случаев и отдельная
+статистика по полной популяции. [Отчёт](s4-error-investigation.md).
+Нормальные ориентиры и residuals добавлены отдельным пунктом 3 ниже.
 
 ## 3. Нормальные ориентиры и residuals
 
@@ -66,6 +83,13 @@ F1 0,601527, FP270/FN252. Профили не переназначаются п�
   различия feature values с references, без заявления о причине инцидента.
 - Приёмка: отсутствие train/assessment leakage, exact search oracle, корректный
   no-match, score/residual agreement.
+
+Выполнено 15 ноября: [протокол пункта 3](../configs/cert_s4_references_v1.json),
+[runner](../src/run_cert_references.py), 360 reference queries и 720 residual
+reports для тех же 90 случаев. 191 query имеет допустимый reference set,
+169 — явное no-match; 909 references. Full-batch scores всех 24 LSTM controls
+совпали точно. [Отчёт и контракт](s4-normal-references.md).
+Механизм сравнения добавлен отдельным пунктом 4 ниже; новых research fits нет.
 
 ## 4. Признаки контекста и механизм сравнения
 
@@ -87,6 +111,13 @@ source/model/state hashes, IDs, policies и evidence scope. Поведение S
 
 Приёмка — formula/schema/leakage tests на малых fabricated fixtures до research fits.
 
+Выполнено 16 ноября: [протокол реализации](../configs/cert_s4_comparison_engine_v1.json),
+[четыре ratio features](../src/datasets/cert_context.py), [study runner](../src/run_cert_quality_study.py)
+и общий CLI. На CERT проверены planning/status и exact девять inner rotations;
+120 dispatch slots включают3 обязательных reuse, максимум117 новых fits.
+Новых CERT preprocessing/model fits и decision thresholds нет.
+[Контракт и отчёт](s4-comparison-engine.md). ЦиклA выполнен отдельным пунктом5 ниже.
+
 ## 5. Цикл A: HGB
 
 | ID | Вариант |
@@ -106,6 +137,14 @@ class_weight=balanced, early_stopping=false. Внутреннее сравнен
 Budget: максимум54 inner fits +15 final fits =69 новых обучений; до4 часов
 вычислительного запуска. Сохранять отрицательные эффекты и совпавшие scores.
 
+Выполнено16 ноября: все69 fits за1516,0с, без failures/retries; inner choices
+H5/H3/H3 зафиксированы до final jobs. Primary FP1: P54,06%/R50,46%/
+F1 0,522018, TP326/FP277/FN320. FP снизились354→277, но recall/F1
+регрессировали; совместная operational цель не выполнена ни в одном fold.
+Отдельный legacy F1 улучшился до0,681818, без promotion. Все пять seeds
+имеют exact одинаковые scores внутри fold; независимого подтверждения нет.
+[Результаты, tradeoffs и проверка](s4-hgb-cycle-a.md). ЦиклB выполнен пунктом6 ниже.
+
 ## 6. Цикл B: RF и LSTM
 
 **RF:** frozen file/USB policy; baseline против min_samples_leaf20, остальные
@@ -121,6 +160,16 @@ Seeds7/21/42; прежние hidden32/seed42 reuse. Максимум6 недос
 Budget: максимум48 новых fits при согласованном потолке51; до8 часов запуска.
 Матрица циклаB фиксируется до просмотра новых outer results циклаA.
 
+Выполнено16 ноября: все51 jobs,43 новых fits и8 exact reuse, ошибок0.
+RF inner choices R1/R1/R0; mean primary recall21,27%→17,15%,
+F1 0,290223→0,244053 по5 seeds. LSTM hidden16:primary TP0 на каждом
+seed7/21/42; hidden32:TP0/0/2. Совместная цель не достигнута ни в одном
+primary fold/seed, модели/профили не переназначены. Сохранены legacy/FP2,
+все seeds и отрицательные результаты. LedgerB1347,79с, wrapper wall40,43мин,
+оба времени в8h. Добавлен отдельный read-only live observer по запросу владельца;
+research runtime и обе frozen матрицы сохранены. [Отчёт](s4-rf-lstm-cycle-b.md).
+Итог выполнен пунктом7 ниже.
+
 ## 7. Итог и следующий quality cycle
 
 - Paired таблицы control→variant→delta на одинаковых endpoints: P/R/F1,
@@ -130,6 +179,22 @@ Budget: максимум48 новых fits при согласованном п�
   варианта — улучшение, компромисс, отсутствие эффекта или incomplete.
 - Следующий bounded quality protocol S6 основан на результатах; S5 UI не
   является условием начала quality experiments.
+
+Выполнено17 ноября:153 saved result entries,339 fold/profile reports,
+113 pooled-decision reports и39 пар control→variant. Exact cohort/labels
+сохранены;79 предыдущих pooled reports воспроизведены. Для тех же90 случаев
+сохранены3510 парных ответов и90 source/reference-linked карточек. HGB primary
+в sample исправил5 FP, создал4 FP и4 FN, прежние FN не восстановил.
+Качество primary не выросло; отдельный legacy HGB F1 вырос, но не promoted.
+Новых fits/scoring/thresholds нет; все139 tests и isolated synthetic regression
+прошли. [Полный итог](s4-quality-synthesis.md).
+
+Выбран [следующий ограниченный S6 цикл](s6-personal-context-plan.md): HGB,
+personal27 для почты/HTTP/off-hours и group/class-balanced fit weights,
+четыре factorial варианта,39 slots/максимум30 новых fits. Сначала отдельный
+пункт реализации/проверки/freeze, затем отдельный запуск. Цели P≥70%, R≥65%,
+F1≥0,65 относятся к будущему primary FP1 эксперименту; они не достигнуты
+этим диагностическим пунктом. S5 UI не является зависимостью.
 
 ## Общий протокол и приёмка
 

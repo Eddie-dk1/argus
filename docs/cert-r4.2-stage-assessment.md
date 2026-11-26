@@ -1,6 +1,6 @@
 # Argus: оценка CERT-работы и оставшиеся этапы
 
-Состояние на 14 ноября 2026 года. Итог пяти quality increments и рабочей
+Состояние на 17 ноября 2026 года. Итог пяти исходных quality increments и рабочей
 точки — в [отчёте пункта 5](cert-r4.2-operating-point-v6.md); общая очередь —
 в [roadmap](roadmap.md), требования S0–S8 — в
 [плане Spectra](spectra-lab-implementation-plan.md#10-порядок-реализации-и-приёмка).
@@ -56,9 +56,9 @@ entity/duplicate/episode audit до оценивания. Новый катал�
 | S1: Контракты и изоляция | Основной isolated experiment workflow выполнен. Его контракты нужно использовать в будущем runtime/UI; legacy root-команды всё ещё не study runner. |
 | S2: Публичный baseline | CERT preparation, первая frozen final и quality experiments выполнены. Независимое подтверждение улучшенного detector не получено; релиз v0.3.0 не объявлен автоматически. |
 | S3: Frozen inference и сценарий | Все три пункта выполнены: общий inference, [exact replay/диагностика](s3-frozen-diagnostics.md), [synthetic raw patches и единый CLI](s3-synthetic-scenarios.md). Проверены no-op, пересчёт истории против full-split oracle и сохранность источников. Это программная основа, показатели детекции не изменились. |
-| S4: Разбор и улучшение моделей | [Согласованы семь пунктов](s4-model-quality-plan.md): source/input, timeline, train-only references, residuals и два bounded цикла HGB/RF/LSTM с frozen controls. Ещё не начат; качество приоритетнее UI. CERT raw what-if требует отдельного контракта. |
+| S4: Разбор и улучшение моделей | Все7 пунктов выполнены: [контроли](s4-protocol-and-controls.md), [разбор ошибок](s4-error-investigation.md), [references/residuals](s4-normal-references.md), [engine](s4-comparison-engine.md), [HGB cycleA](s4-hgb-cycle-a.md), [RF/LSTM cycleB](s4-rf-lstm-cycle-b.md), [сводка/fixed-case review](s4-quality-synthesis.md). Всего112 новых fits/8 exact reuse,153 saved result entries/339 fold-profile reports и3510 парных ответов для тех же90 случаев. Primary HGB/RF дали tradeoffs с регрессом recall/F1; hidden16 LSTM primary TP0 на каждом seed. Legacy HGB F1 вырос до0,6818 без promotion. Совместная operational цель не подтверждена, активные модели сохранены. Live progress сопровождает долгую работу. CERT raw what-if требует отдельного контракта. |
 | S5: Spectra Lab | Один backend и UI: обзор, сравнение моделей, разбор и сценарии, jobs/history и capabilities. Готового объединённого продукта пока нет. |
-| S6: Подбор моделей | Bounded random search, затем честное сравнение с TPE при одинаковых budget/cohort; quality/latency/memory measurements. Текущие fixed ablations не являются готовым AutoML/Spectra search. Не превращать development reuse в независимое подтверждение. |
+| S6: Подбор моделей | Ближайший quality приоритет — [объявленный personal-context/group-weight цикл](s6-personal-context-plan.md): четыре HGB варианта,39 slots/максимум30 новых fits. Сначала отдельный пункт реализации/проверок/freeze; запуск ещё не выполнен, S5 UI не требуется. Более широкий random/TPE search остаётся будущей работой. Текущие fixed ablations не являются готовым AutoML/Spectra search. Не превращать development reuse в независимое подтверждение. |
 | S7: Поставка и диплом | Offline bundle, установка и smoke на clean checkout, компактный release snapshot, Git/release history, итоговые таблицы/рисунки/ограничения, эксперимент статьи и пользовательская проверка по плану. Текущие checks — часть, не весь этап. |
 | S8 / v0.4–v0.5: network datasets | Принять CICIDS2017, затем CSE-CIC-IDS2018; audit schemas/labels/duplicates/non-finite values, freeze capture-day split, обучить отдельные кандидаты, сравнить attack-family errors и 2017→2018 transfer при совместимых features. Оба источника пока не оценены. |
 
