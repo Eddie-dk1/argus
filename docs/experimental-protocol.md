@@ -77,7 +77,7 @@ Tiny generated fixture fits verify behavior only; research training and
 calibration remain outside S3. CERT raw what-if requires a new reaggregation
 contract; the CLI only inspects/replays its existing prepared cohorts.
 
-## Approved S4 quality cycle — not executed
+## S4 quality protocol frozen — all seven parts complete
 
 The [S4 plan](s4-model-quality-plan.md) extends investigation into two bounded
 improvement cycles before the UI: six HGB configurations, then controlled
@@ -85,7 +85,68 @@ RF/LSTM alternatives. Its matrix contains at most117 new fits under a ceiling
 of120 and up to12 hours of execution. Both subcycles are fixed before new
 outer results; source data, controls, failed seeds and negative findings remain.
 Original primary validation/test are excluded. A used development outer fold
-is not an independent holdout. No S4 research training has run yet.
+is not an independent holdout. [Step 1](s4-protocol-and-controls.md) freezes
+the [machine protocol](../configs/cert_s4_quality_v1.json), exact control
+bindings and nine checked inner-role rotations. Final fits retain the saved
+outer train/calibration roles; these accounts can have appeared in inner
+rotations. [Step 2](s4-error-investigation.md) now verifies 90 fixed source/input
+traces, all frozen model comparisons and separate full-population diagnostics.
+Five-day sequence membership is distinct from the tabular endpoint-only vector;
+post-hoc future context is outside inputs. [Step 3](s4-normal-references.md)
+adds exact RMS references from the identical preparation's permitted fit;
+every member and actual personal-history dependency must be observable-background.
+Similarity cutoffs use cross-group train neighbours only, with explicit no-match.
+Full-batch LSTM squared residual reductions match both saved score policies
+exactly. These are descriptive comparisons, not causal explanations or new
+quality estimates. [Step 4](s4-comparison-engine.md) implements the four declared
+fit-scaled context ratios as a separate feature variant, preserving common
+values exactly. The bounded runner separates fit, calibration, inner selection
+and frozen outer assessment, with immutable per-fold choices, exact reuse,
+durable failure/time budgets and checkpoint-first LSTM operating profiles.
+Both cycle matrices are sealed before new outer results. Planning/status do not
+fit models. [Step 5](s4-hgb-cycle-a.md) completed all69 declared HGB fits in
+1516.0 seconds, with choices H5/H3/H3 frozen before each fold's final jobs.
+Primary FP1 gives FP354→277 but TP387→326, recall59.91%→50.46% and
+F1 0.558039→0.522018. Mean within-fold PR-AUC declines0.705642→0.692083.
+The separate legacy F1 result improves to P71.67%/R65.02%/F1 0.681818,
+but is not promoted; fold3 recall47.78% still misses the joint target.
+All seeds, regressions and scenarios remain; no extra trials were added.
+[Step6](s4-rf-lstm-cycle-b.md) completed cycleB in the same study/ledger:
+51 jobs,43 new fits,8 exact reuses, no failures/retries. RF choices R1/R1/R0
+were frozen by inner ranking before final jobs. Mean primary RF F1 declines
+0.290223→0.244053 and recall21.27%→17.15%; LSTM hidden16 primary TP0 on each
+seed7/21/42. No primary fold/seed meets both operational conditions.
+Legacy/FP2, weak scenarios and all seeds remain; no active profile/model
+promotion. The complete study has120 dispatches,112 new fits,8 reuse.
+The observer reads metadata without changing the frozen research runtime.
+[Step7 synthesis/fixed-case review](s4-quality-synthesis.md) is complete:
+153 saved result entries,339 fold/profile reports,113 pooled-decision reports,
+39 paired comparisons and3510 paired answers on the same90 fixed cases.
+The79 previously published pooled reports reproduce exactly. No new research
+fit, preprocessing fit, model scoring or threshold selection was performed.
+Primary improvement is unconfirmed; separate legacy gains and regressions
+remain visible. No new test scoring or independent confirmation.
+
+### Next S6 quality protocol declared — not executed
+
+The [personal-context/group-weight plan](s6-personal-context-plan.md) and
+[new schema](../configs/cert_s6_personal_context_v1.json) declare four HGB
+variants: unchanged75,75+27 causal personal features, group/class-equal fit
+weights, and both. Original cohort/roles/labels and FP1 remain unchanged.
+The39 dispatch slots require9 exact control reuses, at most30 new fits and
+12 new feature states, one seed42/CPU worker/thread and four hours; failures
+count, no automatic retry or expansion. Implementation and runtime/reuse
+bindings must be frozen in a separate increment before research execution.
+A subsequent [review of saved H0 training inputs](s6-quality-review-and-plan.md) found that the v1 weighting formula uses fewer rows than H0 training. [S6.1](s6-fit-population-amendment.md) verified all 12 H0 controls and issued [protocol v2](../configs/cert_s6_personal_context_v2.json) on 2026-11-18. [S6.2](s6-personal-runtime.md) verified the corrected all-fit-day contract and sealed the runtime and unused ledger before S6.3.
+This protocol is not accepted silently by the old S4 runner and does not
+extend its closed ledger. S5 UI is not a prerequisite.
+
+Prospective substantial-improvement criteria require pooled-decision P≥70%,
+R≥65%, F1≥0.65; FP≤1/1000 and R≥50% in every outer fold; no decline in mean
+within-fold AP or scenario TP/group coverage versus primary control. These
+are targets, not achieved results or guaranteed accuracy. New-variant seed
+variation is not estimated with the one-seed budget. The proposal uses already
+examined outer development evidence and cannot provide independent confirmation.
 
 ## Research questions
 
@@ -214,6 +275,8 @@ selection; model seeds do not create independent groups or holdouts. No new
 test scoring is performed because independent accepted CERT data are unavailable.
 
 ### CICIDS2017
+
+The [registered S8.2 protocol](s8-cicids2017-protocol.md) fixes the model-input overlap rule, candidate and seed budget, threshold selection and Friday access for the accepted MachineLearningCSV archive.
 
 Primary split unit: capture day.
 
