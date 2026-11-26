@@ -102,12 +102,19 @@ def freeze_operating_candidate(trained, preparation, root, profiles=None):
     config, contract = load_json(trained / 'config.json'), load_json(trained / 'contract.json')
     original = load_json(trained / 'selection.json')
     model_name = original['model']
-    if (model_name not in ('random_forest', BOOST_MODEL) or contract.get('scope') != 'development_group_cv'
+    if (model_name not in ('random_forest', BOOST_MODEL, 'lstm_autoencoder') or contract.get('scope') != 'development_group_cv'
             or contract != load_json(preparation / 'contract.json') or original['test_accessed'] is not False
             or file_sha256(preparation / 'complete.json') != original['preparation_manifest_sha256']
             or file_sha256(trained / 'feature_state.json') != file_sha256(preparation / 'feature_state.json')):
-        raise ValueError('Matching development-only tabular candidate required')
-    model = joblib.load(trained / 'model.joblib')
+        raise ValueError('Matching development-only candidate required')
+    sequential = model_name == 'lstm_autoencoder'
+    model_file = 'model.pt' if sequential else 'model.joblib'
+    if sequential:
+        from inference import load_frozen_run
+        runtime = load_frozen_run(trained)
+        model = runtime._model
+    else:
+        model = joblib.load(trained / model_file)
     validation, train = [pd.read_csv(preparation / (role + '.csv')) for role in ('validation', 'train')]
     if not set(validation.user_id).isdisjoint(set(train.user_id)):
         raise ValueError('Accounts cross fit/calibration boundary')
@@ -116,17 +123,27 @@ def freeze_operating_candidate(trained, preparation, root, profiles=None):
         if not all(np.array_equal(saved[k], v) for k, v in zip(('X', 'y', 'item_ids', 'member_ids'), (x, y, ids, members))):
             raise ValueError('Different saved calibration inputs or members')
     with np.load(trained / 'train_inputs.npz', allow_pickle=False) as saved:
-        if not (np.array_equal(saved['X'], train[contract['tabular_columns']].to_numpy())
-                and np.array_equal(saved['y'], train.label)
-                and np.array_equal(saved['item_ids'], train.event_id)):
+        if sequential:
+            from features import build_sequences
+            sequence = build_sequences(train, contract['sequence_columns'], contract['sequence_length'])
+            labels = train.set_index('event_id').label.loc[sequence['member_ids'].ravel()].to_numpy()
+            clean = (labels.reshape(sequence['member_ids'].shape) == 0).all(axis=1)
+            if not all(np.array_equal(saved[k], sequence[k][clean]) for k in ('X', 'y', 'item_ids', 'member_ids')):
+                raise ValueError('LSTM train inputs differ from the original all-members-background windows')
+        elif not (np.array_equal(saved['X'], train[contract['tabular_columns']].to_numpy())
+                  and np.array_equal(saved['y'], train.label)
+                  and np.array_equal(saved['item_ids'], train.event_id)):
             raise ValueError('Tabular training inputs differ from all labeled inner fit')
     scores = configured_score(model, x, model_name, config)
     old_predictions = pd.read_csv(trained / 'predictions_validation.csv')
-    threshold, _, metrics, _ = select_best_threshold(scores, y, config['baseline']['threshold_percentiles'])
+    percentiles = config[model_name]['threshold_percentiles'] if sequential else config['baseline']['threshold_percentiles']
+    threshold, _, metrics, _ = select_best_threshold(scores, y, percentiles)
+    score_matches = (np.array_equal(old_predictions.score.to_numpy(np.float32), scores) if sequential
+                     else np.allclose(old_predictions.score, scores, rtol=1e-12, atol=1e-12))
     if (threshold != original['threshold'] or metrics != load_json(trained / 'metrics_validation.json')
             or not np.array_equal(old_predictions.item_id, ids)
             or not np.array_equal(old_predictions.y_true, y)
-            or not np.allclose(old_predictions.score, scores, rtol=1e-12, atol=1e-12)
+            or not score_matches
             or not np.array_equal(old_predictions.prediction, scores >= threshold)):
         raise ValueError('Original calibration/F1 threshold does not reproduce')
     choices, table = select_operating_points(scores, y, profiles)
@@ -134,7 +151,7 @@ def freeze_operating_candidate(trained, preparation, root, profiles=None):
                                calibration_metrics=metrics), **choices}
     path = allocate(root, 'cert_operating_candidate')
     try:
-        for name in ('model.joblib', 'config.json', 'contract.json', 'feature_state.json', 'validation_inputs.npz'):
+        for name in (model_file, 'config.json', 'contract.json', 'feature_state.json', 'validation_inputs.npz'):
             shutil.copy2(trained / name, path / name)
         np.savez_compressed(path / 'predictions_calibration.npz', item_ids=ids, y=y, scores=scores,
                             **{name: (scores >= spec['threshold']).astype(np.int64) for name, spec in choices.items()})
@@ -143,11 +160,13 @@ def freeze_operating_candidate(trained, preparation, root, profiles=None):
         save_json(dict(model=model_name, seed=config['seed'], source_candidate=str(trained),
             source_candidate_manifest_sha256=file_sha256(trained / 'complete.json'),
             preparation=str(preparation), preparation_manifest_sha256=file_sha256(preparation / 'complete.json'),
-            checkpoint_sha256=file_sha256(trained / 'model.joblib'),
+            checkpoint_sha256=file_sha256(trained / model_file),
             calibration_only=True, new_operating_profiles_assessed_before_freeze=False,
             source_candidate_may_have_prior_development_assessment=True,
             candidate_grid='all unique calibration scores plus finite reject-all',
-            tie_breakers=['higher recall', 'lower FP count', 'higher threshold'], no_refit=True), path / 'lineage.json')
+            tie_breakers=['higher recall', 'lower FP count', 'higher threshold'], no_refit=True,
+            **(dict(score_policy=runtime.spec.score_policy, training_policy=runtime.spec.training_policy,
+                    checkpoint_frozen_before_operating_calibration=True) if sequential else {})), path / 'lineage.json')
         finish(path)
     except BaseException as error:
         save_json(dict(status='failed', reason=str(error)), path / 'status.json')
@@ -166,7 +185,11 @@ def assess_operating_candidate(frozen, preparation, root):
     verify(preparation, ['assessment.csv'])
     digest = file_sha256(frozen / 'complete.json')
     x, y, ids, members = inputs(pd.read_csv(preparation / 'assessment.csv'), contract, lineage['model'])
-    model = joblib.load(frozen / 'model.joblib')
+    if lineage['model'] == 'lstm_autoencoder':
+        from inference import load_frozen_run
+        model = load_frozen_run(frozen, profile='legacy_f1')._model
+    else:
+        model = joblib.load(frozen / 'model.joblib')
     config = load_json(frozen / 'config.json')
     scores, timing = measure_inference(lambda: configured_score(model, x, lineage['model'], config),
                                       record_count=len(y), warmup_runs=1, measured_runs=5)

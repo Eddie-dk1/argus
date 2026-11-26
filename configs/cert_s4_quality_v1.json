@@ -1,0 +1,999 @@
+{
+  "schema_version": "argus.cert_s4_quality.v1",
+  "plan_id": "cert_s4_quality_v1",
+  "fixed_on": "2026-11-15",
+  "status": "step_1_protocol_frozen_no_s4_research_fits",
+  "quality_contribution": "Preservation of controls and predeclared bounded quality experiments; no improvement claim at step 1.",
+  "execution": {
+    "one_step_per_request": true,
+    "completed_step": 1,
+    "next_step": 2,
+    "research_fits_in_step_1": 0,
+    "new_threshold_selections_in_step_1": 0,
+    "remaining_steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "sources": {
+    "daily": {
+      "id": "cert_days_2ccb63d841e14a84940cc01a16c1a9f2",
+      "manifest_sha256": "784b9271685251aecf2124955a4f1469263825cb12368220cb00d45d0bcb86e6",
+      "snapshot_id": "b9184d3b5eec1780008155193ab0d27cc48bd0e7755477b51eeca7603693f487"
+    },
+    "model_variants": {
+      "id": "cert_model_variants_dd1281e93f8940c591264affbc572a07",
+      "manifest_sha256": "573e8e3cbebf2283ef232d8a49064733d70ac991dccfd22696905295dc846369",
+      "expected_runs": 60
+    },
+    "operating_points": {
+      "id": "cert_operating_point_1677f9343b73418ea6887db0b680d458",
+      "manifest_sha256": "9f417f3c02b55865bb27cb8015b619fc9d97d1b15d87e32f84604061506312c9",
+      "expected_runs": 45
+    },
+    "control_bindings": {
+      "path": "configs/cert_s4_control_bindings_v1.json",
+      "sha256": "2cd879b4db86fcb73e44e7d4538adb1296751d6d62942f4a3fb072771b195d60",
+      "saved_runs": 105,
+      "decision_profiles": 195,
+      "preparations": 12
+    },
+    "existing_config_sha256": {
+      "cert_r4_2_benchmark_plan_v1.json": "4e1cdeb5504f715a5a57eb40ce413ad454e822b669a3bbdd29fbc450223f035f",
+      "cert_r4_2_causal_all_v3_hist_gradient_boosting_v5.json": "2a21208a2c17ce4da5095311d1b8d2400f6af29bab6cb54632f1b99203d2fc40",
+      "cert_r4_2_causal_all_v3_lstm_endpoint_v5.json": "6a5f32b0622c70ab50b190f403fadb603ea66cfd2ec152871e22526827ad0123",
+      "cert_r4_2_causal_history_v3.json": "3a997e2f43a752964e7c29d5b7161626076e5e06c463fc1d15be4e9d7ad5d8c2",
+      "cert_r4_2_experiment_v1.json": "22d4177c38fdf316b9c7a06e37d143b1676866edce9a1ac6dbd9de1ce33be80b",
+      "cert_r4_2_file_usb_ablation_v4.json": "9b866f932e0f35a8245a01b62c951cdfc9109e0c7f7891bc20e7a9105e7bc9cc",
+      "cert_r4_2_file_usb_frozen_v4.json": "99bec1c150a3afd109f9f5bd3b831514cef8ca9287e8bc22b3e915a439cce066",
+      "cert_r4_2_file_usb_frozen_v4_hist_gradient_boosting_v5.json": "3734809d8745fab8b2663f4fa8700ebdbb8e875206576fab19aa3afdb85f25a3",
+      "cert_r4_2_file_usb_frozen_v4_lstm_endpoint_v5.json": "cec98b1036d32b66bef7f16b5ee4728efc7e8e75b4f8d6af17b24e3943448361",
+      "cert_r4_2_file_usb_rolling_v4.json": "cbe426716ced9685161134ab6728f0495cb02c8a949ddc8de0d2b9f0bfae75c5",
+      "cert_r4_2_file_usb_rolling_v4_hist_gradient_boosting_v5.json": "96578cbd0bb65ff7139f0e742a5be6e9db487dae6f14e92196e36f5e4f7962e1",
+      "cert_r4_2_file_usb_rolling_v4_lstm_endpoint_v5.json": "3d64b09e45b8527c5a452adb3d79935a353ef392bcfda85beaf4d78ea0ba26ab",
+      "cert_r4_2_final_v1.json": "7f7889d2e647221315a4295e93c242574eb7e5b5c04bedf7165763d88ef7227b",
+      "cert_r4_2_global_only_v2.json": "e64909e02de4ebcee73f4f13452032d5c6ba3c79c77a8004fcc8ef5bfbb716ba",
+      "cert_r4_2_global_only_v2_hist_gradient_boosting_v5.json": "5e87dff6c1daa26d5568a928d0cf3a5a5cc27e5d5cdeb2847da0bcf25930de37",
+      "cert_r4_2_global_only_v2_lstm_endpoint_v5.json": "e1fa1bb721375f9812dfcf46f5624234e23771a8ea70600bb1949362ba57a975",
+      "cert_r4_2_group_cv_v3.json": "b1fb168ba9cc71b1ab6e46a8c692de7e89fd695a3dc35229e5649d0419a318f6",
+      "cert_r4_2_history_development_v3.json": "b1152ee9b78d35a2afafd1c20d7770cc83ede76e5f9aa4f36f9e640d63c8f269",
+      "cert_r4_2_labels_v1.json": "f7923ab637767855de0cacf7afd0d77a8722a84606736763c9a34bfe501588a0",
+      "cert_r4_2_model_variants_v5.json": "98a65d6615415c48bec776d12c615a1f73ad44e56e6b82c14efbea3c0d0c17ef",
+      "cert_r4_2_operating_point_v6.json": "f7c41140534a903bb2a770bcf0415b08acd4ba62091ca1465de2c7357f21f273",
+      "cert_r4_2_robustness_v2.json": "2f8619298b12fb5c17a2536381761b4592510bab12e8e8ecc626134bd62d011f"
+    },
+    "implementation_sha256": {
+      "src/argus.py": "cb6efe0856ffb855366bb712d163af464461c6a211de1ee9d1bc49f98b58d591",
+      "src/audit_cert.py": "f108de1bad86c127e342bd9224ac06e02dc013f486b30e92ad784d4e127cbda1",
+      "src/build_reference_snapshot.py": "23153036626436395150cb9a0699d63e282f4eee59b4b15a4f4da20e8f3060ac",
+      "src/cert_model_variants.py": "d59bca94520abaa4c0ec4157e5f2da8b8d6558d83335a84c325232a58ebc7f2e",
+      "src/cert_operating_point.py": "2e49e0a4163cd8c556d3af008a4bfacf1454b6224b7972f9cb2482002ca77fc4",
+      "src/check_data_storage.py": "56420bc9978359b452c998289ca9907fea9120bd70d34e2308dc50f916ea3f82",
+      "src/data_paths.py": "c6d776b112d7e4a231ce273fed305d2d85583c014983eb9a90685ca783a5f2f8",
+      "src/datasets/__init__.py": "0bb6a88d023ce1604f580a3f07a1585b3dd7fe683bc506809677b7b466dbdf05",
+      "src/datasets/cert_days.py": "fe413362c28477c4e8c2233f5409c23cb234916f0cf64d1267697d11746ccf6e",
+      "src/datasets/cert_experiments.py": "a2202cfabb399b3f0df874854dac191c435e3411fb1735a0e15593a61bb070d7",
+      "src/datasets/cert_file_usb.py": "7c5a1c7194cb789da8775d8132bbd24527c99afeec4950d1d576caaae991b069",
+      "src/datasets/cert_file_usb_audit.py": "0d5d9dea89443d989607a65fd5cdf1e0ff076907313ccf7d8027dac9cb801d1e",
+      "src/datasets/cert_labels.py": "30135f0cb0f4eef65df9b48e1af9d61f2d4725925cb7717a4c38ba8df4da458e",
+      "src/datasets/cert_reporting.py": "e827387c28691bbb948a726c977ad2588cb43ad6ed0b8090b373a44392726f9b",
+      "src/datasets/cert_split.py": "655b2bf6b731df4a8011350b9f419b709c001d086bd97aff2f354c1d9f059ee5",
+      "src/datasets/cert_validation.py": "f98b860c48368fa3147afa0e2ddfab9e572edd270c4e1bdde65f38f152f33ee4",
+      "src/datasets/contracts.py": "6c7869024e553c96b5a1b04f6ba2bf87ac809db7836398a6b558409b1456ca0c",
+      "src/datasets/inspection.py": "875fd69ebe41a9eb3089d7aae00887deb59d952b6fab9071f72c6bbe30c184d9",
+      "src/datasets/loading.py": "79c1ae0c2fedd9779aebcee7f6d458ed1285853493b95a10d20a92679c094eaf",
+      "src/evaluate.py": "614fc4436baa9eee68e8bacfd2e7e633ea01bdf348ddfef6500b0a3ce5e510ff",
+      "src/experiment.py": "bbfa4d068ee2658db90cb2747db7f62c9a510e5a239d0d8ad5846d6cfc444c22",
+      "src/experiment_tracking.py": "41ad48e165e876ebaee7a7cecd47285806b8a814ead33998ebc52ada678f3b9d",
+      "src/explain_anomalies.py": "f737dcf7e46c631ecaa497a59bd13e3717db3a849b64677e49ca46515747eedd",
+      "src/features.py": "a7c598de9ca9e8f878cd11a7855102fd16ac8518749639a3d327e352f62170e0",
+      "src/frozen_diagnostic_report.py": "0f24907cf36d47889d9391c387a500814853f4b5ac84fd50c095ed964d67922b",
+      "src/frozen_diagnostics.py": "6653a618c056152b86ff432163e2e1facbba60142205af8022c9e43dec0ca088",
+      "src/frozen_runtime.py": "844762ad67a926f85d0e0d66caa4938f212d11a222aa208289b78cd17820cb43",
+      "src/generate_data.py": "90713b6b431340aaf3d3ce609c8eb93ef2518f41eaafc0ece4e77a25e88b2464",
+      "src/inference.py": "72e1a7c1a0c0cafea7c051c68e45a472cb90feadf370095cfceedf797ed3763d",
+      "src/inspect_cert_labels.py": "4a095bc5166d744b087d50964820e9313f0a13309206464374ecf69cf62c61ba",
+      "src/inspect_dataset.py": "6735dce55b33b6398edd25594dbfbd6e3c21989e3c25fe5a4b770c453d4953cf",
+      "src/prepare_cert_days.py": "381680870152f5f35309b3afa8fc286253fcaa5897b4cb5c50f35e02b914cd32",
+      "src/prepare_cert_development.py": "fcb649e79d1b0c775472b69b21158a129511a2575ec8e23ef6fa308c20099e9e",
+      "src/prepare_cert_split.py": "7e948ce31ff3f3256d430bdf47755a1a95f3fee9c3aeb0eac8348ac267e885e5",
+      "src/preprocessing.py": "1eb023a2bdacb99378c5c0a380df983112c73df5e5a27b021037d66f87a1f357",
+      "src/print_report.py": "de6058b03cc6aba12b2af51300c866e81ff0c7a6c93f4fb5635540cc8f03cb65",
+      "src/run_cert_file_usb.py": "1efaaaf5042bb78402d1987cedb73b0041b57f746fa5f119ac33652455c3e3aa",
+      "src/run_cert_final.py": "0585aaf4cad8b8f16acc584c998fb0242c787e611d36e1264d74f32bbd8beebd",
+      "src/run_cert_group_cv.py": "a4b3f4bce81e4ffcc3054e9598e32631a37d1452d048a80a394eacd07d79fe10",
+      "src/run_cert_model_variants.py": "cec9d17f521f9246b318300868d2a68effebc20cd48fd5e31260d0af7ea3d6e9",
+      "src/run_cert_operating_point.py": "ae14e13b830c61128584e88dae624840659e7af904692dac8759f618f80eb20f",
+      "src/run_cert_robustness.py": "9554f65d20633871a0ea52452ce4bb17dd722194291b581b48f798ed97cc6b68",
+      "src/run_frozen_diagnostics.py": "041c579fc26d4f514d5ceb81e0a870bae794497838ab37b948f052559c460d54",
+      "src/synthetic_scenarios.py": "4e38f426235bcee2220c078c860ce61196d76b6ccd0a3e601eef7190338e48c9",
+      "src/train_baseline.py": "407c3ead5bab96fc5f3200b6ed483c29793217997aeba4a1ad79d2e32ccfe7de",
+      "src/train_lstm_autoencoder.py": "1a419007a66e0af23a37f3b0573bd379864228e441114bbd205412fc3684913a",
+      "src/utils.py": "3f94dbf5a6af2f0f65db5cb9b4dd3aaa958a12cb35dc4af0765fbca423b3a6dd"
+    }
+  },
+  "population": {
+    "days": 199165,
+    "accounts": 600,
+    "independent_groups": 592,
+    "endpoints": 196765,
+    "positive_endpoints": 646,
+    "background_endpoints": 196119,
+    "allowed": "Original primary train only, observable account-day labels, active days, existing incident-connected groups.",
+    "excluded": [
+      "original primary validation",
+      "original primary test"
+    ],
+    "reporting_read_boundary": "Co-located daily metadata may be verified and streamed; retain primary train before joins or splitting. No prepared primary validation/test inputs or predictions.",
+    "target": "Observable positive label of the last active day; background means no observed positive under the existing label policy.",
+    "sequence_length": 5,
+    "event_order": "Per account, ascending calendar date, five active days, calendar gaps retained.",
+    "endpoint_policy": "Discard the first four active days of each account in its role; all models assess the same endpoints.",
+    "fit_rows_policy": "HGB/RF: all fit account-days; IF: background fit days; LSTM: all members background fit windows, without label filtering of personal-history updates.",
+    "history_policy": "Past observations only, emit before update, no labels in adaptation; all global state/scaling fits only the fit role.",
+    "ordered_primary_day_ids_sha256": "a3e01fb141fd0b5c65bbbe1b7a5e6916ad609007e260e2e1e14cbeb208fb5a48",
+    "ordered_endpoint_ids_sha256": "ecf88c54c02bff070a7600a7730ed26a7da7bf3c5c06701fb94846fac7d1b088"
+  },
+  "controls": {
+    "primary": {
+      "series": "operating_points",
+      "name": "hgb_rolling",
+      "profile": "fp1_per_1000",
+      "seed": 42
+    },
+    "legacy_hgb": {
+      "series": "model_variants",
+      "policy": "file_usb_rolling_v4",
+      "method": "hist_gradient_boosting",
+      "profile": "legacy_f1",
+      "seed": 42
+    },
+    "preserve": "All 60 model-variants results across four policies/five methods and all 45 five-seed operating bundles, including RF rolling/frozen, IF, window/endpoint LSTM and FP1/FP2/legacy profiles.",
+    "default_promotion": false,
+    "source_artifacts_read_only": true
+  },
+  "hypotheses": {
+    "diagnosis": "FP concentration and errors with sufficient past history require source/input-level investigation, not a cold-start-only explanation.",
+    "hgb_regularization": "Stronger L2 or larger leaves may reduce false-alarm concentration and improve transfer of the calibration FP budget.",
+    "hgb_context": "Four end-of-day ratios may separate unusual file/USB/external-email composition from activity volume.",
+    "rf_leaves": "Larger leaves under the frozen file/USB policy may improve generalization relative to the saved RF.",
+    "lstm_capacity": "Hidden16 may reduce reconstruction capacity relative to hidden32; compare the fixed endpoint policies without assuming improvement."
+  },
+  "operating_profiles": {
+    "primary": "fp1_per_1000",
+    "fp1_per_1000": {
+      "max_fp_per_1000": 1,
+      "minimum_recall": 0.5
+    },
+    "fp2_per_1000": {
+      "max_fp_per_1000": 2,
+      "minimum_recall": 0.5,
+      "role": "sensitivity only"
+    },
+    "legacy_f1": {
+      "role": "Unchanged historical F1 control, separate from primary."
+    },
+    "calibration_objective": "max_recall_under_background_fp_budget_v1",
+    "threshold_grid": "All unique calibration scores plus finite nextafter(max,+inf) reject-all; higher is anomalous; score >= threshold; do not split ties.",
+    "integer_fp_budget": "floor(background_endpoint_count * max_fp_per_1000 / 1000), exact rational arithmetic",
+    "calibration_ties": [
+      "maximize TP",
+      "minimize FP",
+      "higher threshold"
+    ],
+    "infeasible": "Keep best budget-respecting threshold; mark recall unmet/ineligible; no fallback, new fit, profile switch or dropped fold."
+  },
+  "cross_validation": {
+    "outer_folds": 3,
+    "outer_seed": 142,
+    "saved_final_calibration_seed_base": 242,
+    "inner_splitter": "sklearn.model_selection.StratifiedGroupKFold",
+    "inner_parts": 5,
+    "inner_partition_seeds": [
+      343,
+      344,
+      345
+    ],
+    "inner_row_order": "Original account_days.csv order after primary-train and saved non-assessment account filtering; no reordering before splitter.",
+    "inner_unit": "Original incident-connected group",
+    "inner_rotations_per_outer_fold": 3,
+    "part_numbering": "Zero-based splitter validation-part order; rotations i=0,1,2: selection=i, calibration=i+1, fit=remaining three parts.",
+    "folds": [
+      {
+        "fold": 1,
+        "outer_assignment_sha256": "9ee21ca7bf1f5236c2ae75df67c0ac9766b6307bdea3fded1e2aa0629645e9de",
+        "inner_partition_seed": 343,
+        "inner_group_assignment_sha256": "1efda6b2755de9e5c9e17c7c4de745015d60bbb3bc57a31d83f7f3a7f78d154a",
+        "pool": {
+          "days": 132770,
+          "accounts": 396,
+          "groups": 396,
+          "positive_days": 424,
+          "endpoints": 131186,
+          "positive_endpoints": 424,
+          "ordered_day_ids_sha256": "fe4b20f7832f877764dbe470e2f2eca69d92e82e4e3b408792285b975ab489e4",
+          "ordered_endpoint_ids_sha256": "0882c3ab28284d6db67fb6af41712633f10ec0aadf9744e4f3ea8d555fa257bd"
+        },
+        "rotations": [
+          {
+            "rotation": 1,
+            "selection_part": 0,
+            "calibration_part": 1,
+            "fit_parts": [
+              2,
+              3,
+              4
+            ],
+            "support": {
+              "fit": {
+                "days": 79578,
+                "accounts": 236,
+                "groups": 236,
+                "positive_days": 265,
+                "endpoints": 78634,
+                "positive_endpoints": 265,
+                "ordered_day_ids_sha256": "3940af78a5bb2f440caca45b443e468952f021aac509cc71aa9c1d349ff12217",
+                "ordered_endpoint_ids_sha256": "908b364c047b56b339401a05c154c2d8097ecf937e421fa871f1432cd4dd9864"
+              },
+              "calibration": {
+                "days": 26529,
+                "accounts": 81,
+                "groups": 81,
+                "positive_days": 83,
+                "endpoints": 26205,
+                "positive_endpoints": 83,
+                "ordered_day_ids_sha256": "a3594c205244e856f58ebefc4e61fde6b468ea81ed6afbd43c6ffd0ccac26a4e",
+                "ordered_endpoint_ids_sha256": "049d9de555bf10074eba7906c6b2bbfe224a8a3d367283d6b2bece1d6eaccbfd"
+              },
+              "selection": {
+                "days": 26663,
+                "accounts": 79,
+                "groups": 79,
+                "positive_days": 76,
+                "endpoints": 26347,
+                "positive_endpoints": 76,
+                "ordered_day_ids_sha256": "7dcd6ecc31fe164203cacb3cb687b79e39c1ba45b6b366f8fdc94647c8bc2c39",
+                "ordered_endpoint_ids_sha256": "af5de4486cdaf86ee75bbbbfb7c3860ea1fad6558a550dd2a0c1e112da47e615"
+              }
+            }
+          },
+          {
+            "rotation": 2,
+            "selection_part": 1,
+            "calibration_part": 2,
+            "fit_parts": [
+              0,
+              3,
+              4
+            ],
+            "support": {
+              "fit": {
+                "days": 79723,
+                "accounts": 235,
+                "groups": 235,
+                "positive_days": 248,
+                "endpoints": 78783,
+                "positive_endpoints": 248,
+                "ordered_day_ids_sha256": "247c8d057d2eec2a2b9473b9d19610be614bb877d4bbff5bd3a239d92c491b89",
+                "ordered_endpoint_ids_sha256": "b0bcf0f83774a73b0ba8d72b2c435ed41577eb7193d6fcaecb833c88fe600e34"
+              },
+              "calibration": {
+                "days": 26518,
+                "accounts": 80,
+                "groups": 80,
+                "positive_days": 93,
+                "endpoints": 26198,
+                "positive_endpoints": 93,
+                "ordered_day_ids_sha256": "a767a340a3be544d958676c2928f0e65af2a85411a41711c58740fcefc026842",
+                "ordered_endpoint_ids_sha256": "f8eaf95ac94a98c2f2dd7a9825642600d5abc07adce8227b5ad378dee3fdb6b7"
+              },
+              "selection": {
+                "days": 26529,
+                "accounts": 81,
+                "groups": 81,
+                "positive_days": 83,
+                "endpoints": 26205,
+                "positive_endpoints": 83,
+                "ordered_day_ids_sha256": "a3594c205244e856f58ebefc4e61fde6b468ea81ed6afbd43c6ffd0ccac26a4e",
+                "ordered_endpoint_ids_sha256": "049d9de555bf10074eba7906c6b2bbfe224a8a3d367283d6b2bece1d6eaccbfd"
+              }
+            }
+          },
+          {
+            "rotation": 3,
+            "selection_part": 2,
+            "calibration_part": 3,
+            "fit_parts": [
+              0,
+              1,
+              4
+            ],
+            "support": {
+              "fit": {
+                "days": 79695,
+                "accounts": 238,
+                "groups": 238,
+                "positive_days": 234,
+                "endpoints": 78743,
+                "positive_endpoints": 234,
+                "ordered_day_ids_sha256": "a9db1cc19a7c9a7e7323240afc30a54e573769901ef9af7562be8d6799390c07",
+                "ordered_endpoint_ids_sha256": "cc5688aa5c984c656798d2cf5f5d1ac65a5b641f34b1390f725728125ee98007"
+              },
+              "calibration": {
+                "days": 26557,
+                "accounts": 78,
+                "groups": 78,
+                "positive_days": 97,
+                "endpoints": 26245,
+                "positive_endpoints": 97,
+                "ordered_day_ids_sha256": "b01e3d9a2270a7d6d027b84ab3e33fe2fb4069f04021d33a4cbc18488d6f0aa8",
+                "ordered_endpoint_ids_sha256": "ec26b1457613b83ca045b8dc14671ab6707a612bd8a6158449db107ace31204f"
+              },
+              "selection": {
+                "days": 26518,
+                "accounts": 80,
+                "groups": 80,
+                "positive_days": 93,
+                "endpoints": 26198,
+                "positive_endpoints": 93,
+                "ordered_day_ids_sha256": "a767a340a3be544d958676c2928f0e65af2a85411a41711c58740fcefc026842",
+                "ordered_endpoint_ids_sha256": "f8eaf95ac94a98c2f2dd7a9825642600d5abc07adce8227b5ad378dee3fdb6b7"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "outer_assignment_sha256": "13900fec6d9b2ed69cc3cdaccc48d813a12aae188fd298afb3a3bc9ee42e8544",
+        "inner_partition_seed": 344,
+        "inner_group_assignment_sha256": "a795330c0be74949589b1bff12b09185803910d2d776cfa6f9327f8147d8cc84",
+        "pool": {
+          "days": 132774,
+          "accounts": 402,
+          "groups": 394,
+          "positive_days": 425,
+          "endpoints": 131166,
+          "positive_endpoints": 425,
+          "ordered_day_ids_sha256": "14c58c07964c82cadeec5370d78b5fbf56692c4389bfb6cfca12e56105dd1a8a",
+          "ordered_endpoint_ids_sha256": "45c47fa8b1f0b8b1d701a53e0c3887253db670b548f1105429ac1d6d6e5b220b"
+        },
+        "rotations": [
+          {
+            "rotation": 1,
+            "selection_part": 0,
+            "calibration_part": 1,
+            "fit_parts": [
+              2,
+              3,
+              4
+            ],
+            "support": {
+              "fit": {
+                "days": 79629,
+                "accounts": 238,
+                "groups": 238,
+                "positive_days": 255,
+                "endpoints": 78677,
+                "positive_endpoints": 255,
+                "ordered_day_ids_sha256": "0de5ae9bf1f4c4cfedd92585e76e5c174f5495dfd5a86acf8107a2ae959113ae",
+                "ordered_endpoint_ids_sha256": "f4ee4fd0cfbc09c04f41893cfd617668acf4f18b5eab9c1b4162a0c7c9a49255"
+              },
+              "calibration": {
+                "days": 26627,
+                "accounts": 79,
+                "groups": 79,
+                "positive_days": 79,
+                "endpoints": 26311,
+                "positive_endpoints": 79,
+                "ordered_day_ids_sha256": "b6dece764888d514e95e132aed2a3f1d47d5d7acd294beae2be68a8bcf4dc89d",
+                "ordered_endpoint_ids_sha256": "c6fe217dedaca60738448946538ac0740d9dd99319effb2214a27609108a0eab"
+              },
+              "selection": {
+                "days": 26518,
+                "accounts": 85,
+                "groups": 77,
+                "positive_days": 91,
+                "endpoints": 26178,
+                "positive_endpoints": 91,
+                "ordered_day_ids_sha256": "5e3ab93e923037a796b4d07b44466af43ff23ad08bf2b7f1afb9b29bac00ba4f",
+                "ordered_endpoint_ids_sha256": "b9c73af6aa2a31b868aef58aa0a7b37e764a13ba9bcca26ec016560a6101a3e5"
+              }
+            }
+          },
+          {
+            "rotation": 2,
+            "selection_part": 1,
+            "calibration_part": 2,
+            "fit_parts": [
+              0,
+              3,
+              4
+            ],
+            "support": {
+              "fit": {
+                "days": 79635,
+                "accounts": 243,
+                "groups": 235,
+                "positive_days": 275,
+                "endpoints": 78663,
+                "positive_endpoints": 275,
+                "ordered_day_ids_sha256": "56ea5824b9a4210582322a3ca0cb4367711ea99f696fd2eea40e50696e099976",
+                "ordered_endpoint_ids_sha256": "8fea674c5c6c1d2a2be1a248d145b2d8f14254fb0c06fc586e8c69d5b75f16d5"
+              },
+              "calibration": {
+                "days": 26512,
+                "accounts": 80,
+                "groups": 80,
+                "positive_days": 71,
+                "endpoints": 26192,
+                "positive_endpoints": 71,
+                "ordered_day_ids_sha256": "587ef0f2097aa518e33fa2a3d0f4271dc07ef3986ea5800b13863de0fb1a6b6d",
+                "ordered_endpoint_ids_sha256": "d65ecf18eda3ce6f3b4226d24c3284233601839ac685f74db88479fb1521ee1f"
+              },
+              "selection": {
+                "days": 26627,
+                "accounts": 79,
+                "groups": 79,
+                "positive_days": 79,
+                "endpoints": 26311,
+                "positive_endpoints": 79,
+                "ordered_day_ids_sha256": "b6dece764888d514e95e132aed2a3f1d47d5d7acd294beae2be68a8bcf4dc89d",
+                "ordered_endpoint_ids_sha256": "c6fe217dedaca60738448946538ac0740d9dd99319effb2214a27609108a0eab"
+              }
+            }
+          },
+          {
+            "rotation": 3,
+            "selection_part": 2,
+            "calibration_part": 3,
+            "fit_parts": [
+              0,
+              1,
+              4
+            ],
+            "support": {
+              "fit": {
+                "days": 79725,
+                "accounts": 242,
+                "groups": 234,
+                "positive_days": 266,
+                "endpoints": 78757,
+                "positive_endpoints": 266,
+                "ordered_day_ids_sha256": "1e8e52516edc02aa53f81a75b8888bb14461719a5b04d761073618491355632c",
+                "ordered_endpoint_ids_sha256": "1db85622d346495196226a2fffdab1ad4da577875099981bbad93602cea8f6d2"
+              },
+              "calibration": {
+                "days": 26537,
+                "accounts": 80,
+                "groups": 80,
+                "positive_days": 88,
+                "endpoints": 26217,
+                "positive_endpoints": 88,
+                "ordered_day_ids_sha256": "ffbbce4c063321d71e92cc0cf8e21139077b7542a7bdc0f73bf69e6e9c51fabf",
+                "ordered_endpoint_ids_sha256": "1112154ab2234ec67f7f582e88e6938d80a0f979535b30e4b7a8ef8ac325c6e9"
+              },
+              "selection": {
+                "days": 26512,
+                "accounts": 80,
+                "groups": 80,
+                "positive_days": 71,
+                "endpoints": 26192,
+                "positive_endpoints": 71,
+                "ordered_day_ids_sha256": "587ef0f2097aa518e33fa2a3d0f4271dc07ef3986ea5800b13863de0fb1a6b6d",
+                "ordered_endpoint_ids_sha256": "d65ecf18eda3ce6f3b4226d24c3284233601839ac685f74db88479fb1521ee1f"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "fold": 3,
+        "outer_assignment_sha256": "ece64c8c2eb325490f057e92e4c9d7ef19fdc51ef47c14b9d83b1c91b4f18ea4",
+        "inner_partition_seed": 345,
+        "inner_group_assignment_sha256": "3dd0d8ee889e499ef6f600e896fb5a6c38625c2bc0563ba80e78e24d275167cf",
+        "pool": {
+          "days": 132786,
+          "accounts": 402,
+          "groups": 394,
+          "positive_days": 443,
+          "endpoints": 131178,
+          "positive_endpoints": 443,
+          "ordered_day_ids_sha256": "66c40bae1ab86d7c61688a005cb5d2294e04b6ae40721e42d6bfbba0cabcc74d",
+          "ordered_endpoint_ids_sha256": "f0448ffde29151e3f8d73947f81d58bb3034fad64da9e47562cd77da89def51f"
+        },
+        "rotations": [
+          {
+            "rotation": 1,
+            "selection_part": 0,
+            "calibration_part": 1,
+            "fit_parts": [
+              2,
+              3,
+              4
+            ],
+            "support": {
+              "fit": {
+                "days": 79650,
+                "accounts": 237,
+                "groups": 237,
+                "positive_days": 250,
+                "endpoints": 78702,
+                "positive_endpoints": 250,
+                "ordered_day_ids_sha256": "e1af16369287a431dcf57554ccf564b608841c81298efd0447e5a815ec8e1dee",
+                "ordered_endpoint_ids_sha256": "b629e1982dde3ebd3ae1b2c1945c95f8b2f7e96a510eac0f131ccb0681364d33"
+              },
+              "calibration": {
+                "days": 26572,
+                "accounts": 79,
+                "groups": 79,
+                "positive_days": 101,
+                "endpoints": 26256,
+                "positive_endpoints": 101,
+                "ordered_day_ids_sha256": "a1e43da9536551239f3ec9bdb6f3654118edc48f3221c7e839e5bd2c2fcae3f9",
+                "ordered_endpoint_ids_sha256": "d204bb056a2b6d0596a20a8e7af02ebe1c65752519ace5cc047b77fe6c23646e"
+              },
+              "selection": {
+                "days": 26564,
+                "accounts": 86,
+                "groups": 78,
+                "positive_days": 92,
+                "endpoints": 26220,
+                "positive_endpoints": 92,
+                "ordered_day_ids_sha256": "9cdb3e5fe5c05b05906a1733a4c77f16c0de4f8fc94214af3aba8aa55d6709ff",
+                "ordered_endpoint_ids_sha256": "f1e3c1badad2427ce280765037162c63e14ce893e30c70b6c6936267657c1ac5"
+              }
+            }
+          },
+          {
+            "rotation": 2,
+            "selection_part": 1,
+            "calibration_part": 2,
+            "fit_parts": [
+              0,
+              3,
+              4
+            ],
+            "support": {
+              "fit": {
+                "days": 79673,
+                "accounts": 245,
+                "groups": 237,
+                "positive_days": 267,
+                "endpoints": 78693,
+                "positive_endpoints": 267,
+                "ordered_day_ids_sha256": "5ccb53f270de414c361919f5cd6f78ad00f7848cf045cd1c11b29f08d34b562b",
+                "ordered_endpoint_ids_sha256": "da795e7607d2299ecfd9c54b44bfdc23fb65c0a13bc71e2191763d418f175b2a"
+              },
+              "calibration": {
+                "days": 26541,
+                "accounts": 78,
+                "groups": 78,
+                "positive_days": 75,
+                "endpoints": 26229,
+                "positive_endpoints": 75,
+                "ordered_day_ids_sha256": "16aa35a45c8017baf7d8de2011ba49bae32f2cfc1dbb6702570da16e8d79bd96",
+                "ordered_endpoint_ids_sha256": "64b68ba8873f7b8a430ecb3cbdccb86994e0b008a1eec04f326bf8e67308eee9"
+              },
+              "selection": {
+                "days": 26572,
+                "accounts": 79,
+                "groups": 79,
+                "positive_days": 101,
+                "endpoints": 26256,
+                "positive_endpoints": 101,
+                "ordered_day_ids_sha256": "a1e43da9536551239f3ec9bdb6f3654118edc48f3221c7e839e5bd2c2fcae3f9",
+                "ordered_endpoint_ids_sha256": "d204bb056a2b6d0596a20a8e7af02ebe1c65752519ace5cc047b77fe6c23646e"
+              }
+            }
+          },
+          {
+            "rotation": 3,
+            "selection_part": 2,
+            "calibration_part": 3,
+            "fit_parts": [
+              0,
+              1,
+              4
+            ],
+            "support": {
+              "fit": {
+                "days": 79698,
+                "accounts": 244,
+                "groups": 236,
+                "positive_days": 281,
+                "endpoints": 78722,
+                "positive_endpoints": 281,
+                "ordered_day_ids_sha256": "77635f0a9d80d559782b02f6f18ccd7110555e0f377f28d10632fc69f6276b8d",
+                "ordered_endpoint_ids_sha256": "bbe98a5703cfb032cba702d9e7a342dc701e6d4435fa64fabe24283e67e0555f"
+              },
+              "calibration": {
+                "days": 26547,
+                "accounts": 80,
+                "groups": 80,
+                "positive_days": 87,
+                "endpoints": 26227,
+                "positive_endpoints": 87,
+                "ordered_day_ids_sha256": "33c8f8f8586991840cf2191bec0056248313e0db99d3cc4cd970867ac9dc74f6",
+                "ordered_endpoint_ids_sha256": "eebd0456339755ef1facd1e28e5eadf7bfc4ff385d780e5bcabb123cfef2f0da"
+              },
+              "selection": {
+                "days": 26541,
+                "accounts": 78,
+                "groups": 78,
+                "positive_days": 75,
+                "endpoints": 26229,
+                "positive_endpoints": 75,
+                "ordered_day_ids_sha256": "16aa35a45c8017baf7d8de2011ba49bae32f2cfc1dbb6702570da16e8d79bd96",
+                "ordered_endpoint_ids_sha256": "64b68ba8873f7b8a430ecb3cbdccb86994e0b008a1eec04f326bf8e67308eee9"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "configuration_selection": "Aggregate the three selection-role reports for one configuration/outer fold at model seed42. Choose independently in each outer fold. No outer data enters ranking.",
+    "ranking_lexicographic": [
+      "more selection parts satisfying both FP1 and recall>=0.5",
+      "more selection parts within integer FP1 budget",
+      "lower maximum selection FP/1000",
+      "higher unweighted mean selection recall",
+      "higher unweighted mean within-part selection PR-AUC",
+      "earlier fixed variant order"
+    ],
+    "undefined_or_failed_inner": "Retain failure and cost. A configuration is rankable only with all three complete selection reports and defined rank metrics. If none are rankable, mark this fold incomplete; no extra trials.",
+    "final_fit": "After inner choice is frozen, use exactly the saved outer-fold train accounts for preprocessing/model and saved validation accounts for numeric threshold calibration; outer assessment stays unchanged.",
+    "selection_reuse_limit": "These are reused development groups. Final calibration accounts can have appeared in inner rotations; this procedure does not create an independent holdout.",
+    "outer_access": "Freeze config, checkpoint, state, numeric thresholds and selected profiles before each new outer inference. Assessments never change parameters, role assignments or comparison matrix."
+  },
+  "features": {
+    "existing_common_values": "Exactly preserve prior inputs under the unchanged preparation, not merely the feature names.",
+    "context_variant_id": "cert_s4_file_usb_rolling_context_v1",
+    "context_ratios": [
+      {
+        "name": "file_off_hours_ratio",
+        "numerator": "file_off_hours_events",
+        "denominator": [
+          "file_events"
+        ]
+      },
+      {
+        "name": "device_off_hours_ratio",
+        "numerator": "device_off_hours_events",
+        "denominator": [
+          "device_events"
+        ]
+      },
+      {
+        "name": "email_external_message_ratio",
+        "numerator": "email_external_message_count",
+        "denominator": [
+          "email_events"
+        ]
+      },
+      {
+        "name": "email_external_recipient_ratio",
+        "numerator": "email_external_recipient_count",
+        "denominator": [
+          "email_internal_recipient_count",
+          "email_external_recipient_count"
+        ]
+      }
+    ],
+    "zero_denominator_value": 0,
+    "availability": "End of current day",
+    "scaler_fit_role": "fit only",
+    "reuse_key": [
+      "fit population and row order",
+      "source hashes",
+      "feature policy/schema and ordered columns",
+      "preprocessing code/config/state hashes"
+    ]
+  },
+  "cycle_a_hgb": {
+    "step": 5,
+    "feature_policy": "file_usb_rolling_v4",
+    "inner_model_seed": 42,
+    "final_model_seeds": [
+      7,
+      21,
+      42,
+      84,
+      168
+    ],
+    "fixed_parameters": {
+      "categorical_features": "from_dtype",
+      "class_weight": "balanced",
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.05,
+      "loss": "log_loss",
+      "max_bins": 255,
+      "max_depth": 4,
+      "max_features": 1.0,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "random_state_policy": "Replace saved random_state by the declared model seed only.",
+    "variant_order": [
+      "H0",
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H5"
+    ],
+    "variants": {
+      "H0": {},
+      "H1": {
+        "l2_regularization": 10
+      },
+      "H2": {
+        "l2_regularization": 100
+      },
+      "H3": {
+        "min_samples_leaf": 100
+      },
+      "H4": {
+        "add_context_ratios": true
+      },
+      "H5": {
+        "l2_regularization": 10,
+        "add_context_ratios": true
+      }
+    },
+    "maximum_inner_fit_attempts": 54,
+    "maximum_final_fit_attempts": 15,
+    "maximum_new_fit_attempts": 69,
+    "maximum_compute_seconds": 14400
+  },
+  "cycle_b_rf": {
+    "step": 6,
+    "feature_policy": "file_usb_frozen_v4",
+    "inner_model_seed": 42,
+    "final_model_seeds": [
+      7,
+      21,
+      42,
+      84,
+      168
+    ],
+    "fixed_parameters": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": "balanced",
+      "criterion": "gini",
+      "max_depth": 10,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 200,
+      "n_jobs": 1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "random_state_policy": "Replace saved random_state by the declared model seed only.",
+    "variant_order": [
+      "R0",
+      "R1"
+    ],
+    "variants": {
+      "R0": {},
+      "R1": {
+        "min_samples_leaf": 20
+      }
+    },
+    "maximum_inner_fit_attempts": 18,
+    "maximum_final_fit_attempts": 15,
+    "maximum_new_fit_attempts": 33
+  },
+  "cycle_b_lstm": {
+    "step": 6,
+    "feature_policy": "file_usb_rolling_v4",
+    "feature_policy_rationale": "Use the same rolling preparation as HGB and its saved endpoint/window LSTM controls; no post-HGB-results policy choice.",
+    "variant_order": [
+      "L0",
+      "L1"
+    ],
+    "variants": {
+      "L0": {
+        "hidden_size": 32
+      },
+      "L1": {
+        "hidden_size": 16
+      }
+    },
+    "model_seeds": [
+      7,
+      21,
+      42
+    ],
+    "sequence_length": 5,
+    "score_policy": "endpoint_mean_mse_v2",
+    "optimizer": {
+      "name": "Adam",
+      "learning_rate": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0
+    },
+    "batch_size": 128,
+    "shuffle_training_windows": true,
+    "maximum_epochs": 10,
+    "patience": 5,
+    "training_loss": "Full-window mean squared reconstruction error over time and features, not endpoint-only optimization.",
+    "training_normal_policy": "All window members background; no label-filtered personal history.",
+    "checkpoint_rule": "Legacy calibration percentile grid; maximize F1, then recall, then lower FPR; keep earliest epoch on equal key. Threshold ties use lower threshold.",
+    "legacy_threshold_percentiles": [
+      90,
+      95,
+      97,
+      98,
+      99,
+      99.5,
+      99.7,
+      99.8,
+      99.9,
+      99.95,
+      99.99
+    ],
+    "post_checkpoint_profiles": [
+      "legacy_f1",
+      "fp1_per_1000",
+      "fp2_per_1000"
+    ],
+    "profiles_rule": "Freeze selected checkpoint first; calibrate new FP1/FP2 on calibration only; do not change old checkpoints or thresholds.",
+    "comparison_rule": "Run both predeclared capacities on all three saved folds; no inner architecture search or outer-driven promotion. Retain old window-score model.",
+    "reuse_hidden32_seed42": 3,
+    "maximum_missing_control_fit_attempts": 6,
+    "maximum_variant_fit_attempts": 9,
+    "maximum_new_fit_attempts": 15
+  },
+  "budget": {
+    "matrix_maximum_new_fit_attempts": 117,
+    "hard_ceiling_fit_attempts": 120,
+    "unassigned_attempts": 3,
+    "unassigned_attempts_authorized": false,
+    "cycle_b_matrix_maximum": 48,
+    "cycle_b_agreed_ceiling": 51,
+    "cycle_b_maximum_compute_seconds": 28800,
+    "total_maximum_compute_seconds": 43200,
+    "workers": 1,
+    "cpu_threads": 1,
+    "gpu": false,
+    "minimum_free_gib": 30,
+    "attempt_accounting": "Allocate a persistent attempt before fit starts; complete, failed and interrupted attempts all consume a slot. No automatic retry or extra trial after inspection.",
+    "time_accounting": "Cumulative wall time of serial cycle execution, including preparation, fit, calibration and inference; stop dispatch at either per-cycle or total bound.",
+    "exhaustion": "Retain all partial artifacts and mark incomplete. No silent extension to unassigned slots.",
+    "reuse": "Only exact source/config/model semantics, seed, fit/calibration roles, ordered numerical inputs and state hashes. Reuse is logged, not counted as a new fit.",
+    "cycle_b_locked_before_new_hgb_outer_results": true
+  },
+  "diagnostic_contract": {
+    "step_2": {
+      "base_model": "hgb_rolling/fp1_per_1000/seed42",
+      "per_fold_counts": {
+        "FP": 5,
+        "FN": 5,
+        "TP": 5,
+        "TN": 5
+      },
+      "order": {
+        "FP": "descending score, item_id tie",
+        "FN": "ascending score, item_id tie",
+        "TP": "score-sorted evenly spaced quantile positions, item_id tie",
+        "TN": "ascending absolute score-threshold, item_id tie"
+      },
+      "group_priority": "First pass distinct incident-connected groups, then fill deterministically in the same rank order; exact quantile/group implementation locked before step-2 extraction.",
+      "include_all_scenario_3_positive_endpoints": 32,
+      "deduplicate_by": "item_id",
+      "maximum_detailed_cases": 92,
+      "all_population_statistics_separate": true
+    },
+    "step_3": {
+      "reference_role": "fit only for the identical preparation/schema",
+      "maximum_references": 5,
+      "normality": "All members and personal-history dependencies have observable background labels.",
+      "search": "Exact RMS distance of flattened standardized five-day windows.",
+      "exclusions": [
+        "self",
+        "exact numeric duplicate",
+        "source-event overlap with query",
+        "member overlap among returned references"
+      ],
+      "cutoff": "95th percentile of nearest cross-group train distances, at most 256 deterministic anchors; inadequate support returns no reliable reference.",
+      "lstm_residuals": "Squared residuals per time/feature group, reconstruction and aggregation consistent with saved score policy.",
+      "tree_explanation": "Value comparisons to train references; no causal incident attribution."
+    }
+  },
+  "reporting": {
+    "metrics": [
+      "precision",
+      "recall",
+      "f1_score",
+      "within_fold_pr_auc",
+      "tp",
+      "fp",
+      "fn",
+      "tn",
+      "fp_per_1000_background",
+      "accuracy"
+    ],
+    "support": [
+      "endpoints",
+      "background",
+      "observable positives",
+      "accounts",
+      "connected groups",
+      "scenarios"
+    ],
+    "cost": [
+      "feature preparation wall seconds",
+      "training wall seconds",
+      "frozen inference wall seconds",
+      "peak RSS bytes"
+    ],
+    "inference_timing": {
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "lstm_batch_size": 128
+    },
+    "paired_cohorts": true,
+    "pooled_cross_fold_rank_metrics": false,
+    "variation": "Separate model seeds at fixed fold from folds at fixed seed; identical HGB scores are measured coincidences, not independent observations.",
+    "undefined_metrics": "null with reason; do not drop weak or undefined cases",
+    "successful_working_criterion": "Both integer FP1 budget and recall>=0.5 in all three outer folds, for each reported seed; disclose partial results.",
+    "negative_results": "Every declared variant/seed/fold retained, including regression, no effect and incomplete runs."
+  },
+  "evidence_limits": {
+    "used_cert_test_date": "2026-11-13",
+    "independent_confirmation": false,
+    "development_already_explored": true,
+    "scenario_3_independent_groups": 1,
+    "claim": "Exploratory evaluation of a predeclared procedure on reused primary-train development groups; no independent confirmatory accuracy claim."
+  },
+  "environment": {
+    "machine": "arm64",
+    "dependencies": {
+      "numpy": "2.4.4",
+      "pandas": "3.0.2",
+      "scikit-learn": "1.8.0",
+      "matplotlib": "3.10.8",
+      "torch": "2.12.0",
+      "tqdm": "4.67.3"
+    }
+  },
+  "verification": [
+    "source/model/state/input/threshold/result hashes unchanged",
+    "exact frozen replay and saved metrics",
+    "nine inner role rotations have group isolation and both endpoint classes",
+    "full unittest suite",
+    "compileall",
+    "bash syntax and git whitespace",
+    "synthetic regression in a separate temporary copy"
+  ],
+  "artifact_policy": "New artifacts in isolated directories; datasets, IDs, model weights, full predictions and personal mount paths remain outside Git. Save snapshot/report/incremental patch for each step."
+}

@@ -112,7 +112,9 @@ def _feature_policy(contract: dict, config: dict, state: dict) -> str:
             raise ValueError('Unsupported CERT normal window policy')
         if contract.get('sequence_policy') != CERT_SEQUENCE_POLICY:
             raise ValueError('Unsupported CERT sequence policy')
-        return policy
+        from datasets.cert_context import validate_variant
+        validate_variant(contract, config, state)
+        return contract.get('feature_variant', policy)
     if scenario != 'synthetic':
         raise ValueError(f'Unsupported prepared scenario: {scenario}')
     if (contract.get('history_policy') is not None or state.get('policy') is not None

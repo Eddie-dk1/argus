@@ -1,0 +1,75 @@
+{
+  "schema_version": "argus.cert_s4_comparison_engine.v1",
+  "plan_id": "cert_s4_comparison_engine_v1",
+  "step": 4,
+  "fixed_on": "2026-11-16",
+  "quality_contribution": "Implementation and preservation checks for the predeclared quality procedure; no new detection estimate.",
+  "quality_protocol": {
+    "path": "configs/cert_s4_quality_v1.json",
+    "sha256": "7532fdef06f767ef40fc80d65780fb6c5dbaa57067273b5ca65ba6c91a6b404c"
+  },
+  "control_bindings": {
+    "path": "configs/cert_s4_control_bindings_v1.json",
+    "sha256": "2cd879b4db86fcb73e44e7d4538adb1296751d6d62942f4a3fb072771b195d60"
+  },
+  "hypothesis": "The four declared composition ratios can be tested without changing common features; isolated fit/calibration/selection/assessment and durable budgets prevent leakage or post-result trial expansion.",
+  "control": "All saved CERT weights, source preparations, input arrays, thresholds, profiles and results remain immutable.",
+  "population": "Original primary train only, same three saved outer incident-group folds, same nine declared inner rotations. This step executes research planning only; functional fits use fabricated fixtures.",
+  "features": {
+    "variant": "cert_s4_file_usb_rolling_context_v1",
+    "base_policy": "cert_causal_file_usb_rolling_v4",
+    "ratios": "Exactly the four formula names/numerators/denominators in the frozen quality protocol.",
+    "zero_denominator": 0,
+    "scaler": "Fit-only mean/population std; std<=1e-12 replaced by1. Preserve literal base CSV fields and old frozen state entries."
+  },
+  "engine": {
+    "stages": [
+      "fit-only preparation",
+      "model fit",
+      "calibration and checkpoint freeze",
+      "frozen inner selection",
+      "immutable per-fold variant choice",
+      "final fit/calibration roles from saved folds",
+      "frozen outer assessment"
+    ],
+    "ranking": "Exactly the six ordered criteria in cert_s4_quality_v1; require three complete, defined selection reports.",
+    "budgets": "Durable preallocated attempts, including failed/interrupted jobs. No automatic retry. Fixed117-new-fit matrix; no unassigned slots. Cumulative serial cycle wall time includes preprocessing/calibration/inference. Worker deadline enforced by parent.",
+    "reuse": "Only identical source/config/seed/model semantics, roles, input order, numeric arrays and state. Cache keys bind fit/role populations, raw/source hashes, feature policy/schema, preprocessing config/code/state. No fallback fit on failed reuse.",
+    "freeze": "Separate sealed selections and operating bundles. LSTM checkpoint chosen by unchanged legacy calibration rule before FP1/FP2 profiles.",
+    "cpu": {
+      "workers": 1,
+      "threads": 1,
+      "gpu": false
+    },
+    "initialization": "Write sealed execution plan, exact role assignments and both locked cycle matrices. No real-data preprocessing/model fit.",
+    "research_execution": "Explicit quality-study run with cycle A or B, separately requested in steps5-6; not executed in step4."
+  },
+  "cli": {
+    "investigate": "Existing guarded runner or sealed investigation view.",
+    "references": "Existing guarded runner or sealed references view.",
+    "quality_study": "plan, status, explicit run; lazy imports preserve S3 tabular commands."
+  },
+  "validation": {
+    "seeds": [
+      42
+    ],
+    "fixtures": "Small fabricated CERT-schema fixtures. Fixed formulas, zero denominators, label/provenance independence, causal/fold isolation, exact common values, cache/reuse mismatch refusal, immutable ranking, budget failures/deadlines, tiny HGB/RF and window/endpoint LSTM end-to-end checks.",
+    "research_fits": 0,
+    "real_data_preprocessing_fits": 0,
+    "real_data_threshold_selections": 0,
+    "synthetic_regression": "Separate temporary project copy; preserve public reference.",
+    "saved_control_preservation": {
+      "passes": 1,
+      "pinned_plan": "configs/s3_frozen_diagnostics_v1.json",
+      "maximum_frozen_model_replays": 69,
+      "decision_profiles_replayed": 87,
+      "role_reports": 390,
+      "research_fits": 0
+    }
+  },
+  "limits": [
+    "Reused development data, not independent confirmation.",
+    "CERT test consumed2026-11-13 and remains closed.",
+    "No active model/profile/threshold promotion; quality cycles5-6 remain separate."
+  ]
+}
