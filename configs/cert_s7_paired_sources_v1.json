@@ -1,0 +1,23 @@
+{
+  "rf_barrier_sha256": "c35aa5309719ff206b8d34cf2ea3be9d58f1f28122e75e3212aa7badb1d7e902",
+  "predictions": {
+    "1": {
+      "HGB H0": "83e1ac3aa5149a912b60de36ed4e91582e6c26bc36f0bcb8209f5e27c2b20fd6",
+      "HGB S6": "6aa66fd5b1d9ed2775187af97eab9dc82949d10e1d4b060cdf86e9199afc1039",
+      "RF A": "11642483f961cf863254025bd1852c4ba29628f2cd6ce6acfc83a4de1f1c6b9f",
+      "RF B": "eff7d81e7f56c861f399dd8e7d078c82643a9472ba74a9ac49c9bc65ac4b6260"
+    },
+    "2": {
+      "HGB H0": "0340703a70d565c5e6b5d98ad0c8c69eaea319ed3f5645aa93882d4431dcbcd3",
+      "HGB S6": "5cd0eb96e0aaebe8ac5d9a22499644b8d70533470198d6f892c5d8522e26dbac",
+      "RF A": "863fef53698902afb347acf480089706d78155d884dbc4a52e4875313258e87d",
+      "RF B": "a8ededf3a708bb92d377493a1dcf3755754192e6dcd12b06a9a37aefc77caae4"
+    },
+    "3": {
+      "HGB H0": "9a411dcb81a82258c64cee56eb8acbaf636f026ea4f563bbfa9907be2282149a",
+      "HGB S6": "c52ccab5f8d9456e0fbfcaf69a583d91785fbd7c73ee8065c420e17b543a12c0",
+      "RF A": "e4ae692efd1431c9f1f9e164479b42fbe655d84a60082b894731984f55f82156",
+      "RF B": "82d7256b36f6113e7dd82f2ed0ad56bb5a9ac099085cb2189d397b9c0f85373e"
+    }
+  }
+}
