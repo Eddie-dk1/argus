@@ -1,0 +1,1951 @@
+{
+  "protocol": "6c42967a2d9768c3238758c9fbc9e2f7289a419c19de8c437b3631cb7297f28a",
+  "trials": {
+    "42": {
+      "folds": [
+        {
+          "A": {
+            "metrics": {
+              "precision": 0.8490566037735849,
+              "recall": 0.8108108108108109,
+              "f1_score": 0.8294930875576036,
+              "accuracy": 0.9988715899906982,
+              "false_positive_rate": 0.0004896185565432929,
+              "confusion_matrix": [
+                [
+                  65325,
+                  32
+                ],
+                [
+                  42,
+                  180
+                ]
+              ],
+              "support": {
+                "normal": 65357,
+                "anomaly": 222,
+                "total": 65579
+              },
+              "anomaly_prevalence": 0.0033852300279052744,
+              "roc_auc": 0.9719188870771717,
+              "pr_auc": 0.8454541403598271
+            },
+            "budget": 65,
+            "passed": true,
+            "fp_per_1000": 0.489618556543293,
+            "affected_accounts": 13,
+            "detected_groups": 10,
+            "scenarios": {
+              "1": {
+                "support": 10,
+                "tp": 7
+              },
+              "2": {
+                "support": 180,
+                "tp": 165
+              },
+              "3": {
+                "support": 32,
+                "tp": 8
+              }
+            }
+          },
+          "B": {
+            "metrics": {
+              "precision": 0.8490566037735849,
+              "recall": 0.8108108108108109,
+              "f1_score": 0.8294930875576036,
+              "accuracy": 0.9988715899906982,
+              "false_positive_rate": 0.0004896185565432929,
+              "confusion_matrix": [
+                [
+                  65325,
+                  32
+                ],
+                [
+                  42,
+                  180
+                ]
+              ],
+              "support": {
+                "normal": 65357,
+                "anomaly": 222,
+                "total": 65579
+              },
+              "anomaly_prevalence": 0.0033852300279052744,
+              "roc_auc": 0.9719188870771717,
+              "pr_auc": 0.8454541403598271
+            },
+            "budget": 65,
+            "passed": true,
+            "fp_per_1000": 0.489618556543293,
+            "affected_accounts": 13,
+            "detected_groups": 10,
+            "scenarios": {
+              "1": {
+                "support": 10,
+                "tp": 7
+              },
+              "2": {
+                "support": 180,
+                "tp": 165
+              },
+              "3": {
+                "support": 32,
+                "tp": 8
+              }
+            }
+          },
+          "paired": {
+            "recovered": 0,
+            "new_fn": 0,
+            "removed_fp": 0,
+            "new_fp": 0,
+            "relieved_accounts": 0,
+            "new_accounts": 0,
+            "lost_groups": 0
+          },
+          "recall_guard": true,
+          "ordered_ids": "e9593c8d82b2bad70a48e419fec0e303d1e7179e5eed704eed91f6936c0f280d",
+          "decisions_sha256": "c3e4d4143e8b3bf7b0b6f03f146ffc423869467b16883d4ef36ddc91e2dc119b",
+          "freeze": {
+            "seed": 42,
+            "fold": 1,
+            "variant": "Q1",
+            "A": 0.7773877255684399,
+            "B": 0.7773877255684399,
+            "strata": [
+              {
+                "groups": 40,
+                "background": 13040,
+                "budget": 13,
+                "fp_A": 12,
+                "fp_B": 12
+              },
+              {
+                "groups": 39,
+                "background": 13205,
+                "budget": 13,
+                "fp_A": 5,
+                "fp_B": 5
+              }
+            ],
+            "operator": ">=",
+            "model_sha256": "2495ddf447f512405cfc30f7d868d346333244c52ad379ae4826965666e7fd93",
+            "input_seals": {
+              "train": {
+                "days": 106132,
+                "matrix_rows": 106132,
+                "input_sha256": "870d5120e3b86ad6f2553790709e62bbca7f1796610efa6edebe365877f123d8"
+              },
+              "validation": {
+                "days": 26638,
+                "matrix_rows": 26322,
+                "input_sha256": "84c31ead83ee6b44a4c7ed315008e08988f88fcda18b5b22b0810e8c80ef6e36"
+              },
+              "assessment": {
+                "days": 66395,
+                "matrix_rows": 65579,
+                "input_sha256": "91049ccd5f1f822dcb8eb4d72178cfb9dd383a368c88080a2e2a722e2d76507c"
+              }
+            },
+            "personal_seals": {
+              "assessment_history.npz": "4fcc05fc7fd90a5280d635fde9616135898bff054b14aacefc8c923f1ad588aa",
+              "assessment_personal.npy": "416c76ed7ab806759b83bd69d177d0c889577f56b791096e883a409004cd378e",
+              "state.json": "e2329e9ac62e6add29e7040d751e6195d5088a2a6fc06d47c0751f331d8c6f07",
+              "train_history.npz": "dbea70f08252a24942f431e72e758e9395e9102758a9e976faba176ba70b3cc0",
+              "train_personal.npy": "2f66b2bf57aabc2e15d5801a45bcf33f03c2f51d439a19cc6ff12307a5a9640c",
+              "validation_history.npz": "6c5c4bd082f676bad86314db6a2aa33e35baf33bdb53603b6fca895a804a54dd",
+              "validation_personal.npy": "1aa641b971419afc514133c2d564e4910b59edc4a19919d656c9b5497cd4da75"
+            },
+            "fit_order": "af91d8a4147b8a8620947fbf6615013f447c5fcdb2d1dcbd74ff73151563374d",
+            "calibration_order": "c8b4439175f781aa9d1116a95a2f52459dab83d63998c089daeb6594a5251979",
+            "calibration": {
+              "A": {
+                "precision": 0.8089887640449438,
+                "recall": 0.935064935064935,
+                "f1_score": 0.8674698795180723,
+                "accuracy": 0.9991641972494492,
+                "false_positive_rate": 0.0006477424271289769,
+                "confusion_matrix": [
+                  [
+                    26228,
+                    17
+                  ],
+                  [
+                    5,
+                    72
+                  ]
+                ],
+                "support": {
+                  "normal": 26245,
+                  "anomaly": 77,
+                  "total": 26322
+                },
+                "anomaly_prevalence": 0.002925309626928045,
+                "roc_auc": 0.9922176889599256,
+                "pr_auc": 0.928807646978821
+              },
+              "B": {
+                "precision": 0.8089887640449438,
+                "recall": 0.935064935064935,
+                "f1_score": 0.8674698795180723,
+                "accuracy": 0.9991641972494492,
+                "false_positive_rate": 0.0006477424271289769,
+                "confusion_matrix": [
+                  [
+                    26228,
+                    17
+                  ],
+                  [
+                    5,
+                    72
+                  ]
+                ],
+                "support": {
+                  "normal": 26245,
+                  "anomaly": 77,
+                  "total": 26322
+                },
+                "anomaly_prevalence": 0.002925309626928045,
+                "roc_auc": 0.9922176889599256,
+                "pr_auc": 0.928807646978821
+              }
+            }
+          }
+        },
+        {
+          "A": {
+            "metrics": {
+              "precision": 0.9339622641509434,
+              "recall": 0.8959276018099548,
+              "f1_score": 0.9145496535796767,
+              "accuracy": 0.9994359670116922,
+              "false_positive_rate": 0.00021413931291871884,
+              "confusion_matrix": [
+                [
+                  65364,
+                  14
+                ],
+                [
+                  23,
+                  198
+                ]
+              ],
+              "support": {
+                "normal": 65378,
+                "anomaly": 221,
+                "total": 65599
+              },
+              "anomaly_prevalence": 0.003368953795027363,
+              "roc_auc": 0.9981169029004873,
+              "pr_auc": 0.9549765995892369
+            },
+            "budget": 65,
+            "passed": true,
+            "fp_per_1000": 0.21413931291871882,
+            "affected_accounts": 11,
+            "detected_groups": 15,
+            "scenarios": {
+              "1": {
+                "support": 25,
+                "tp": 18
+              },
+              "2": {
+                "support": 196,
+                "tp": 180
+              },
+              "3": {
+                "support": 0,
+                "tp": 0
+              }
+            }
+          },
+          "B": {
+            "metrics": {
+              "precision": 0.9339622641509434,
+              "recall": 0.8959276018099548,
+              "f1_score": 0.9145496535796767,
+              "accuracy": 0.9994359670116922,
+              "false_positive_rate": 0.00021413931291871884,
+              "confusion_matrix": [
+                [
+                  65364,
+                  14
+                ],
+                [
+                  23,
+                  198
+                ]
+              ],
+              "support": {
+                "normal": 65378,
+                "anomaly": 221,
+                "total": 65599
+              },
+              "anomaly_prevalence": 0.003368953795027363,
+              "roc_auc": 0.9981169029004873,
+              "pr_auc": 0.9549765995892369
+            },
+            "budget": 65,
+            "passed": true,
+            "fp_per_1000": 0.21413931291871882,
+            "affected_accounts": 11,
+            "detected_groups": 15,
+            "scenarios": {
+              "1": {
+                "support": 25,
+                "tp": 18
+              },
+              "2": {
+                "support": 196,
+                "tp": 180
+              },
+              "3": {
+                "support": 0,
+                "tp": 0
+              }
+            }
+          },
+          "paired": {
+            "recovered": 0,
+            "new_fn": 0,
+            "removed_fp": 0,
+            "new_fp": 0,
+            "relieved_accounts": 0,
+            "new_accounts": 0,
+            "lost_groups": 0
+          },
+          "recall_guard": true,
+          "ordered_ids": "d998ca47971811924419c5a742def3cab56d99cbc482c3955c8e25914de1d5e5",
+          "decisions_sha256": "79522d1ce31bf30644c989eb412f6854d5976b3bac932aa5dbec5c370435b63d",
+          "freeze": {
+            "seed": 42,
+            "fold": 2,
+            "variant": "Q3",
+            "A": 0.9465820677651334,
+            "B": 0.9465820677651334,
+            "strata": [
+              {
+                "groups": 39,
+                "background": 12540,
+                "budget": 12,
+                "fp_A": 1,
+                "fp_B": 1
+              },
+              {
+                "groups": 38,
+                "background": 13547,
+                "budget": 13,
+                "fp_A": 7,
+                "fp_B": 7
+              }
+            ],
+            "operator": ">=",
+            "model_sha256": "7cb58ebfced8764a5628a8d0a4337e59672706df73e5369e082e23314592c71a",
+            "input_seals": {
+              "train": {
+                "days": 106256,
+                "matrix_rows": 106256,
+                "input_sha256": "7a53357ec8caa8fa7e051f4232fd0ddbcb5a4433d000d7422a6257ef7535b97d"
+              },
+              "validation": {
+                "days": 26518,
+                "matrix_rows": 26178,
+                "input_sha256": "da4fac28458af9fc5cc97ef4dce70c1360afb84912c58d06bb1a451a3f079e1b"
+              },
+              "assessment": {
+                "days": 66391,
+                "matrix_rows": 65599,
+                "input_sha256": "fd35198f10cc2bec3f5515844ddfaeba9e1a17ab11282688e5f0bdab7eeff5ef"
+              }
+            },
+            "personal_seals": {
+              "assessment_history.npz": "fbb84cc8e8923668c6668d0f7c374ae47b8962d18dc722d7395ee3637fff1b2b",
+              "assessment_personal.npy": "4ef4ef5ab24d345ecc94767a971a194d36cae46bfcdc1053a291d5b8dfc77ec5",
+              "state.json": "8258d5f17bf1d65c73ce702656bd54478e16a330f88fdc205cf4bb54da9366b8",
+              "train_history.npz": "41595a68904c8d6505a3f0b23f75e771634c86a36065008aae90a4955fd7db45",
+              "train_personal.npy": "44965920ed1f41a9d8f63ac3e0868f745fb39d7477df4fa748e0e3e46baa68ff",
+              "validation_history.npz": "6382c82f4a2f480c97265f6ad10de29eec129e450b6117d40a9c0612142ec4b5",
+              "validation_personal.npy": "c5e5d22a69e0198e47ac9d61b9475ffec7b79e0623f9bc025acb19a897e4a180"
+            },
+            "fit_order": "a35500e08bec64c70fb6f01dd308fe9409224afe09d0c0d488985fb5044e4e22",
+            "calibration_order": "269fa79abdc40276bd517ab42410ff4d7f6f33524d0c1e45871db4e6504cd790",
+            "calibration": {
+              "A": {
+                "precision": 0.8888888888888888,
+                "recall": 0.7032967032967034,
+                "f1_score": 0.7852760736196319,
+                "accuracy": 0.9986629994651998,
+                "false_positive_rate": 0.0003066661555564074,
+                "confusion_matrix": [
+                  [
+                    26079,
+                    8
+                  ],
+                  [
+                    27,
+                    64
+                  ]
+                ],
+                "support": {
+                  "normal": 26087,
+                  "anomaly": 91,
+                  "total": 26178
+                },
+                "anomaly_prevalence": 0.0034762013904805563,
+                "roc_auc": 0.971977537546595,
+                "pr_auc": 0.7283139510035621
+              },
+              "B": {
+                "precision": 0.8888888888888888,
+                "recall": 0.7032967032967034,
+                "f1_score": 0.7852760736196319,
+                "accuracy": 0.9986629994651998,
+                "false_positive_rate": 0.0003066661555564074,
+                "confusion_matrix": [
+                  [
+                    26079,
+                    8
+                  ],
+                  [
+                    27,
+                    64
+                  ]
+                ],
+                "support": {
+                  "normal": 26087,
+                  "anomaly": 91,
+                  "total": 26178
+                },
+                "anomaly_prevalence": 0.0034762013904805563,
+                "roc_auc": 0.971977537546595,
+                "pr_auc": 0.7283139510035621
+              }
+            }
+          }
+        },
+        {
+          "A": {
+            "metrics": {
+              "precision": 0.7108433734939759,
+              "recall": 0.8719211822660099,
+              "f1_score": 0.7831858407079646,
+              "accuracy": 0.9985058014545566,
+              "false_positive_rate": 0.0011011868346996207,
+              "confusion_matrix": [
+                [
+                  65312,
+                  72
+                ],
+                [
+                  26,
+                  177
+                ]
+              ],
+              "support": {
+                "normal": 65384,
+                "anomaly": 203,
+                "total": 65587
+              },
+              "anomaly_prevalence": 0.003095125558418589,
+              "roc_auc": 0.9961184218853499,
+              "pr_auc": 0.8952117738623456
+            },
+            "budget": 65,
+            "passed": false,
+            "fp_per_1000": 1.1011868346996208,
+            "affected_accounts": 19,
+            "detected_groups": 13,
+            "scenarios": {
+              "1": {
+                "support": 23,
+                "tp": 18
+              },
+              "2": {
+                "support": 180,
+                "tp": 159
+              },
+              "3": {
+                "support": 0,
+                "tp": 0
+              }
+            }
+          },
+          "B": {
+            "metrics": {
+              "precision": 0.7489361702127659,
+              "recall": 0.8669950738916257,
+              "f1_score": 0.8036529680365296,
+              "accuracy": 0.9986887645417537,
+              "false_positive_rate": 0.000902361433989967,
+              "confusion_matrix": [
+                [
+                  65325,
+                  59
+                ],
+                [
+                  27,
+                  176
+                ]
+              ],
+              "support": {
+                "normal": 65384,
+                "anomaly": 203,
+                "total": 65587
+              },
+              "anomaly_prevalence": 0.003095125558418589,
+              "roc_auc": 0.9961184218853499,
+              "pr_auc": 0.8952117738623456
+            },
+            "budget": 65,
+            "passed": true,
+            "fp_per_1000": 0.9023614339899669,
+            "affected_accounts": 18,
+            "detected_groups": 13,
+            "scenarios": {
+              "1": {
+                "support": 23,
+                "tp": 18
+              },
+              "2": {
+                "support": 180,
+                "tp": 158
+              },
+              "3": {
+                "support": 0,
+                "tp": 0
+              }
+            }
+          },
+          "paired": {
+            "recovered": 0,
+            "new_fn": 1,
+            "removed_fp": 13,
+            "new_fp": 0,
+            "relieved_accounts": 1,
+            "new_accounts": 0,
+            "lost_groups": 0
+          },
+          "recall_guard": true,
+          "ordered_ids": "98b2b41a5049e1f12da220cb2f326dcfbb8c5b63a932398d6b0ad708ed160681",
+          "decisions_sha256": "a1655e92a646023afff4bfc9015395f6de32ac1af90afd46f7b760f61d4923c6",
+          "freeze": {
+            "seed": 42,
+            "fold": 3,
+            "variant": "Q1",
+            "A": 0.7237912775270897,
+            "B": 0.7643881257889428,
+            "strata": [
+              {
+                "groups": 39,
+                "background": 12246,
+                "budget": 12,
+                "fp_A": 3,
+                "fp_B": 3
+              },
+              {
+                "groups": 39,
+                "background": 13882,
+                "budget": 13,
+                "fp_A": 17,
+                "fp_B": 13
+              }
+            ],
+            "operator": ">=",
+            "model_sha256": "8e22541426f484b49d06646bf1a1c6d221441f310d56eadb9f2c8f74ac536016",
+            "input_seals": {
+              "train": {
+                "days": 106222,
+                "matrix_rows": 106222,
+                "input_sha256": "2b2da581958bb1d80a3e0d7b0468de46e4acfa48519ce6e2266b14129a9dd37f"
+              },
+              "validation": {
+                "days": 26564,
+                "matrix_rows": 26220,
+                "input_sha256": "3bd2c7a6509421ce8e473776b207a287676049ac857ed3bcc24029cf6d6ed0bc"
+              },
+              "assessment": {
+                "days": 66379,
+                "matrix_rows": 65587,
+                "input_sha256": "54b77c0a56cb53fe64d64ff1204804b51ec5c87a99a8b1696aa01d53bfe879ac"
+              }
+            },
+            "personal_seals": {
+              "assessment_history.npz": "cf88da20a58e212d6de8b70ff37d555f95b7cf9f13cf4dbd17d28495cb7544a9",
+              "assessment_personal.npy": "46e72145f7c7b80ac893df9aef6877dfe5d62dda9360e2971e35b077e3c8b20c",
+              "state.json": "e5d301e4d057f3d7e8c9954ebd2924b3042536c5b8a9483657bb65f6f9cc5746",
+              "train_history.npz": "381091ad143ed559cf234f0529fa747a43d6603b831d84a6d388c744fb891e04",
+              "train_personal.npy": "c5e61d38eed1c01ad0edaeeb64b4ee3962e7c24aecf0bf9dedac25d42f8a63af",
+              "validation_history.npz": "c79af6875550a056ce645ca45418b0ae31abe16fbf913f5d5ad1e482ca36e89e",
+              "validation_personal.npy": "5b8a56982fdf3329c0d00f27668f4cff0759d11eaaea31bb62395df386191bb0"
+            },
+            "fit_order": "a546814bf53ee2fcc2b06567bfdf64ff9b811f3ff529cf5c997a0be86af2b4f7",
+            "calibration_order": "ad2076b771fc280ceea9241d23af499507ec3a9c77c9e40f9fc5716ce4a88875",
+            "calibration": {
+              "A": {
+                "precision": 0.7701149425287356,
+                "recall": 0.7282608695652174,
+                "f1_score": 0.7486033519553073,
+                "accuracy": 0.9982837528604119,
+                "false_positive_rate": 0.0007654623392529087,
+                "confusion_matrix": [
+                  [
+                    26108,
+                    20
+                  ],
+                  [
+                    25,
+                    67
+                  ]
+                ],
+                "support": {
+                  "normal": 26128,
+                  "anomaly": 92,
+                  "total": 26220
+                },
+                "anomaly_prevalence": 0.0035087719298245615,
+                "roc_auc": 0.9598598205490029,
+                "pr_auc": 0.7359650262151333
+              },
+              "B": {
+                "precision": 0.8048780487804879,
+                "recall": 0.717391304347826,
+                "f1_score": 0.7586206896551724,
+                "accuracy": 0.9983981693363845,
+                "false_positive_rate": 0.000612369871402327,
+                "confusion_matrix": [
+                  [
+                    26112,
+                    16
+                  ],
+                  [
+                    26,
+                    66
+                  ]
+                ],
+                "support": {
+                  "normal": 26128,
+                  "anomaly": 92,
+                  "total": 26220
+                },
+                "anomaly_prevalence": 0.0035087719298245615,
+                "roc_auc": 0.9598598205490029,
+                "pr_auc": 0.7359650262151333
+              }
+            }
+          }
+        }
+      ],
+      "joint_passes": {
+        "A": 2,
+        "B": 3
+      },
+      "passed": true,
+      "resources": {
+        "seconds": 6.276161957997829,
+        "peak_rss_bytes": 859996160,
+        "ssd_bytes": 2121318
+      }
+    },
+    "7": {
+      "folds": [
+        {
+          "A": {
+            "metrics": {
+              "precision": 0.8490566037735849,
+              "recall": 0.8108108108108109,
+              "f1_score": 0.8294930875576036,
+              "accuracy": 0.9988715899906982,
+              "false_positive_rate": 0.0004896185565432929,
+              "confusion_matrix": [
+                [
+                  65325,
+                  32
+                ],
+                [
+                  42,
+                  180
+                ]
+              ],
+              "support": {
+                "normal": 65357,
+                "anomaly": 222,
+                "total": 65579
+              },
+              "anomaly_prevalence": 0.0033852300279052744,
+              "roc_auc": 0.9719188870771717,
+              "pr_auc": 0.8454541403598271
+            },
+            "budget": 65,
+            "passed": true,
+            "fp_per_1000": 0.489618556543293,
+            "affected_accounts": 13,
+            "detected_groups": 10,
+            "scenarios": {
+              "1": {
+                "support": 10,
+                "tp": 7
+              },
+              "2": {
+                "support": 180,
+                "tp": 165
+              },
+              "3": {
+                "support": 32,
+                "tp": 8
+              }
+            }
+          },
+          "B": {
+            "metrics": {
+              "precision": 0.8490566037735849,
+              "recall": 0.8108108108108109,
+              "f1_score": 0.8294930875576036,
+              "accuracy": 0.9988715899906982,
+              "false_positive_rate": 0.0004896185565432929,
+              "confusion_matrix": [
+                [
+                  65325,
+                  32
+                ],
+                [
+                  42,
+                  180
+                ]
+              ],
+              "support": {
+                "normal": 65357,
+                "anomaly": 222,
+                "total": 65579
+              },
+              "anomaly_prevalence": 0.0033852300279052744,
+              "roc_auc": 0.9719188870771717,
+              "pr_auc": 0.8454541403598271
+            },
+            "budget": 65,
+            "passed": true,
+            "fp_per_1000": 0.489618556543293,
+            "affected_accounts": 13,
+            "detected_groups": 10,
+            "scenarios": {
+              "1": {
+                "support": 10,
+                "tp": 7
+              },
+              "2": {
+                "support": 180,
+                "tp": 165
+              },
+              "3": {
+                "support": 32,
+                "tp": 8
+              }
+            }
+          },
+          "paired": {
+            "recovered": 0,
+            "new_fn": 0,
+            "removed_fp": 0,
+            "new_fp": 0,
+            "relieved_accounts": 0,
+            "new_accounts": 0,
+            "lost_groups": 0
+          },
+          "recall_guard": true,
+          "ordered_ids": "e9593c8d82b2bad70a48e419fec0e303d1e7179e5eed704eed91f6936c0f280d",
+          "decisions_sha256": "c3e4d4143e8b3bf7b0b6f03f146ffc423869467b16883d4ef36ddc91e2dc119b",
+          "freeze": {
+            "seed": 7,
+            "fold": 1,
+            "variant": "Q1",
+            "A": 0.7773877255684399,
+            "B": 0.7773877255684399,
+            "strata": [
+              {
+                "groups": 40,
+                "background": 13040,
+                "budget": 13,
+                "fp_A": 12,
+                "fp_B": 12
+              },
+              {
+                "groups": 39,
+                "background": 13205,
+                "budget": 13,
+                "fp_A": 5,
+                "fp_B": 5
+              }
+            ],
+            "operator": ">=",
+            "model_sha256": "44e04b34d0028128df2947362fea860dcfc8bf52e132f06b4d9dcab3c99a5cc4",
+            "input_seals": {
+              "train": {
+                "days": 106132,
+                "matrix_rows": 106132,
+                "input_sha256": "870d5120e3b86ad6f2553790709e62bbca7f1796610efa6edebe365877f123d8"
+              },
+              "validation": {
+                "days": 26638,
+                "matrix_rows": 26322,
+                "input_sha256": "84c31ead83ee6b44a4c7ed315008e08988f88fcda18b5b22b0810e8c80ef6e36"
+              },
+              "assessment": {
+                "days": 66395,
+                "matrix_rows": 65579,
+                "input_sha256": "91049ccd5f1f822dcb8eb4d72178cfb9dd383a368c88080a2e2a722e2d76507c"
+              }
+            },
+            "personal_seals": {
+              "assessment_history.npz": "4fcc05fc7fd90a5280d635fde9616135898bff054b14aacefc8c923f1ad588aa",
+              "assessment_personal.npy": "416c76ed7ab806759b83bd69d177d0c889577f56b791096e883a409004cd378e",
+              "state.json": "e2329e9ac62e6add29e7040d751e6195d5088a2a6fc06d47c0751f331d8c6f07",
+              "train_history.npz": "dbea70f08252a24942f431e72e758e9395e9102758a9e976faba176ba70b3cc0",
+              "train_personal.npy": "2f66b2bf57aabc2e15d5801a45bcf33f03c2f51d439a19cc6ff12307a5a9640c",
+              "validation_history.npz": "6c5c4bd082f676bad86314db6a2aa33e35baf33bdb53603b6fca895a804a54dd",
+              "validation_personal.npy": "1aa641b971419afc514133c2d564e4910b59edc4a19919d656c9b5497cd4da75"
+            },
+            "fit_order": "af91d8a4147b8a8620947fbf6615013f447c5fcdb2d1dcbd74ff73151563374d",
+            "calibration_order": "c8b4439175f781aa9d1116a95a2f52459dab83d63998c089daeb6594a5251979",
+            "calibration": {
+              "A": {
+                "precision": 0.8089887640449438,
+                "recall": 0.935064935064935,
+                "f1_score": 0.8674698795180723,
+                "accuracy": 0.9991641972494492,
+                "false_positive_rate": 0.0006477424271289769,
+                "confusion_matrix": [
+                  [
+                    26228,
+                    17
+                  ],
+                  [
+                    5,
+                    72
+                  ]
+                ],
+                "support": {
+                  "normal": 26245,
+                  "anomaly": 77,
+                  "total": 26322
+                },
+                "anomaly_prevalence": 0.002925309626928045,
+                "roc_auc": 0.9922176889599256,
+                "pr_auc": 0.928807646978821
+              },
+              "B": {
+                "precision": 0.8089887640449438,
+                "recall": 0.935064935064935,
+                "f1_score": 0.8674698795180723,
+                "accuracy": 0.9991641972494492,
+                "false_positive_rate": 0.0006477424271289769,
+                "confusion_matrix": [
+                  [
+                    26228,
+                    17
+                  ],
+                  [
+                    5,
+                    72
+                  ]
+                ],
+                "support": {
+                  "normal": 26245,
+                  "anomaly": 77,
+                  "total": 26322
+                },
+                "anomaly_prevalence": 0.002925309626928045,
+                "roc_auc": 0.9922176889599256,
+                "pr_auc": 0.928807646978821
+              }
+            }
+          }
+        },
+        {
+          "A": {
+            "metrics": {
+              "precision": 0.9339622641509434,
+              "recall": 0.8959276018099548,
+              "f1_score": 0.9145496535796767,
+              "accuracy": 0.9994359670116922,
+              "false_positive_rate": 0.00021413931291871884,
+              "confusion_matrix": [
+                [
+                  65364,
+                  14
+                ],
+                [
+                  23,
+                  198
+                ]
+              ],
+              "support": {
+                "normal": 65378,
+                "anomaly": 221,
+                "total": 65599
+              },
+              "anomaly_prevalence": 0.003368953795027363,
+              "roc_auc": 0.9981169029004873,
+              "pr_auc": 0.9549765995892369
+            },
+            "budget": 65,
+            "passed": true,
+            "fp_per_1000": 0.21413931291871882,
+            "affected_accounts": 11,
+            "detected_groups": 15,
+            "scenarios": {
+              "1": {
+                "support": 25,
+                "tp": 18
+              },
+              "2": {
+                "support": 196,
+                "tp": 180
+              },
+              "3": {
+                "support": 0,
+                "tp": 0
+              }
+            }
+          },
+          "B": {
+            "metrics": {
+              "precision": 0.9339622641509434,
+              "recall": 0.8959276018099548,
+              "f1_score": 0.9145496535796767,
+              "accuracy": 0.9994359670116922,
+              "false_positive_rate": 0.00021413931291871884,
+              "confusion_matrix": [
+                [
+                  65364,
+                  14
+                ],
+                [
+                  23,
+                  198
+                ]
+              ],
+              "support": {
+                "normal": 65378,
+                "anomaly": 221,
+                "total": 65599
+              },
+              "anomaly_prevalence": 0.003368953795027363,
+              "roc_auc": 0.9981169029004873,
+              "pr_auc": 0.9549765995892369
+            },
+            "budget": 65,
+            "passed": true,
+            "fp_per_1000": 0.21413931291871882,
+            "affected_accounts": 11,
+            "detected_groups": 15,
+            "scenarios": {
+              "1": {
+                "support": 25,
+                "tp": 18
+              },
+              "2": {
+                "support": 196,
+                "tp": 180
+              },
+              "3": {
+                "support": 0,
+                "tp": 0
+              }
+            }
+          },
+          "paired": {
+            "recovered": 0,
+            "new_fn": 0,
+            "removed_fp": 0,
+            "new_fp": 0,
+            "relieved_accounts": 0,
+            "new_accounts": 0,
+            "lost_groups": 0
+          },
+          "recall_guard": true,
+          "ordered_ids": "d998ca47971811924419c5a742def3cab56d99cbc482c3955c8e25914de1d5e5",
+          "decisions_sha256": "79522d1ce31bf30644c989eb412f6854d5976b3bac932aa5dbec5c370435b63d",
+          "freeze": {
+            "seed": 7,
+            "fold": 2,
+            "variant": "Q3",
+            "A": 0.9465820677651334,
+            "B": 0.9465820677651334,
+            "strata": [
+              {
+                "groups": 39,
+                "background": 12540,
+                "budget": 12,
+                "fp_A": 1,
+                "fp_B": 1
+              },
+              {
+                "groups": 38,
+                "background": 13547,
+                "budget": 13,
+                "fp_A": 7,
+                "fp_B": 7
+              }
+            ],
+            "operator": ">=",
+            "model_sha256": "eb665b4b63fb604c5145ed5f8543a70b456ccba49d0870219ae65f456638db42",
+            "input_seals": {
+              "train": {
+                "days": 106256,
+                "matrix_rows": 106256,
+                "input_sha256": "7a53357ec8caa8fa7e051f4232fd0ddbcb5a4433d000d7422a6257ef7535b97d"
+              },
+              "validation": {
+                "days": 26518,
+                "matrix_rows": 26178,
+                "input_sha256": "da4fac28458af9fc5cc97ef4dce70c1360afb84912c58d06bb1a451a3f079e1b"
+              },
+              "assessment": {
+                "days": 66391,
+                "matrix_rows": 65599,
+                "input_sha256": "fd35198f10cc2bec3f5515844ddfaeba9e1a17ab11282688e5f0bdab7eeff5ef"
+              }
+            },
+            "personal_seals": {
+              "assessment_history.npz": "fbb84cc8e8923668c6668d0f7c374ae47b8962d18dc722d7395ee3637fff1b2b",
+              "assessment_personal.npy": "4ef4ef5ab24d345ecc94767a971a194d36cae46bfcdc1053a291d5b8dfc77ec5",
+              "state.json": "8258d5f17bf1d65c73ce702656bd54478e16a330f88fdc205cf4bb54da9366b8",
+              "train_history.npz": "41595a68904c8d6505a3f0b23f75e771634c86a36065008aae90a4955fd7db45",
+              "train_personal.npy": "44965920ed1f41a9d8f63ac3e0868f745fb39d7477df4fa748e0e3e46baa68ff",
+              "validation_history.npz": "6382c82f4a2f480c97265f6ad10de29eec129e450b6117d40a9c0612142ec4b5",
+              "validation_personal.npy": "c5e5d22a69e0198e47ac9d61b9475ffec7b79e0623f9bc025acb19a897e4a180"
+            },
+            "fit_order": "a35500e08bec64c70fb6f01dd308fe9409224afe09d0c0d488985fb5044e4e22",
+            "calibration_order": "269fa79abdc40276bd517ab42410ff4d7f6f33524d0c1e45871db4e6504cd790",
+            "calibration": {
+              "A": {
+                "precision": 0.8888888888888888,
+                "recall": 0.7032967032967034,
+                "f1_score": 0.7852760736196319,
+                "accuracy": 0.9986629994651998,
+                "false_positive_rate": 0.0003066661555564074,
+                "confusion_matrix": [
+                  [
+                    26079,
+                    8
+                  ],
+                  [
+                    27,
+                    64
+                  ]
+                ],
+                "support": {
+                  "normal": 26087,
+                  "anomaly": 91,
+                  "total": 26178
+                },
+                "anomaly_prevalence": 0.0034762013904805563,
+                "roc_auc": 0.971977537546595,
+                "pr_auc": 0.7283139510035621
+              },
+              "B": {
+                "precision": 0.8888888888888888,
+                "recall": 0.7032967032967034,
+                "f1_score": 0.7852760736196319,
+                "accuracy": 0.9986629994651998,
+                "false_positive_rate": 0.0003066661555564074,
+                "confusion_matrix": [
+                  [
+                    26079,
+                    8
+                  ],
+                  [
+                    27,
+                    64
+                  ]
+                ],
+                "support": {
+                  "normal": 26087,
+                  "anomaly": 91,
+                  "total": 26178
+                },
+                "anomaly_prevalence": 0.0034762013904805563,
+                "roc_auc": 0.971977537546595,
+                "pr_auc": 0.7283139510035621
+              }
+            }
+          }
+        },
+        {
+          "A": {
+            "metrics": {
+              "precision": 0.7108433734939759,
+              "recall": 0.8719211822660099,
+              "f1_score": 0.7831858407079646,
+              "accuracy": 0.9985058014545566,
+              "false_positive_rate": 0.0011011868346996207,
+              "confusion_matrix": [
+                [
+                  65312,
+                  72
+                ],
+                [
+                  26,
+                  177
+                ]
+              ],
+              "support": {
+                "normal": 65384,
+                "anomaly": 203,
+                "total": 65587
+              },
+              "anomaly_prevalence": 0.003095125558418589,
+              "roc_auc": 0.9961184218853499,
+              "pr_auc": 0.8952117738623456
+            },
+            "budget": 65,
+            "passed": false,
+            "fp_per_1000": 1.1011868346996208,
+            "affected_accounts": 19,
+            "detected_groups": 13,
+            "scenarios": {
+              "1": {
+                "support": 23,
+                "tp": 18
+              },
+              "2": {
+                "support": 180,
+                "tp": 159
+              },
+              "3": {
+                "support": 0,
+                "tp": 0
+              }
+            }
+          },
+          "B": {
+            "metrics": {
+              "precision": 0.7489361702127659,
+              "recall": 0.8669950738916257,
+              "f1_score": 0.8036529680365296,
+              "accuracy": 0.9986887645417537,
+              "false_positive_rate": 0.000902361433989967,
+              "confusion_matrix": [
+                [
+                  65325,
+                  59
+                ],
+                [
+                  27,
+                  176
+                ]
+              ],
+              "support": {
+                "normal": 65384,
+                "anomaly": 203,
+                "total": 65587
+              },
+              "anomaly_prevalence": 0.003095125558418589,
+              "roc_auc": 0.9961184218853499,
+              "pr_auc": 0.8952117738623456
+            },
+            "budget": 65,
+            "passed": true,
+            "fp_per_1000": 0.9023614339899669,
+            "affected_accounts": 18,
+            "detected_groups": 13,
+            "scenarios": {
+              "1": {
+                "support": 23,
+                "tp": 18
+              },
+              "2": {
+                "support": 180,
+                "tp": 158
+              },
+              "3": {
+                "support": 0,
+                "tp": 0
+              }
+            }
+          },
+          "paired": {
+            "recovered": 0,
+            "new_fn": 1,
+            "removed_fp": 13,
+            "new_fp": 0,
+            "relieved_accounts": 1,
+            "new_accounts": 0,
+            "lost_groups": 0
+          },
+          "recall_guard": true,
+          "ordered_ids": "98b2b41a5049e1f12da220cb2f326dcfbb8c5b63a932398d6b0ad708ed160681",
+          "decisions_sha256": "a1655e92a646023afff4bfc9015395f6de32ac1af90afd46f7b760f61d4923c6",
+          "freeze": {
+            "seed": 7,
+            "fold": 3,
+            "variant": "Q1",
+            "A": 0.7237912775270897,
+            "B": 0.7643881257889428,
+            "strata": [
+              {
+                "groups": 39,
+                "background": 12246,
+                "budget": 12,
+                "fp_A": 3,
+                "fp_B": 3
+              },
+              {
+                "groups": 39,
+                "background": 13882,
+                "budget": 13,
+                "fp_A": 17,
+                "fp_B": 13
+              }
+            ],
+            "operator": ">=",
+            "model_sha256": "3c55bef944b3d171fdef812cfc5e6f604b0867ff69eca67c7e0545320c256de9",
+            "input_seals": {
+              "train": {
+                "days": 106222,
+                "matrix_rows": 106222,
+                "input_sha256": "2b2da581958bb1d80a3e0d7b0468de46e4acfa48519ce6e2266b14129a9dd37f"
+              },
+              "validation": {
+                "days": 26564,
+                "matrix_rows": 26220,
+                "input_sha256": "3bd2c7a6509421ce8e473776b207a287676049ac857ed3bcc24029cf6d6ed0bc"
+              },
+              "assessment": {
+                "days": 66379,
+                "matrix_rows": 65587,
+                "input_sha256": "54b77c0a56cb53fe64d64ff1204804b51ec5c87a99a8b1696aa01d53bfe879ac"
+              }
+            },
+            "personal_seals": {
+              "assessment_history.npz": "cf88da20a58e212d6de8b70ff37d555f95b7cf9f13cf4dbd17d28495cb7544a9",
+              "assessment_personal.npy": "46e72145f7c7b80ac893df9aef6877dfe5d62dda9360e2971e35b077e3c8b20c",
+              "state.json": "e5d301e4d057f3d7e8c9954ebd2924b3042536c5b8a9483657bb65f6f9cc5746",
+              "train_history.npz": "381091ad143ed559cf234f0529fa747a43d6603b831d84a6d388c744fb891e04",
+              "train_personal.npy": "c5e61d38eed1c01ad0edaeeb64b4ee3962e7c24aecf0bf9dedac25d42f8a63af",
+              "validation_history.npz": "c79af6875550a056ce645ca45418b0ae31abe16fbf913f5d5ad1e482ca36e89e",
+              "validation_personal.npy": "5b8a56982fdf3329c0d00f27668f4cff0759d11eaaea31bb62395df386191bb0"
+            },
+            "fit_order": "a546814bf53ee2fcc2b06567bfdf64ff9b811f3ff529cf5c997a0be86af2b4f7",
+            "calibration_order": "ad2076b771fc280ceea9241d23af499507ec3a9c77c9e40f9fc5716ce4a88875",
+            "calibration": {
+              "A": {
+                "precision": 0.7701149425287356,
+                "recall": 0.7282608695652174,
+                "f1_score": 0.7486033519553073,
+                "accuracy": 0.9982837528604119,
+                "false_positive_rate": 0.0007654623392529087,
+                "confusion_matrix": [
+                  [
+                    26108,
+                    20
+                  ],
+                  [
+                    25,
+                    67
+                  ]
+                ],
+                "support": {
+                  "normal": 26128,
+                  "anomaly": 92,
+                  "total": 26220
+                },
+                "anomaly_prevalence": 0.0035087719298245615,
+                "roc_auc": 0.9598598205490029,
+                "pr_auc": 0.7359650262151333
+              },
+              "B": {
+                "precision": 0.8048780487804879,
+                "recall": 0.717391304347826,
+                "f1_score": 0.7586206896551724,
+                "accuracy": 0.9983981693363845,
+                "false_positive_rate": 0.000612369871402327,
+                "confusion_matrix": [
+                  [
+                    26112,
+                    16
+                  ],
+                  [
+                    26,
+                    66
+                  ]
+                ],
+                "support": {
+                  "normal": 26128,
+                  "anomaly": 92,
+                  "total": 26220
+                },
+                "anomaly_prevalence": 0.0035087719298245615,
+                "roc_auc": 0.9598598205490029,
+                "pr_auc": 0.7359650262151333
+              }
+            }
+          }
+        }
+      ],
+      "joint_passes": {
+        "A": 2,
+        "B": 3
+      },
+      "passed": true,
+      "resources": {
+        "seconds": 34.28147387492936,
+        "peak_rss_bytes": 925696000,
+        "ssd_bytes": 5453393
+      }
+    },
+    "21": {
+      "folds": [
+        {
+          "A": {
+            "metrics": {
+              "precision": 0.8490566037735849,
+              "recall": 0.8108108108108109,
+              "f1_score": 0.8294930875576036,
+              "accuracy": 0.9988715899906982,
+              "false_positive_rate": 0.0004896185565432929,
+              "confusion_matrix": [
+                [
+                  65325,
+                  32
+                ],
+                [
+                  42,
+                  180
+                ]
+              ],
+              "support": {
+                "normal": 65357,
+                "anomaly": 222,
+                "total": 65579
+              },
+              "anomaly_prevalence": 0.0033852300279052744,
+              "roc_auc": 0.9719188870771717,
+              "pr_auc": 0.8454541403598271
+            },
+            "budget": 65,
+            "passed": true,
+            "fp_per_1000": 0.489618556543293,
+            "affected_accounts": 13,
+            "detected_groups": 10,
+            "scenarios": {
+              "1": {
+                "support": 10,
+                "tp": 7
+              },
+              "2": {
+                "support": 180,
+                "tp": 165
+              },
+              "3": {
+                "support": 32,
+                "tp": 8
+              }
+            }
+          },
+          "B": {
+            "metrics": {
+              "precision": 0.8490566037735849,
+              "recall": 0.8108108108108109,
+              "f1_score": 0.8294930875576036,
+              "accuracy": 0.9988715899906982,
+              "false_positive_rate": 0.0004896185565432929,
+              "confusion_matrix": [
+                [
+                  65325,
+                  32
+                ],
+                [
+                  42,
+                  180
+                ]
+              ],
+              "support": {
+                "normal": 65357,
+                "anomaly": 222,
+                "total": 65579
+              },
+              "anomaly_prevalence": 0.0033852300279052744,
+              "roc_auc": 0.9719188870771717,
+              "pr_auc": 0.8454541403598271
+            },
+            "budget": 65,
+            "passed": true,
+            "fp_per_1000": 0.489618556543293,
+            "affected_accounts": 13,
+            "detected_groups": 10,
+            "scenarios": {
+              "1": {
+                "support": 10,
+                "tp": 7
+              },
+              "2": {
+                "support": 180,
+                "tp": 165
+              },
+              "3": {
+                "support": 32,
+                "tp": 8
+              }
+            }
+          },
+          "paired": {
+            "recovered": 0,
+            "new_fn": 0,
+            "removed_fp": 0,
+            "new_fp": 0,
+            "relieved_accounts": 0,
+            "new_accounts": 0,
+            "lost_groups": 0
+          },
+          "recall_guard": true,
+          "ordered_ids": "e9593c8d82b2bad70a48e419fec0e303d1e7179e5eed704eed91f6936c0f280d",
+          "decisions_sha256": "c3e4d4143e8b3bf7b0b6f03f146ffc423869467b16883d4ef36ddc91e2dc119b",
+          "freeze": {
+            "seed": 21,
+            "fold": 1,
+            "variant": "Q1",
+            "A": 0.7773877255684399,
+            "B": 0.7773877255684399,
+            "strata": [
+              {
+                "groups": 40,
+                "background": 13040,
+                "budget": 13,
+                "fp_A": 12,
+                "fp_B": 12
+              },
+              {
+                "groups": 39,
+                "background": 13205,
+                "budget": 13,
+                "fp_A": 5,
+                "fp_B": 5
+              }
+            ],
+            "operator": ">=",
+            "model_sha256": "916788d633fab78646bf5f1a20e56e54bc1858642e5a5b530e0cfed58f00ef72",
+            "input_seals": {
+              "train": {
+                "days": 106132,
+                "matrix_rows": 106132,
+                "input_sha256": "870d5120e3b86ad6f2553790709e62bbca7f1796610efa6edebe365877f123d8"
+              },
+              "validation": {
+                "days": 26638,
+                "matrix_rows": 26322,
+                "input_sha256": "84c31ead83ee6b44a4c7ed315008e08988f88fcda18b5b22b0810e8c80ef6e36"
+              },
+              "assessment": {
+                "days": 66395,
+                "matrix_rows": 65579,
+                "input_sha256": "91049ccd5f1f822dcb8eb4d72178cfb9dd383a368c88080a2e2a722e2d76507c"
+              }
+            },
+            "personal_seals": {
+              "assessment_history.npz": "4fcc05fc7fd90a5280d635fde9616135898bff054b14aacefc8c923f1ad588aa",
+              "assessment_personal.npy": "416c76ed7ab806759b83bd69d177d0c889577f56b791096e883a409004cd378e",
+              "state.json": "e2329e9ac62e6add29e7040d751e6195d5088a2a6fc06d47c0751f331d8c6f07",
+              "train_history.npz": "dbea70f08252a24942f431e72e758e9395e9102758a9e976faba176ba70b3cc0",
+              "train_personal.npy": "2f66b2bf57aabc2e15d5801a45bcf33f03c2f51d439a19cc6ff12307a5a9640c",
+              "validation_history.npz": "6c5c4bd082f676bad86314db6a2aa33e35baf33bdb53603b6fca895a804a54dd",
+              "validation_personal.npy": "1aa641b971419afc514133c2d564e4910b59edc4a19919d656c9b5497cd4da75"
+            },
+            "fit_order": "af91d8a4147b8a8620947fbf6615013f447c5fcdb2d1dcbd74ff73151563374d",
+            "calibration_order": "c8b4439175f781aa9d1116a95a2f52459dab83d63998c089daeb6594a5251979",
+            "calibration": {
+              "A": {
+                "precision": 0.8089887640449438,
+                "recall": 0.935064935064935,
+                "f1_score": 0.8674698795180723,
+                "accuracy": 0.9991641972494492,
+                "false_positive_rate": 0.0006477424271289769,
+                "confusion_matrix": [
+                  [
+                    26228,
+                    17
+                  ],
+                  [
+                    5,
+                    72
+                  ]
+                ],
+                "support": {
+                  "normal": 26245,
+                  "anomaly": 77,
+                  "total": 26322
+                },
+                "anomaly_prevalence": 0.002925309626928045,
+                "roc_auc": 0.9922176889599256,
+                "pr_auc": 0.928807646978821
+              },
+              "B": {
+                "precision": 0.8089887640449438,
+                "recall": 0.935064935064935,
+                "f1_score": 0.8674698795180723,
+                "accuracy": 0.9991641972494492,
+                "false_positive_rate": 0.0006477424271289769,
+                "confusion_matrix": [
+                  [
+                    26228,
+                    17
+                  ],
+                  [
+                    5,
+                    72
+                  ]
+                ],
+                "support": {
+                  "normal": 26245,
+                  "anomaly": 77,
+                  "total": 26322
+                },
+                "anomaly_prevalence": 0.002925309626928045,
+                "roc_auc": 0.9922176889599256,
+                "pr_auc": 0.928807646978821
+              }
+            }
+          }
+        },
+        {
+          "A": {
+            "metrics": {
+              "precision": 0.9339622641509434,
+              "recall": 0.8959276018099548,
+              "f1_score": 0.9145496535796767,
+              "accuracy": 0.9994359670116922,
+              "false_positive_rate": 0.00021413931291871884,
+              "confusion_matrix": [
+                [
+                  65364,
+                  14
+                ],
+                [
+                  23,
+                  198
+                ]
+              ],
+              "support": {
+                "normal": 65378,
+                "anomaly": 221,
+                "total": 65599
+              },
+              "anomaly_prevalence": 0.003368953795027363,
+              "roc_auc": 0.9981169029004873,
+              "pr_auc": 0.9549765995892369
+            },
+            "budget": 65,
+            "passed": true,
+            "fp_per_1000": 0.21413931291871882,
+            "affected_accounts": 11,
+            "detected_groups": 15,
+            "scenarios": {
+              "1": {
+                "support": 25,
+                "tp": 18
+              },
+              "2": {
+                "support": 196,
+                "tp": 180
+              },
+              "3": {
+                "support": 0,
+                "tp": 0
+              }
+            }
+          },
+          "B": {
+            "metrics": {
+              "precision": 0.9339622641509434,
+              "recall": 0.8959276018099548,
+              "f1_score": 0.9145496535796767,
+              "accuracy": 0.9994359670116922,
+              "false_positive_rate": 0.00021413931291871884,
+              "confusion_matrix": [
+                [
+                  65364,
+                  14
+                ],
+                [
+                  23,
+                  198
+                ]
+              ],
+              "support": {
+                "normal": 65378,
+                "anomaly": 221,
+                "total": 65599
+              },
+              "anomaly_prevalence": 0.003368953795027363,
+              "roc_auc": 0.9981169029004873,
+              "pr_auc": 0.9549765995892369
+            },
+            "budget": 65,
+            "passed": true,
+            "fp_per_1000": 0.21413931291871882,
+            "affected_accounts": 11,
+            "detected_groups": 15,
+            "scenarios": {
+              "1": {
+                "support": 25,
+                "tp": 18
+              },
+              "2": {
+                "support": 196,
+                "tp": 180
+              },
+              "3": {
+                "support": 0,
+                "tp": 0
+              }
+            }
+          },
+          "paired": {
+            "recovered": 0,
+            "new_fn": 0,
+            "removed_fp": 0,
+            "new_fp": 0,
+            "relieved_accounts": 0,
+            "new_accounts": 0,
+            "lost_groups": 0
+          },
+          "recall_guard": true,
+          "ordered_ids": "d998ca47971811924419c5a742def3cab56d99cbc482c3955c8e25914de1d5e5",
+          "decisions_sha256": "79522d1ce31bf30644c989eb412f6854d5976b3bac932aa5dbec5c370435b63d",
+          "freeze": {
+            "seed": 21,
+            "fold": 2,
+            "variant": "Q3",
+            "A": 0.9465820677651334,
+            "B": 0.9465820677651334,
+            "strata": [
+              {
+                "groups": 39,
+                "background": 12540,
+                "budget": 12,
+                "fp_A": 1,
+                "fp_B": 1
+              },
+              {
+                "groups": 38,
+                "background": 13547,
+                "budget": 13,
+                "fp_A": 7,
+                "fp_B": 7
+              }
+            ],
+            "operator": ">=",
+            "model_sha256": "24ec9d5a84bedf520d039563f1ff2fe4df018bcb19ff07cdbb34e4496d766a16",
+            "input_seals": {
+              "train": {
+                "days": 106256,
+                "matrix_rows": 106256,
+                "input_sha256": "7a53357ec8caa8fa7e051f4232fd0ddbcb5a4433d000d7422a6257ef7535b97d"
+              },
+              "validation": {
+                "days": 26518,
+                "matrix_rows": 26178,
+                "input_sha256": "da4fac28458af9fc5cc97ef4dce70c1360afb84912c58d06bb1a451a3f079e1b"
+              },
+              "assessment": {
+                "days": 66391,
+                "matrix_rows": 65599,
+                "input_sha256": "fd35198f10cc2bec3f5515844ddfaeba9e1a17ab11282688e5f0bdab7eeff5ef"
+              }
+            },
+            "personal_seals": {
+              "assessment_history.npz": "fbb84cc8e8923668c6668d0f7c374ae47b8962d18dc722d7395ee3637fff1b2b",
+              "assessment_personal.npy": "4ef4ef5ab24d345ecc94767a971a194d36cae46bfcdc1053a291d5b8dfc77ec5",
+              "state.json": "8258d5f17bf1d65c73ce702656bd54478e16a330f88fdc205cf4bb54da9366b8",
+              "train_history.npz": "41595a68904c8d6505a3f0b23f75e771634c86a36065008aae90a4955fd7db45",
+              "train_personal.npy": "44965920ed1f41a9d8f63ac3e0868f745fb39d7477df4fa748e0e3e46baa68ff",
+              "validation_history.npz": "6382c82f4a2f480c97265f6ad10de29eec129e450b6117d40a9c0612142ec4b5",
+              "validation_personal.npy": "c5e5d22a69e0198e47ac9d61b9475ffec7b79e0623f9bc025acb19a897e4a180"
+            },
+            "fit_order": "a35500e08bec64c70fb6f01dd308fe9409224afe09d0c0d488985fb5044e4e22",
+            "calibration_order": "269fa79abdc40276bd517ab42410ff4d7f6f33524d0c1e45871db4e6504cd790",
+            "calibration": {
+              "A": {
+                "precision": 0.8888888888888888,
+                "recall": 0.7032967032967034,
+                "f1_score": 0.7852760736196319,
+                "accuracy": 0.9986629994651998,
+                "false_positive_rate": 0.0003066661555564074,
+                "confusion_matrix": [
+                  [
+                    26079,
+                    8
+                  ],
+                  [
+                    27,
+                    64
+                  ]
+                ],
+                "support": {
+                  "normal": 26087,
+                  "anomaly": 91,
+                  "total": 26178
+                },
+                "anomaly_prevalence": 0.0034762013904805563,
+                "roc_auc": 0.971977537546595,
+                "pr_auc": 0.7283139510035621
+              },
+              "B": {
+                "precision": 0.8888888888888888,
+                "recall": 0.7032967032967034,
+                "f1_score": 0.7852760736196319,
+                "accuracy": 0.9986629994651998,
+                "false_positive_rate": 0.0003066661555564074,
+                "confusion_matrix": [
+                  [
+                    26079,
+                    8
+                  ],
+                  [
+                    27,
+                    64
+                  ]
+                ],
+                "support": {
+                  "normal": 26087,
+                  "anomaly": 91,
+                  "total": 26178
+                },
+                "anomaly_prevalence": 0.0034762013904805563,
+                "roc_auc": 0.971977537546595,
+                "pr_auc": 0.7283139510035621
+              }
+            }
+          }
+        },
+        {
+          "A": {
+            "metrics": {
+              "precision": 0.7108433734939759,
+              "recall": 0.8719211822660099,
+              "f1_score": 0.7831858407079646,
+              "accuracy": 0.9985058014545566,
+              "false_positive_rate": 0.0011011868346996207,
+              "confusion_matrix": [
+                [
+                  65312,
+                  72
+                ],
+                [
+                  26,
+                  177
+                ]
+              ],
+              "support": {
+                "normal": 65384,
+                "anomaly": 203,
+                "total": 65587
+              },
+              "anomaly_prevalence": 0.003095125558418589,
+              "roc_auc": 0.9961184218853499,
+              "pr_auc": 0.8952117738623456
+            },
+            "budget": 65,
+            "passed": false,
+            "fp_per_1000": 1.1011868346996208,
+            "affected_accounts": 19,
+            "detected_groups": 13,
+            "scenarios": {
+              "1": {
+                "support": 23,
+                "tp": 18
+              },
+              "2": {
+                "support": 180,
+                "tp": 159
+              },
+              "3": {
+                "support": 0,
+                "tp": 0
+              }
+            }
+          },
+          "B": {
+            "metrics": {
+              "precision": 0.7489361702127659,
+              "recall": 0.8669950738916257,
+              "f1_score": 0.8036529680365296,
+              "accuracy": 0.9986887645417537,
+              "false_positive_rate": 0.000902361433989967,
+              "confusion_matrix": [
+                [
+                  65325,
+                  59
+                ],
+                [
+                  27,
+                  176
+                ]
+              ],
+              "support": {
+                "normal": 65384,
+                "anomaly": 203,
+                "total": 65587
+              },
+              "anomaly_prevalence": 0.003095125558418589,
+              "roc_auc": 0.9961184218853499,
+              "pr_auc": 0.8952117738623456
+            },
+            "budget": 65,
+            "passed": true,
+            "fp_per_1000": 0.9023614339899669,
+            "affected_accounts": 18,
+            "detected_groups": 13,
+            "scenarios": {
+              "1": {
+                "support": 23,
+                "tp": 18
+              },
+              "2": {
+                "support": 180,
+                "tp": 158
+              },
+              "3": {
+                "support": 0,
+                "tp": 0
+              }
+            }
+          },
+          "paired": {
+            "recovered": 0,
+            "new_fn": 1,
+            "removed_fp": 13,
+            "new_fp": 0,
+            "relieved_accounts": 1,
+            "new_accounts": 0,
+            "lost_groups": 0
+          },
+          "recall_guard": true,
+          "ordered_ids": "98b2b41a5049e1f12da220cb2f326dcfbb8c5b63a932398d6b0ad708ed160681",
+          "decisions_sha256": "a1655e92a646023afff4bfc9015395f6de32ac1af90afd46f7b760f61d4923c6",
+          "freeze": {
+            "seed": 21,
+            "fold": 3,
+            "variant": "Q1",
+            "A": 0.7237912775270897,
+            "B": 0.7643881257889428,
+            "strata": [
+              {
+                "groups": 39,
+                "background": 12246,
+                "budget": 12,
+                "fp_A": 3,
+                "fp_B": 3
+              },
+              {
+                "groups": 39,
+                "background": 13882,
+                "budget": 13,
+                "fp_A": 17,
+                "fp_B": 13
+              }
+            ],
+            "operator": ">=",
+            "model_sha256": "950a324587a27cc2b59537ccd582d9e8cc5b2c87fec993d51ded041a0025f1b1",
+            "input_seals": {
+              "train": {
+                "days": 106222,
+                "matrix_rows": 106222,
+                "input_sha256": "2b2da581958bb1d80a3e0d7b0468de46e4acfa48519ce6e2266b14129a9dd37f"
+              },
+              "validation": {
+                "days": 26564,
+                "matrix_rows": 26220,
+                "input_sha256": "3bd2c7a6509421ce8e473776b207a287676049ac857ed3bcc24029cf6d6ed0bc"
+              },
+              "assessment": {
+                "days": 66379,
+                "matrix_rows": 65587,
+                "input_sha256": "54b77c0a56cb53fe64d64ff1204804b51ec5c87a99a8b1696aa01d53bfe879ac"
+              }
+            },
+            "personal_seals": {
+              "assessment_history.npz": "cf88da20a58e212d6de8b70ff37d555f95b7cf9f13cf4dbd17d28495cb7544a9",
+              "assessment_personal.npy": "46e72145f7c7b80ac893df9aef6877dfe5d62dda9360e2971e35b077e3c8b20c",
+              "state.json": "e5d301e4d057f3d7e8c9954ebd2924b3042536c5b8a9483657bb65f6f9cc5746",
+              "train_history.npz": "381091ad143ed559cf234f0529fa747a43d6603b831d84a6d388c744fb891e04",
+              "train_personal.npy": "c5e61d38eed1c01ad0edaeeb64b4ee3962e7c24aecf0bf9dedac25d42f8a63af",
+              "validation_history.npz": "c79af6875550a056ce645ca45418b0ae31abe16fbf913f5d5ad1e482ca36e89e",
+              "validation_personal.npy": "5b8a56982fdf3329c0d00f27668f4cff0759d11eaaea31bb62395df386191bb0"
+            },
+            "fit_order": "a546814bf53ee2fcc2b06567bfdf64ff9b811f3ff529cf5c997a0be86af2b4f7",
+            "calibration_order": "ad2076b771fc280ceea9241d23af499507ec3a9c77c9e40f9fc5716ce4a88875",
+            "calibration": {
+              "A": {
+                "precision": 0.7701149425287356,
+                "recall": 0.7282608695652174,
+                "f1_score": 0.7486033519553073,
+                "accuracy": 0.9982837528604119,
+                "false_positive_rate": 0.0007654623392529087,
+                "confusion_matrix": [
+                  [
+                    26108,
+                    20
+                  ],
+                  [
+                    25,
+                    67
+                  ]
+                ],
+                "support": {
+                  "normal": 26128,
+                  "anomaly": 92,
+                  "total": 26220
+                },
+                "anomaly_prevalence": 0.0035087719298245615,
+                "roc_auc": 0.9598598205490029,
+                "pr_auc": 0.7359650262151333
+              },
+              "B": {
+                "precision": 0.8048780487804879,
+                "recall": 0.717391304347826,
+                "f1_score": 0.7586206896551724,
+                "accuracy": 0.9983981693363845,
+                "false_positive_rate": 0.000612369871402327,
+                "confusion_matrix": [
+                  [
+                    26112,
+                    16
+                  ],
+                  [
+                    26,
+                    66
+                  ]
+                ],
+                "support": {
+                  "normal": 26128,
+                  "anomaly": 92,
+                  "total": 26220
+                },
+                "anomaly_prevalence": 0.0035087719298245615,
+                "roc_auc": 0.9598598205490029,
+                "pr_auc": 0.7359650262151333
+              }
+            }
+          }
+        }
+      ],
+      "joint_passes": {
+        "A": 2,
+        "B": 3
+      },
+      "passed": true,
+      "resources": {
+        "seconds": 62.0442449998809,
+        "peak_rss_bytes": 959217664,
+        "ssd_bytes": 8762989
+      }
+    }
+  },
+  "resources": {
+    "seconds": 62.046119332895614,
+    "peak_rss_bytes": 959217664,
+    "ssd_bytes": 8782179
+  }
+}

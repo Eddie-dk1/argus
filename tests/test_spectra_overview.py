@@ -85,3 +85,45 @@ class OverviewTests(unittest.TestCase):
                 self.assertEqual(fn['items'], [dict(itemId='a', truth=1, decision=0, score=.1)])
                 self.assertEqual(error_page(self.root, entry, 'legacy_f1', 'fp')['total'], 0)
                 self.assertEqual(error_page(self.root, entry, 'legacy_f1', 'fn', offset=1)['items'], [])
+
+    def test_error_pages_check_each_saved_decision_before_pagination(self):
+        import io
+        import numpy as np
+        from spectra_errors import error_page
+
+        self.metrics.update(confusion_matrix=[[1, 1], [0, 0]],
+                            support=dict(normal=2, anomaly=0, total=2))
+        threshold = float(np.float32(.8))
+        self.records['selection.json'].update(model='lstm_autoencoder', threshold=threshold)
+        for role in ('validation', 'calibration'):
+            if role == 'calibration':
+                del self.records['selection.json']
+                self.records['lineage.json'] = dict(model='lstm_autoencoder', calibration_only=True,
+                                                    no_refit=True)
+                self.records['operating_points.json'] = {
+                    'legacy_f1': dict(threshold=threshold, calibration_metrics=self.metrics)}
+            for swapped in (False, True):
+                with self.subTest(role=role, swapped=swapped):
+                    flags = [int(swapped), int(not swapped)]
+                    if role == 'validation':
+                        name = 'predictions_validation.csv'
+                        payload = ('item_id,y_true,score,prediction\n'
+                                   f'a,0,0.1,{flags[0]}\nb,0,0.8,{flags[1]}\n').encode()
+                    else:
+                        name = 'predictions_calibration.npz'
+                        buffer = io.BytesIO()
+                        np.savez(buffer, item_ids=['a','b'], y=[0,0],
+                                 scores=np.array([.1,.8], dtype='f4'), legacy_f1=flags)
+                        payload = buffer.getvalue()
+                    entry = self.seal()
+                    seal = self.path/'complete.json'
+                    manifest = json.loads(seal.read_text())
+                    (self.path/name).write_bytes(payload)
+                    manifest['files'][name] = hashlib.sha256(payload).hexdigest()
+                    seal.write_text(json.dumps(manifest))
+                    if swapped:
+                        with self.assertRaisesRegex(ValueError, 'decisions'):
+                            error_page(self.root, entry, 'legacy_f1', 'fp', offset=1)
+                    else:
+                        page = error_page(self.root, entry, 'legacy_f1', 'fp')
+                        self.assertEqual([item['itemId'] for item in page['items']], ['b'])

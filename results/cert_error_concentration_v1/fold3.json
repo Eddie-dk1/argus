@@ -1,0 +1,30 @@
+{
+  "background": 65384,
+  "budget": 65,
+  "fp": 72,
+  "affected": 19,
+  "repeat_accounts": 13,
+  "after_first": 53,
+  "counts_histogram": {
+    "1": 6,
+    "2": 3,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "6": 1,
+    "7": 1,
+    "8": 2,
+    "10": 1
+  },
+  "earlier_than_crossing": 65,
+  "on_crossing_date": 1,
+  "after_crossing_date": 6,
+  "accounts_from_crossing_date": 3,
+  "accounts_after_crossing_date": 3,
+  "excess_counts_by_account_sorted": [
+    1,
+    2,
+    4
+  ],
+  "excess_accounts_with_earlier_fp": 3
+}

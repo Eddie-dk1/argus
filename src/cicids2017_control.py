@@ -1,6 +1,4 @@
 """S8.3 single RF control, Thursday calibration and read-only frozen replay."""
-import csv
-from fractions import Fraction
 import os
 from pathlib import Path
 import shutil
@@ -16,7 +14,8 @@ from threadpoolctl import threadpool_limits
 from cicids2017_preparation import CONFIG, CONFIG_SHA, ID, MEMBERSHIP, protocol, require, seal
 from experiment import score, verify
 from experiment_tracking import environment_metadata, file_sha256
-from utils import compute_classification_metrics, load_json, save_json
+from network_evaluation import calibrate, network_metrics
+from utils import load_json, save_json
 
 
 def load_role(root, role, state):
@@ -40,33 +39,6 @@ def batched_score(model, x):
     result = np.concatenate([score(model,x[i:i+8192],"random_forest") for i in range(0,len(x),8192)])
     require(result.shape == (len(x),) and np.isfinite(result).all(), "Invalid RF scores")
     return result
-
-
-def calibrate(path, y, scores, max_grid):
-    values, inv, counts = np.unique(scores, return_inverse=True, return_counts=True)
-    grid = np.append(values, np.nextafter(values[-1], np.inf))
-    require(np.isfinite(grid).all() and len(grid) <= max_grid, "Threshold grid outside budget")
-    positives = np.bincount(inv[y == 1], minlength=len(values))
-    tp = int(y.sum())
-    fp = len(y)-tp
-    P, N = tp, fp
-    require(P > 0 and N > 0, "Both validation classes required")
-    best = None
-    with path.open("x", newline="") as stream:
-        writer = csv.writer(stream)
-        writer.writerow(("threshold","tp","fp","fn","tn","precision","recall","f1","fpr"))
-        for i, threshold in enumerate(grid):
-            fn, tn = P-tp, N-fp
-            f1 = Fraction(2*tp, 2*tp+fp+fn)
-            rank = (f1, tp, -fp, -threshold)
-            writer.writerow((threshold,tp,fp,fn,tn,tp/(tp+fp) if tp+fp else "",tp/P,float(f1),fp/N))
-            if best is None or rank > best:
-                best = rank
-                selected = float(threshold)
-            if i < len(values):
-                tp -= int(positives[i])
-                fp -= int(counts[i]-positives[i])
-    return selected, len(grid)
 
 
 def state_for(prep):
@@ -106,9 +78,7 @@ def train(base):
             require(np.array_equal(timed,scores), "Unstable repeated score")
     threshold, gridsize = calibrate(slot/"threshold_search.csv",yv,scores,cfg["selection"]["max_grid_size"])
     flags = scores >= threshold
-    metrics = compute_classification_metrics(yv,flags,scores)
-    tn,fp = metrics["confusion_matrix"][0]
-    metrics["fp_per_1000_benign"] = 1000*fp/(tn+fp)
+    metrics = network_metrics(yv, flags, scores, fp_rate_key="fp_per_1000_benign")
     by_family = {}
     for name,code in state["family_codes"].items():
         if name == "BENIGN":
@@ -123,7 +93,7 @@ def train(base):
     save_json(environment_metadata(),slot/"environment.json")
     source = slot/"source"
     source.mkdir()
-    for name in ("cicids2017_control","cicids2017_preparation","run_cicids2017","audit_cicids2017",
+    for name in ("cicids2017_control","network_evaluation","cicids2017_preparation","run_cicids2017","audit_cicids2017",
                  "experiment","experiment_tracking","utils"):
         shutil.copy2(Path(__file__).with_name(name+".py"),source)
     save_json(dict(job="rf/42",protocol_sha256=CONFIG_SHA,preparation_sha256=file_sha256(prep/"complete.json"),

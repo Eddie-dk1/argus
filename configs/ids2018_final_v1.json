@@ -1,0 +1,13 @@
+{
+  "stage": "S8.7",
+  "fits": 0,
+  "threshold_searches": 0,
+  "native": {"name":"random_forest","seed":42,"threshold":0.031257083598505285},
+  "transfer": {"name":"hist_gradient_boosting","seed":42,"threshold":0.37325956239540997},
+  "transfer_status": "Experimental mapped-feature transport only. Both bundles accept all 76 mapped completed-flow measurements, no imputation. Identical exporter builds and packet-level computations (flags, bulk, idle) unverified.",
+  "hypothesis": "Native RF exceeds frozen 2017 HGB in binary attack F1 on the common eligible March population.",
+  "cohorts": "Always report native RF on all sealed S8.6 test rows. Paired population additionally satisfies 2017 numeric domain checks on original measurements, and excludes model inputs matching any retained 2017 role, including previously examined Friday. Within-role frequency preserved.",
+  "decision": "class 1 probability >= frozen threshold. Report both operating points, no replacement or tuning on test.",
+  "objectives": {"recall_min":0.5,"fp_per_1000_max":1},
+  "report": "Confusion, support, prevalence, precision, recall, F1, AP, FP/1000, capture day and family counts. Unknown independent episode count. Measure score time. One opening after predictions and memberships are sealed."
+}

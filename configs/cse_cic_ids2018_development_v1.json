@@ -1,0 +1,18 @@
+{
+  "stage": "S8.6",
+  "hypothesis": "HGB exceeds RF on attack F1 on the two validation capture days, motivated by 2017 validation.",
+  "seed": 42,
+  "max_train_rows": 250000,
+  "sampling": "uniform without replacement from all retained train rows, sorted selected indices; same rows for both models",
+  "inputs": "ordered 76 mapped float32 fields from intake v1, signed zero normalized, identity preprocessing",
+  "quality": "exclude repeated headers, invalid or out-of-file-day timestamps, nonfinite inputs and negative duration",
+  "duplicates": "earliest role owns a canonical vector; preserve repeats within role, never consult labels; independently recheck serialized vectors before fitting",
+  "fits": 2,
+  "failed_attempts_count": true,
+  "random_forest": {"n_estimators": 64, "max_depth": 18, "min_samples_leaf": 2, "n_jobs": 1},
+  "hist_gradient_boosting": {"max_iter": 100, "max_leaf_nodes": 31, "early_stopping": false},
+  "selection": "maximize validation attack F1 over all distinct scores plus predict-none, tie by recall, lower FP, lower threshold; same model criteria, exact tie favors RF",
+  "targets": {"recall_min": 0.5, "fp_per_1000_max": 1},
+  "cost": "one thread, no search or repeats, report elapsed time, peak RSS and serialized size",
+  "final": "freeze winner and >= threshold, report native and eligible frozen transfer on identical S8.7 rows, same thresholds, no test tuning"
+}

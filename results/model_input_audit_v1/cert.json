@@ -1,0 +1,535 @@
+{
+  "incidents_checked": 70,
+  "primary_groups_checked": 990,
+  "unique_outer_assessment_groups": 592,
+  "roles": {
+    "H1_H0_inner1": {
+      "counts": {
+        "train": {
+          "days": 79578,
+          "inputs": 79578,
+          "accounts": 236,
+          "groups": 236
+        },
+        "validation": {
+          "days": 26529,
+          "inputs": 26205,
+          "accounts": 81,
+          "groups": 81
+        },
+        "assessment": {
+          "days": 26663,
+          "inputs": 26347,
+          "accounts": 79,
+          "groups": 79
+        }
+      },
+      "shared": {
+        "75": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "75_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        }
+      }
+    },
+    "H1_H0_inner2": {
+      "counts": {
+        "train": {
+          "days": 79723,
+          "inputs": 79723,
+          "accounts": 235,
+          "groups": 235
+        },
+        "validation": {
+          "days": 26518,
+          "inputs": 26198,
+          "accounts": 80,
+          "groups": 80
+        },
+        "assessment": {
+          "days": 26529,
+          "inputs": 26205,
+          "accounts": 81,
+          "groups": 81
+        }
+      },
+      "shared": {
+        "75": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "75_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        }
+      }
+    },
+    "H1_H0_inner3": {
+      "counts": {
+        "train": {
+          "days": 79695,
+          "inputs": 79695,
+          "accounts": 238,
+          "groups": 238
+        },
+        "validation": {
+          "days": 26557,
+          "inputs": 26245,
+          "accounts": 78,
+          "groups": 78
+        },
+        "assessment": {
+          "days": 26518,
+          "inputs": 26198,
+          "accounts": 80,
+          "groups": 80
+        }
+      },
+      "shared": {
+        "75": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "75_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        }
+      }
+    },
+    "hgb_rolling_seed42_fold1": {
+      "counts": {
+        "train": {
+          "days": 106132,
+          "inputs": 106132,
+          "accounts": 317,
+          "groups": 317
+        },
+        "validation": {
+          "days": 26638,
+          "inputs": 26322,
+          "accounts": 79,
+          "groups": 79
+        },
+        "assessment": {
+          "days": 66395,
+          "inputs": 65579,
+          "accounts": 204,
+          "groups": 196
+        }
+      },
+      "shared": {
+        "75": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "75_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        }
+      }
+    },
+    "H2_H0_inner1": {
+      "counts": {
+        "train": {
+          "days": 79629,
+          "inputs": 79629,
+          "accounts": 238,
+          "groups": 238
+        },
+        "validation": {
+          "days": 26627,
+          "inputs": 26311,
+          "accounts": 79,
+          "groups": 79
+        },
+        "assessment": {
+          "days": 26518,
+          "inputs": 26178,
+          "accounts": 85,
+          "groups": 77
+        }
+      },
+      "shared": {
+        "75": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "75_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        }
+      }
+    },
+    "H2_H0_inner2": {
+      "counts": {
+        "train": {
+          "days": 79635,
+          "inputs": 79635,
+          "accounts": 243,
+          "groups": 235
+        },
+        "validation": {
+          "days": 26512,
+          "inputs": 26192,
+          "accounts": 80,
+          "groups": 80
+        },
+        "assessment": {
+          "days": 26627,
+          "inputs": 26311,
+          "accounts": 79,
+          "groups": 79
+        }
+      },
+      "shared": {
+        "75": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "75_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        }
+      }
+    },
+    "H2_H0_inner3": {
+      "counts": {
+        "train": {
+          "days": 79725,
+          "inputs": 79725,
+          "accounts": 242,
+          "groups": 234
+        },
+        "validation": {
+          "days": 26537,
+          "inputs": 26217,
+          "accounts": 80,
+          "groups": 80
+        },
+        "assessment": {
+          "days": 26512,
+          "inputs": 26192,
+          "accounts": 80,
+          "groups": 80
+        }
+      },
+      "shared": {
+        "75": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "75_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        }
+      }
+    },
+    "hgb_rolling_seed42_fold2": {
+      "counts": {
+        "train": {
+          "days": 106256,
+          "inputs": 106256,
+          "accounts": 317,
+          "groups": 317
+        },
+        "validation": {
+          "days": 26518,
+          "inputs": 26178,
+          "accounts": 85,
+          "groups": 77
+        },
+        "assessment": {
+          "days": 66391,
+          "inputs": 65599,
+          "accounts": 198,
+          "groups": 198
+        }
+      },
+      "shared": {
+        "75": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "75_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        }
+      }
+    },
+    "H3_H0_inner1": {
+      "counts": {
+        "train": {
+          "days": 79650,
+          "inputs": 79650,
+          "accounts": 237,
+          "groups": 237
+        },
+        "validation": {
+          "days": 26572,
+          "inputs": 26256,
+          "accounts": 79,
+          "groups": 79
+        },
+        "assessment": {
+          "days": 26564,
+          "inputs": 26220,
+          "accounts": 86,
+          "groups": 78
+        }
+      },
+      "shared": {
+        "75": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "75_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        }
+      }
+    },
+    "H3_H0_inner2": {
+      "counts": {
+        "train": {
+          "days": 79673,
+          "inputs": 79673,
+          "accounts": 245,
+          "groups": 237
+        },
+        "validation": {
+          "days": 26541,
+          "inputs": 26229,
+          "accounts": 78,
+          "groups": 78
+        },
+        "assessment": {
+          "days": 26572,
+          "inputs": 26256,
+          "accounts": 79,
+          "groups": 79
+        }
+      },
+      "shared": {
+        "75": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "75_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        }
+      }
+    },
+    "H3_H0_inner3": {
+      "counts": {
+        "train": {
+          "days": 79698,
+          "inputs": 79698,
+          "accounts": 244,
+          "groups": 236
+        },
+        "validation": {
+          "days": 26547,
+          "inputs": 26227,
+          "accounts": 80,
+          "groups": 80
+        },
+        "assessment": {
+          "days": 26541,
+          "inputs": 26229,
+          "accounts": 78,
+          "groups": 78
+        }
+      },
+      "shared": {
+        "75": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "75_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        }
+      }
+    },
+    "hgb_rolling_seed42_fold3": {
+      "counts": {
+        "train": {
+          "days": 106222,
+          "inputs": 106222,
+          "accounts": 316,
+          "groups": 316
+        },
+        "validation": {
+          "days": 26564,
+          "inputs": 26220,
+          "accounts": 86,
+          "groups": 78
+        },
+        "assessment": {
+          "days": 66379,
+          "inputs": 65587,
+          "accounts": 198,
+          "groups": 198
+        }
+      },
+      "shared": {
+        "75": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "75_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        },
+        "102_f32": {
+          "train/validation": 0,
+          "train/assessment": 0,
+          "validation/assessment": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "opening": {
+    "opened": "2026-11-28T10:01:16.941638+00:00",
+    "protocol": "8735b7f7df6a911eeabedd34092934e8d53bc3ae188455c2f72131b689b98bdd",
+    "native_sha256": "31800b7ccbaf6f173ae63e33238d23817f3991ddb63e4c5d6a2ab54fa56c9e34",
+    "transfer_sha256": "15cf908011c9691630012a0f2b051665e958c35ff3166404c877bf56092da109",
+    "membership_sha256": "09c89436a1bdd189a5188e6817abe7378db9a12d9a3a64f0d54f350f9e0e4bb1",
+    "sealed": {
+      "native.npy": "c086dcbf9341a98cef1b0ca7e4175ceb00d548b9621dd89aedf300001d368faa",
+      "._native.npy": "30ba1b521496c5537d095121ab143d5e406d4f62e90aee383975023dac422cfe",
+      "transfer.npy": "3f0e8c9b94c8a48732d7c976e10fcaf29d62849291e26056a6ab565562544511",
+      "._transfer.npy": "30ba1b521496c5537d095121ab143d5e406d4f62e90aee383975023dac422cfe",
+      "paired.npy": "f1fdaef245ff93565a1259cb68b8094a08d1a1bcc6fcaa34eb28e9d4750db591",
+      "._paired.npy": "30ba1b521496c5537d095121ab143d5e406d4f62e90aee383975023dac422cfe"
+    }
+  },
+  "total": 980569,
+  "paired": 980463,
+  "overlap": 106,
+  "outside_domain": 0,
+  "both_exclusions": 0,
+  "score_seconds": {
+    "native": 1.3253253750735894,
+    "transfer": 3.576034583034925
+  },
+  "native_full": {
+    "metrics": {
+      "precision": 0.8127823766172129,
+      "recall": 0.4216428290502365,
+      "f1_score": 0.5552444313444777,
+      "accuracy": 0.7845638603708663,
+      "false_positive_rate": 0.04548177075534419,
+      "confusion_matrix": [
+        [
+          637454,
+          30374
+        ],
+        [
+          180876,
+          131865
+        ]
+      ],
+      "support": {
+        "normal": 667828,
+        "anomaly": 312741,
+        "total": 980569
+      },
+      "anomaly_prevalence": 0.3189382899112658,
+      "roc_auc": 0.8953014950481993,
+      "pr_auc": 0.8162253690981957,
+      "fp_per_1000": 45.48177075534419
+    },
+    "by_day": {
+      "2018-03-01": {
+        "precision": 0.3917060829391706,
+        "recall": 0.08460441910192444,
+        "f1_score": 0.13915320138332585,
+        "accuracy": 0.754521344758806,
+        "false_positive_rate": 0.040249796203563525,
+        "confusion_matrix": [
+          [
+            131862,
+            5530
+          ],
+          [
+            38529,
+            3561
+          ]
+        ],
+        "support": {
+          "normal": 137392,
+          "anomaly": 42090,
+          "total": 179482
+        },
+        "anomaly_prevalence": 0.23450819580793617,
+        "roc_auc": 0.5172814239641534,
+        "pr_auc": 0.2621304420342457,
+        "fp_per_1000": 40.24979620356353
+      },
+      "2018-03-02": {
+        "precision": 0.8377778358189464,
+        "recall": 0.4740569959098618,
+        "f1_score": 0.6054945858767954,
+        "accuracy": 0.7912948281522482,
+        "false_positive_rate": 0.04683694168570761,
+        "confusion_matrix": [
+          [
+            505592,
+            24844
+          ],
+          [
+            142347,
+            128304
+          ]
+        ],
+        "support": {
+          "normal": 530436,
+          "anomaly": 270651,
+          "total": 801087
+        },
+        "anomaly_prevalence": 0.337854689940044,
+        "roc_auc": 0.9547472334387872,
+        "pr_auc": 0.8988121990194979,
+        "fp_per_1000": 46.83694168570761
+      }
+    },
+    "families": {
+      "Benign": {
+        "rows": 667828,
+        "flagged": 30374,
+        "days": 2
+      },
+      "Bot": {
+        "rows": 270651,
+        "flagged": 128304,
+        "days": 1
+      },
+      "Infilteration": {
+        "rows": 42090,
+        "flagged": 3561,
+        "days": 1
+      }
+    }
+  },
+  "native_paired": {
+    "metrics": {
+      "precision": 0.8129593094944513,
+      "recall": 0.42164267396573446,
+      "f1_score": 0.5552855765222116,
+      "accuracy": 0.784581366150482,
+      "false_positive_rate": 0.045434599964955844,
+      "confusion_matrix": [
+        [
+          637391,
+          30338
+        ],
+        [
+          180872,
+          131862
+        ]
+      ],
+      "support": {
+        "normal": 667729,
+        "anomaly": 312734,
+        "total": 980463
+      },
+      "anomaly_prevalence": 0.3189656315434647,
+      "roc_auc": 0.8953364360158244,
+      "pr_auc": 0.8163494290415181,
+      "fp_per_1000": 45.434599964955844
+    },
+    "by_day": {
+      "2018-03-01": {
+        "precision": 0.3920467063229786,
+        "recall": 0.08456895732344834,
+        "f1_score": 0.13912669559438645,
+        "accuracy": 0.7545597913613339,
+        "false_positive_rate": 0.04017762894478215,
+        "confusion_matrix": [
+          [
+            131846,
+            5519
+          ],
+          [
+            38525,
+            3559
+          ]
+        ],
+        "support": {
+          "normal": 137365,
+          "anomaly": 42084,
+          "total": 179449
+        },
+        "anomaly_prevalence": 0.23451788530445977,
+        "roc_auc": 0.5172959419908355,
+        "pr_auc": 0.26217696249607486,
+        "fp_per_1000": 40.17762894478215
+      },
+      "2018-03-02": {
+        "precision": 0.837913559122791,
+        "recall": 0.4740550526510253,
+        "f1_score": 0.6055284445409324,
+        "accuracy": 0.791307018354236,
+        "false_positive_rate": 0.046796162635472996,
+        "confusion_matrix": [
+          [
+            505545,
+            24819
+          ],
+          [
+            142347,
+            128303
+          ]
+        ],
+        "support": {
+          "normal": 530364,
+          "anomaly": 270650,
+          "total": 801014
+        },
+        "anomaly_prevalence": 0.3378842317362743,
+        "roc_auc": 0.9547761286424017,
+        "pr_auc": 0.8989237276457334,
+        "fp_per_1000": 46.796162635472996
+      }
+    },
+    "families": {
+      "Benign": {
+        "rows": 667729,
+        "flagged": 30338,
+        "days": 2
+      },
+      "Bot": {
+        "rows": 270650,
+        "flagged": 128303,
+        "days": 1
+      },
+      "Infilteration": {
+        "rows": 42084,
+        "flagged": 3559,
+        "days": 1
+      }
+    }
+  },
+  "transfer_paired": {
+    "metrics": {
+      "precision": 0.04057971014492753,
+      "recall": 8.953295772125832e-05,
+      "f1_score": 0.0001786717035070703,
+      "accuracy": 0.6803877351822557,
+      "false_positive_rate": 0.000991420171955988,
+      "confusion_matrix": [
+        [
+          667067,
+          662
+        ],
+        [
+          312706,
+          28
+        ]
+      ],
+      "support": {
+        "normal": 667729,
+        "anomaly": 312734,
+        "total": 980463
+      },
+      "anomaly_prevalence": 0.3189656315434647,
+      "roc_auc": 0.5548850527282472,
+      "pr_auc": 0.3324529458913433,
+      "fp_per_1000": 0.9914201719559881
+    },
+    "by_day": {
+      "2018-03-01": {
+        "precision": 0.07349081364829396,
+        "recall": 0.0006653359946773121,
+        "f1_score": 0.0013187330742964794,
+        "accuracy": 0.7636710151630826,
+        "false_positive_rate": 0.0025697957995122482,
+        "confusion_matrix": [
+          [
+            137012,
+            353
+          ],
+          [
+            42056,
+            28
+          ]
+        ],
+        "support": {
+          "normal": 137365,
+          "anomaly": 42084,
+          "total": 179449
+        },
+        "anomaly_prevalence": 0.23451788530445977,
+        "roc_auc": 0.4971342857839638,
+        "pr_auc": 0.23063033146157913,
+        "fp_per_1000": 2.5697957995122485
+      },
+      "2018-03-02": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "accuracy": 0.661730007215854,
+        "false_positive_rate": 0.0005826187297780392,
+        "confusion_matrix": [
+          [
+            530055,
+            309
+          ],
+          [
+            270650,
+            0
+          ]
+        ],
+        "support": {
+          "normal": 530364,
+          "anomaly": 270650,
+          "total": 801014
+        },
+        "anomaly_prevalence": 0.3378842317362743,
+        "roc_auc": 0.5519477216838704,
+        "pr_auc": 0.3567508925452946,
+        "fp_per_1000": 0.5826187297780392
+      }
+    },
+    "families": {
+      "Benign": {
+        "rows": 667729,
+        "flagged": 662,
+        "days": 2
+      },
+      "Bot": {
+        "rows": 270650,
+        "flagged": 0,
+        "days": 1
+      },
+      "Infilteration": {
+        "rows": 42084,
+        "flagged": 28,
+        "days": 1
+      }
+    }
+  }
+}

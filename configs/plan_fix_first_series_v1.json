@@ -1,0 +1,163 @@
+{
+  "id": "argus.plan_fix.first_series.v1",
+  "registered": "2026-11-29",
+  "status": "registered_before_execution",
+  "seed_order": [
+    42,
+    7,
+    21
+  ],
+  "gate": "For each scenario independently: complete all roles at 42. Open both reserved seeds only if its primary and every guard pass at 42. Run both regardless of seed 7 outcome, except on technical stop. Report every seed separately. Advance to robustness review only if all executed seeds pass; otherwise partial/rejected or insufficient data. No automatic deployment.",
+  "budget_units": "Pairs are [new classifier fits, new threshold calibrations], per complete set of roles for a seed. IDs2018: two arms sharing one fit role per seed, one earlier reference-state fit for entire study. CICIDS2017: one shared HGB per seed, two calibration rules, historical RF42 reference only. CERT: one shared HGB and two calibration rules per fold and seed. Seed42 historical weights/thresholds are verified reuses. No extra selection rotations or fits.",
+  "limits": "One active worker, one compute thread. Active wall minutes cumulative per scenario across all seeds including preparation, parity, scoring and failed attempts. Peak RSS for process tree, incremental SSD including scratch and outputs. Reserve space before starting; monitor caps and retain failures. No additional hyperparameter trials.",
+  "safeguards": "Durable exclusive slot per scenario, role/fold, seed, arm and operation before execution; failed/interrupted attempts are spent. Stop scenario on required failed slot, resource cap, hash/parity mismatch, class insufficiency or leakage; retain evidence and mark incomplete. No replacement, fallback or tuning. Never read real test rows/scores. Seal cohorts, inputs, versions, models, per-seed numeric cutoffs and ID order before assessment. Include all regressions.",
+  "fp1": "Use all distinct finite calibration scores plus finite nextafter(max,+inf), no tie splitting, >=, maximize TP with FP <= floor(N_benign/1000), then minimize FP then maximize threshold. Compare exact integer counts/rational metrics. Declare undefined metrics null.",
+  "reporting": "Precision, recall, F1, AP, TP/FP/FN/TN, prevalence, FP/1000, paired improvements/regressions, actual resources per seed and slice. Day/fold and seed variation separately. These development populations were previously explored; identical scores provide no independent replications.",
+  "total_max_new_model_fits": 14,
+  "total_max_new_calibrations": 26,
+  "scenarios": {
+    "ids2018": {
+      "hypothesis": "An earlier-day benign deviation feature increases macro day recall under FP1.",
+      "roles": {
+        "reference": [
+          "2018-02-14"
+        ],
+        "fit": [
+          "2018-02-15",
+          "2018-02-16",
+          "2018-02-20",
+          "2018-02-21"
+        ],
+        "calibration": [
+          "2018-02-22"
+        ],
+        "assessment": [
+          "2018-02-23",
+          "2018-02-28"
+        ]
+      },
+      "population": "S8.6 retained rows in original membership order. Before sampling, assign each canonical 76-field float32 vector (normalize signed zero) to its earliest role regardless of label, preserving repeats in that role. Use identical retained IDs for A/B. Both assessment days are one role. Check both 76 and 77 column model inputs across roles. Record counts by date and family before/after.",
+      "sampling": "Draw once per population with a fresh numpy.default_rng(42).choice(N,min(N,cap),replace=False), sort positions. Reference pool is benign reference-day rows only, cap 65536. Fit pool is all retained fit rows, cap 250000. Same rows and order for every arm and model seed. All eligible calibration/assessment rows.",
+      "control": "RandomForestClassifier with random_forest parameters from pinned S8.6 config, random_state=model seed. Original 76 float32 columns.",
+      "candidate": "Append one float32 column. From reference rows compute each column median, q25, q75 in float64 with numpy linear quantiles. For x take mean over all 76 of min(20,abs(x-median)/max(q75-q25,1e-6)). Freeze one reference state for all roles and seeds. Same RF and sampling as control.",
+      "calibration": "Both arms independently apply FP1 on Feb 22 only.",
+      "primary": "Unweighted mean of two assessment-day recalls, B strictly greater than A.",
+      "guards": "On EACH day FP <= floor(N_benign/1000) and recall_B >= recall_A - 0.02 (absolute). No missing day or class. Also report full confusion, AP and paired recovered/new FN by day and family.",
+      "seed42": [
+        2,
+        2
+      ],
+      "per_reserve_seed": [
+        2,
+        2
+      ],
+      "resources": {
+        "active_minutes": 240,
+        "peak_rss_gib": 8,
+        "additional_ssd_gib": 16
+      },
+      "extra_fit_states": 1,
+      "max_new_fits_calibrations": [
+        6,
+        6
+      ],
+      "source_sha256": {
+        "configs/cse_cic_ids2018_development_v1.json": "7eae90051ac21efead8df5295c357b469926470f1bb0bdddf5d8aac2c456b4fb",
+        "results/cse_cic_ids2018_development_v1/verified.json": "d48d5dd131c73e1e23d08cc9678f1ff341c269551a5ee503e08d53cea216b65a",
+        "results/cse_cic_ids2018_development_v1/preparation.json": "2bd7ee3f69bba9b3e64327cc10eab1ae1633ec61941fac740b67b06a194e98c7",
+        "results/ids2018_score_diagnosis_v1/train-support.csv": "acc147f7811ec447d1aa48a8ccd7332642da9d71dc7493ae4c7cc0b17b8d1a6b"
+      }
+    },
+    "cicids2017": {
+      "hypothesis": "A background-only cutoff uses more of the past FP budget and improves Thursday HGB recall.",
+      "roles": {
+        "fit": [
+          "Monday",
+          "Tuesday"
+        ],
+        "calibration": [
+          "Wednesday"
+        ],
+        "assessment": [
+          "Thursday"
+        ]
+      },
+      "population": "Exact step-2 retained chronological cohorts and ordered 76 fields. Bind seed42 HGB and RF to model hashes and preparation seal in step-2 summary, reproduce both frozen results. Use full Thursday; Friday excluded.",
+      "control": "HGB with S8 parameters and step-2 FP1 rule. Reuse step-2 HGB42 weights and threshold; display archived RF42 with its own frozen threshold as contextual comparator for all seeds.",
+      "candidate": "Same HGB scores. Sort finite Wednesday benign scores descending; k=floor(N_benign/1000); threshold=nextafter(float64(sorted_scores[k]),+inf) using zero-based indexing. This is the lowest representable cutoff above the first forbidden background score; never split ties. No attack labels used beyond identifying background.",
+      "primary": "Thursday recall_B strictly greater than recall_A.",
+      "guards": "Thursday FP <= floor(N_benign/1000); on every Thursday attack family with positive support, recall_B >= recall_A - 0.02. Report AP, paired FN and FP. AP must be identical across arms.",
+      "seed42": [
+        0,
+        1
+      ],
+      "per_reserve_seed": [
+        1,
+        2
+      ],
+      "resources": {
+        "active_minutes": 180,
+        "peak_rss_gib": 6,
+        "additional_ssd_gib": 8
+      },
+      "max_new_fits_calibrations": [
+        2,
+        5
+      ],
+      "source_sha256": {
+        "configs/cicids2017_day_transition_v1.json": "83bc5f9f7bc753fec84f18fced82d63d423aae6538a48c7710787612adc1b5f3",
+        "configs/cicids2017_s8_protocol_v1.json": "bc9e89bd3350e5a1e5cf064a0833e9803f717dbe0daf4c748ad32562c433191e",
+        "results/cicids2017_day_transition_v1/summary.json": "40d34d5abbae802e32d77dbf730b6bf97c5759f7a0da6ed42a50982498fddb4f",
+        "results/cicids2017_s8_control_v1/preparation-files.json": "b67cb3d896e3a752f1a6a58522a1404f1f4b990837d068d1a8356dc17723c4ea"
+      }
+    },
+    "cert": {
+      "hypothesis": "Enforcing FP1 in each of two fixed calibration group strata improves the number of outer folds meeting the joint target at fixed S6 scores.",
+      "roles": {
+        "folds": [
+          1,
+          2,
+          3
+        ],
+        "variants": [
+          "Q1",
+          "Q3",
+          "Q1"
+        ],
+        "fit": "S6 final inner-fit for each fold",
+        "calibration": "S6 final inner-calibration, disjoint connected groups",
+        "assessment": "corresponding S6 outer development fold of primary train"
+      },
+      "population": "Original five-active-day endpoints, ordered IDs, sample weights, personal state and fold-specific winner frozen as in S6. Verify source seals, group/window disjointness and exact 42 score/decision parity before comparison. Reuse seed42; for 7/21 change only model random_state. Group ID is provenance only.",
+      "control": "Saved S6 FP1 for seed42 and same FP1 rule for new seeds.",
+      "candidate": "On calibration only, sort distinct connected-group ID strings ascending by (SHA256(UTF8(group ID)).digest(), UTF8(group ID)); assign alternating groups to strata 0,1 starting at 0. On the full standard FP1 grid require FP_j <= floor(N_benign_j/1000) for BOTH strata at the same threshold, then maximize total TP, minimize total FP, maximize threshold. Both strata require benign support. Freeze all three cutoffs before opening any outer results for this seed. This differs from S6.5 median leave-one-group-out.",
+      "primary": "Strict increase vs A in count of outer folds with recall>=0.5 and FP<=floor(N_benign/1000).",
+      "guards": "All three folds must meet joint target; in each fold recall_B >= recall_A - 0.02. Across the three folds do not lose the last detected day of any previously detected incident group. Report by fold paired FN/FP, accounts with >=1 FP, group coverage and AP. No pooled cross-fold AP.",
+      "seed42": [
+        0,
+        3
+      ],
+      "per_reserve_seed": [
+        3,
+        6
+      ],
+      "resources": {
+        "active_minutes": 120,
+        "peak_rss_gib": 4,
+        "additional_ssd_gib": 4
+      },
+      "max_new_fits_calibrations": [
+        6,
+        15
+      ],
+      "source_sha256": {
+        "configs/cert_s6_personal_context_v2.json": "2c6de3d7ac6e894ea5c07678fcba557fad6bf5c7a7356355620450a52632c251",
+        "configs/cert_s6_fit_bindings_v2.json": "20e30624bfa3c1327b57b40cfe13544ae0ab51ef785e0784e1fa43f37a6edd06",
+        "configs/cert_s6_runtime_v2.json": "0c0e93f778e71335f788c69deea29ea80818ea61411396bf66a0f71033c04407",
+        "configs/cert_s7_paired_sources_v1.json": "01d26ace176f52aa69fe4efe98e84dc560ade7802b7c31ee25be7bd26085ae47",
+        "docs/s6-factorial-results.json": "2f35074071d9d03b6bbb5b5c9fd64827a11cc7413005f89a715d40c1f56004cd",
+        "configs/cert_s6_hgb_threshold_protocol_v1.json": "e54989c84f1e138d79243c72bf6dd32571cce9fd05252a72df4a4345fb225aca"
+      }
+    }
+  }
+}

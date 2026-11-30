@@ -101,6 +101,32 @@ class FrozenInferenceTests(unittest.TestCase):
                     self.assertEqual(again.score(batch).dtype, expected.dtype)
         self.assertEqual({str(p): file_sha256(p) for r in self.runs.values() for p in r.iterdir() if p.is_file()}, hashes)
 
+    def test_resealed_weights_from_other_scenario_fail_external_binding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            artifact = self.clone(Path(tmp))
+            original = file_sha256(artifact / 'complete.json')
+            shutil.copyfile(self.operating / 'model.joblib', artifact / 'model.joblib')
+            finish(artifact)
+            with patch('inference.joblib.load', side_effect=AssertionError('foreign weights loaded')):
+                with self.assertRaisesRegex(ValueError, 'manifest identity'):
+                    load_frozen_run(artifact, expected_manifest_sha256=original)
+
+    def test_feature_permutation_and_threshold_neighbors_for_each_score_policy(self):
+        for name, artifact in self.runs.items():
+            with self.subTest(model=name):
+                run = load_frozen_run(artifact)
+                batch = self.batch(run)
+                permuted = replace(batch, X=batch.X[..., ::-1],
+                                   feature_columns=batch.feature_columns[::-1])
+                with self.assertRaisesRegex(ValueError, 'feature order'):
+                    run.predict(permuted)
+                threshold = run.spec.threshold
+                neighbors = np.array([np.nextafter(threshold, -np.inf), threshold,
+                                      np.nextafter(threshold, np.inf)])
+                # Isolate the actual predict comparator from the attainable scores of the fitted fixture.
+                with patch.object(type(run), 'score', return_value=neighbors):
+                    np.testing.assert_array_equal(run.predict(batch), [0, 1, 1])
+
     def test_full_reconstruction_agrees_with_both_lstm_score_formulas(self):
         for key, policy in (('lstm_autoencoder', WINDOW_SCORE), ('lstm_endpoint', ENDPOINT_SCORE)):
             runtime = load_frozen_run(self.runs[key])

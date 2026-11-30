@@ -1,0 +1,357 @@
+{
+  "protocol": "6c42967a2d9768c3238758c9fbc9e2f7289a419c19de8c437b3631cb7297f28a",
+  "cohorts_sha256": "72ede47be9b2796666d1bcb98a61cd7f76d3aa1f44095dd141c4a1bf36b0a64c",
+  "census": {
+    "reference": {
+      "source": "train",
+      "before": {
+        "2018-02-14/Benign": 663803,
+        "2018-02-14/FTP-BruteForce": 193354,
+        "2018-02-14/SSH-Bruteforce": 187589
+      },
+      "retained": {
+        "2018-02-14/Benign": 663803,
+        "2018-02-14/FTP-BruteForce": 193354,
+        "2018-02-14/SSH-Bruteforce": 187589
+      },
+      "used": {
+        "2018-02-14/Benign": 65536
+      }
+    },
+    "fit": {
+      "source": "train",
+      "before": {
+        "2018-02-15/Benign": 988050,
+        "2018-02-15/DoS attacks-GoldenEye": 41508,
+        "2018-02-15/DoS attacks-Slowloris": 10990,
+        "2018-02-16/Benign": 446772,
+        "2018-02-16/DoS attacks-SlowHTTPTest": 139890,
+        "2018-02-16/DoS attacks-Hulk": 461912,
+        "2018-02-20/Benign": 7313104,
+        "2018-02-20/DDoS attacks-LOIC-HTTP": 576191,
+        "2018-02-21/Benign": 360833,
+        "2018-02-21/DDOS attack-HOIC": 686012,
+        "2018-02-21/DDOS attack-LOIC-UDP": 1730
+      },
+      "retained": {
+        "2018-02-15/Benign": 736044,
+        "2018-02-15/DoS attacks-GoldenEye": 41508,
+        "2018-02-15/DoS attacks-Slowloris": 10891,
+        "2018-02-16/Benign": 446768,
+        "2018-02-16/DoS attacks-SlowHTTPTest": 6,
+        "2018-02-16/DoS attacks-Hulk": 461912,
+        "2018-02-20/Benign": 5658840,
+        "2018-02-20/DDoS attacks-LOIC-HTTP": 576191,
+        "2018-02-21/Benign": 360790,
+        "2018-02-21/DDOS attack-HOIC": 686012,
+        "2018-02-21/DDOS attack-LOIC-UDP": 1730
+      },
+      "used": {
+        "2018-02-15/Benign": 20437,
+        "2018-02-15/DoS attacks-GoldenEye": 1158,
+        "2018-02-15/DoS attacks-Slowloris": 311,
+        "2018-02-16/Benign": 12377,
+        "2018-02-16/DoS attacks-Hulk": 12798,
+        "2018-02-20/Benign": 157626,
+        "2018-02-20/DDoS attacks-LOIC-HTTP": 15982,
+        "2018-02-21/Benign": 10108,
+        "2018-02-21/DDOS attack-HOIC": 19152,
+        "2018-02-21/DDOS attack-LOIC-UDP": 51
+      }
+    },
+    "calibration": {
+      "source": "train",
+      "before": {
+        "2018-02-22/Benign": 1042594,
+        "2018-02-22/Brute Force -Web": 249,
+        "2018-02-22/Brute Force -XSS": 79,
+        "2018-02-22/SQL Injection": 34
+      },
+      "retained": {
+        "2018-02-22/Benign": 705998,
+        "2018-02-22/Brute Force -Web": 243,
+        "2018-02-22/Brute Force -XSS": 75,
+        "2018-02-22/SQL Injection": 34
+      },
+      "used": {
+        "2018-02-22/Benign": 705998,
+        "2018-02-22/Brute Force -Web": 243,
+        "2018-02-22/Brute Force -XSS": 75,
+        "2018-02-22/SQL Injection": 34
+      }
+    },
+    "assessment": {
+      "source": "validation",
+      "before": {
+        "2018-02-23/Benign": 696624,
+        "2018-02-23/Brute Force -Web": 329,
+        "2018-02-23/Brute Force -XSS": 144,
+        "2018-02-23/SQL Injection": 48,
+        "2018-02-28/Benign": 343415,
+        "2018-02-28/Infilteration": 43515
+      },
+      "retained": {
+        "2018-02-23/Benign": 696624,
+        "2018-02-23/Brute Force -Web": 329,
+        "2018-02-23/Brute Force -XSS": 144,
+        "2018-02-23/SQL Injection": 48,
+        "2018-02-28/Benign": 343415,
+        "2018-02-28/Infilteration": 43515
+      },
+      "used": {
+        "2018-02-23/Benign": 696624,
+        "2018-02-23/Brute Force -Web": 329,
+        "2018-02-23/Brute Force -XSS": 144,
+        "2018-02-23/SQL Injection": 48,
+        "2018-02-28/Benign": 343415,
+        "2018-02-28/Infilteration": 43515
+      }
+    }
+  },
+  "results": {
+    "42": {
+      "seed": 42,
+      "arms": {
+        "A": {
+          "threshold": 0.6125539750275961,
+          "operator": ">=",
+          "fit_seconds": 14.405873207957484,
+          "model_sha256": "8c8759e1df8c71a227cb13b77e5fe585f17b47063f7edb123f429dcdaca3486b",
+          "calibration": {
+            "precision": 0.01195219123505976,
+            "recall": 0.008522727272727272,
+            "f1_score": 0.009950248756218905,
+            "accuracy": 0.9991548099384158,
+            "false_positive_rate": 0.00035127578265094233,
+            "confusion_matrix": [
+              [
+                705750,
+                248
+              ],
+              [
+                349,
+                3
+              ]
+            ],
+            "support": {
+              "normal": 705998,
+              "anomaly": 352,
+              "total": 706350
+            },
+            "anomaly_prevalence": 0.0004983365187230126,
+            "roc_auc": 0.858914089361958,
+            "pr_auc": 0.0028311734091956858,
+            "fp_per_1000": 0.35127578265094234
+          },
+          "calibration_scores_sha256": "059ec0bde1e78d0551d4a288c8cc895c3d487c2b178868c581367555bf0755ce",
+          "assessment_scores_sha256": "e57d1328cf9f880aa48a40e692efac16bb556779248def0f05d36cff6f6dab85"
+        },
+        "B": {
+          "threshold": 0.6569224275272008,
+          "operator": ">=",
+          "fit_seconds": 15.293772083939984,
+          "model_sha256": "7e78385c2eb0ce17ade6e3f5134f009b549fc4898bfdcc2a5e306244e1537ea2",
+          "calibration": {
+            "precision": 0.013071895424836602,
+            "recall": 0.005681818181818182,
+            "f1_score": 0.007920792079207921,
+            "accuracy": 0.9992907198980675,
+            "false_positive_rate": 0.00021388162572698506,
+            "confusion_matrix": [
+              [
+                705847,
+                151
+              ],
+              [
+                350,
+                2
+              ]
+            ],
+            "support": {
+              "normal": 705998,
+              "anomaly": 352,
+              "total": 706350
+            },
+            "anomaly_prevalence": 0.0004983365187230126,
+            "roc_auc": 0.9276566124382531,
+            "pr_auc": 0.00888654154649436,
+            "fp_per_1000": 0.21388162572698508
+          },
+          "calibration_scores_sha256": "cf945148a6da7fb7d9d8304c323114e92dd285b8f24cd0a76cf18921ca98af52",
+          "assessment_scores_sha256": "98f2417ddcc4bba3462fe5d557bd738c67d3a00754aa4a4b78a6f60b1e1d608a"
+        }
+      },
+      "days": {
+        "2018-02-23": {
+          "A": {
+            "precision": 0.007380073800738007,
+            "recall": 0.003838771593090211,
+            "f1_score": 0.005050505050505051,
+            "accuracy": 0.9988696756055053,
+            "false_positive_rate": 0.000386148051172512,
+            "confusion_matrix": [
+              [
+                696355,
+                269
+              ],
+              [
+                519,
+                2
+              ]
+            ],
+            "support": {
+              "normal": 696624,
+              "anomaly": 521,
+              "total": 697145
+            },
+            "anomaly_prevalence": 0.0007473337684412855,
+            "roc_auc": 0.7381613023362601,
+            "pr_auc": 0.002518637990337294,
+            "fp_per_1000": 0.386148051172512
+          },
+          "B": {
+            "precision": 0.004901960784313725,
+            "recall": 0.0019193857965451055,
+            "f1_score": 0.002758620689655172,
+            "accuracy": 0.9989629130238329,
+            "false_positive_rate": 0.0002914054066469143,
+            "confusion_matrix": [
+              [
+                696421,
+                203
+              ],
+              [
+                520,
+                1
+              ]
+            ],
+            "support": {
+              "normal": 696624,
+              "anomaly": 521,
+              "total": 697145
+            },
+            "anomaly_prevalence": 0.0007473337684412855,
+            "roc_auc": 0.9262258457228917,
+            "pr_auc": 0.013928417118269603,
+            "fp_per_1000": 0.2914054066469143
+          },
+          "paired": {
+            "recovered": 0,
+            "lost": 1,
+            "new_fp": 44,
+            "removed_fp": 110
+          },
+          "fp_limit": 696,
+          "guards_pass": true
+        },
+        "2018-02-28": {
+          "A": {
+            "precision": 0.13812154696132597,
+            "recall": 0.001149029070435482,
+            "f1_score": 0.002279098388677439,
+            "accuracy": 0.8868606724730571,
+            "false_positive_rate": 0.0009085217593873302,
+            "confusion_matrix": [
+              [
+                343103,
+                312
+              ],
+              [
+                43465,
+                50
+              ]
+            ],
+            "support": {
+              "normal": 343415,
+              "anomaly": 43515,
+              "total": 386930
+            },
+            "anomaly_prevalence": 0.11246220246556225,
+            "roc_auc": 0.5329504088853314,
+            "pr_auc": 0.12615813258248257,
+            "fp_per_1000": 0.9085217593873302
+          },
+          "B": {
+            "precision": 0.12878787878787878,
+            "recall": 0.0007813397678961278,
+            "f1_score": 0.0015532561273670024,
+            "accuracy": 0.8870312459618018,
+            "false_positive_rate": 0.0006697436046765575,
+            "confusion_matrix": [
+              [
+                343185,
+                230
+              ],
+              [
+                43481,
+                34
+              ]
+            ],
+            "support": {
+              "normal": 343415,
+              "anomaly": 43515,
+              "total": 386930
+            },
+            "anomaly_prevalence": 0.11246220246556225,
+            "roc_auc": 0.5076803139377016,
+            "pr_auc": 0.12219796939168553,
+            "fp_per_1000": 0.6697436046765575
+          },
+          "paired": {
+            "recovered": 6,
+            "lost": 22,
+            "new_fp": 17,
+            "removed_fp": 99
+          },
+          "fp_limit": 343,
+          "guards_pass": true
+        }
+      },
+      "families": {
+        "2018-02-23/Benign": {
+          "recovered": 0,
+          "lost": 0,
+          "new_fp": 44,
+          "removed_fp": 110
+        },
+        "2018-02-23/Brute Force -Web": {
+          "recovered": 0,
+          "lost": 0,
+          "new_fp": 0,
+          "removed_fp": 0
+        },
+        "2018-02-23/Brute Force -XSS": {
+          "recovered": 0,
+          "lost": 1,
+          "new_fp": 0,
+          "removed_fp": 0
+        },
+        "2018-02-23/SQL Injection": {
+          "recovered": 0,
+          "lost": 0,
+          "new_fp": 0,
+          "removed_fp": 0
+        },
+        "2018-02-28/Benign": {
+          "recovered": 0,
+          "lost": 0,
+          "new_fp": 17,
+          "removed_fp": 99
+        },
+        "2018-02-28/Infilteration": {
+          "recovered": 6,
+          "lost": 22,
+          "new_fp": 0,
+          "removed_fp": 0
+        }
+      },
+      "macro_recall_delta": -0.0011435375495422299,
+      "passed": false
+    }
+  },
+  "resources": {
+    "wall_seconds": 64.091755750007,
+    "peak_rss_bytes": 5553995776,
+    "ssd_bytes": 699898667
+  }
+}

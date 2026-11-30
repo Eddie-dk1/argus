@@ -1,0 +1,209 @@
+{
+  "protocol": "6c42967a2d9768c3238758c9fbc9e2f7289a419c19de8c437b3631cb7297f28a",
+  "sources": {
+    "train/X.bin": "9db26e2a1ebc8c7bff2982c88dbe55e3729eb319d07eaf284724e96c0c8c4cdb",
+    "train/membership.csv": "4f723a726c27b3c9fb035abc0256e40c7c0da3d728426dd0d5596d0bfe415dfd",
+    "validation/X.bin": "7aa3dcdad867e2206f8279d2abb282ef63ffc731a8b15a824d92b2bb1257d594",
+    "validation/membership.csv": "7f6d76b630f08af9bb65ff79d0bd654b2f7d4789a9869b3b7336346633292836"
+  },
+  "features": [
+    "Flow Duration",
+    "Tot Fwd Pkts",
+    "Tot Bwd Pkts",
+    "TotLen Fwd Pkts",
+    "TotLen Bwd Pkts",
+    "Fwd Pkt Len Max",
+    "Fwd Pkt Len Min",
+    "Fwd Pkt Len Mean",
+    "Fwd Pkt Len Std",
+    "Bwd Pkt Len Max",
+    "Bwd Pkt Len Min",
+    "Bwd Pkt Len Mean",
+    "Bwd Pkt Len Std",
+    "Flow Byts/s",
+    "Flow Pkts/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow IAT Max",
+    "Flow IAT Min",
+    "Fwd IAT Tot",
+    "Fwd IAT Mean",
+    "Fwd IAT Std",
+    "Fwd IAT Max",
+    "Fwd IAT Min",
+    "Bwd IAT Tot",
+    "Bwd IAT Mean",
+    "Bwd IAT Std",
+    "Bwd IAT Max",
+    "Bwd IAT Min",
+    "Fwd PSH Flags",
+    "Bwd PSH Flags",
+    "Fwd URG Flags",
+    "Bwd URG Flags",
+    "Fwd Header Len",
+    "Bwd Header Len",
+    "Fwd Pkts/s",
+    "Bwd Pkts/s",
+    "Pkt Len Min",
+    "Pkt Len Max",
+    "Pkt Len Mean",
+    "Pkt Len Std",
+    "Pkt Len Var",
+    "FIN Flag Cnt",
+    "SYN Flag Cnt",
+    "RST Flag Cnt",
+    "PSH Flag Cnt",
+    "ACK Flag Cnt",
+    "URG Flag Cnt",
+    "CWE Flag Count",
+    "ECE Flag Cnt",
+    "Down/Up Ratio",
+    "Pkt Size Avg",
+    "Fwd Seg Size Avg",
+    "Bwd Seg Size Avg",
+    "Fwd Byts/b Avg",
+    "Fwd Pkts/b Avg",
+    "Fwd Blk Rate Avg",
+    "Bwd Byts/b Avg",
+    "Bwd Pkts/b Avg",
+    "Bwd Blk Rate Avg",
+    "Subflow Fwd Pkts",
+    "Subflow Fwd Byts",
+    "Subflow Bwd Pkts",
+    "Subflow Bwd Byts",
+    "Init Fwd Win Byts",
+    "Init Bwd Win Byts",
+    "Fwd Act Data Pkts",
+    "Fwd Seg Size Min",
+    "Active Mean",
+    "Active Std",
+    "Active Max",
+    "Active Min",
+    "Idle Mean",
+    "Idle Std",
+    "Idle Max",
+    "Idle Min"
+  ],
+  "counts": {
+    "reference": {
+      "source": "train",
+      "before": {
+        "2018-02-14/Benign": 663803,
+        "2018-02-14/FTP-BruteForce": 193354,
+        "2018-02-14/SSH-Bruteforce": 187589
+      },
+      "retained": {
+        "2018-02-14/Benign": 663803,
+        "2018-02-14/FTP-BruteForce": 193354,
+        "2018-02-14/SSH-Bruteforce": 187589
+      },
+      "used": {
+        "2018-02-14/Benign": 65536
+      }
+    },
+    "fit": {
+      "source": "train",
+      "before": {
+        "2018-02-15/Benign": 988050,
+        "2018-02-15/DoS attacks-GoldenEye": 41508,
+        "2018-02-15/DoS attacks-Slowloris": 10990,
+        "2018-02-16/Benign": 446772,
+        "2018-02-16/DoS attacks-SlowHTTPTest": 139890,
+        "2018-02-16/DoS attacks-Hulk": 461912,
+        "2018-02-20/Benign": 7313104,
+        "2018-02-20/DDoS attacks-LOIC-HTTP": 576191,
+        "2018-02-21/Benign": 360833,
+        "2018-02-21/DDOS attack-HOIC": 686012,
+        "2018-02-21/DDOS attack-LOIC-UDP": 1730
+      },
+      "retained": {
+        "2018-02-15/Benign": 736044,
+        "2018-02-15/DoS attacks-GoldenEye": 41508,
+        "2018-02-15/DoS attacks-Slowloris": 10891,
+        "2018-02-16/Benign": 446768,
+        "2018-02-16/DoS attacks-SlowHTTPTest": 6,
+        "2018-02-16/DoS attacks-Hulk": 461912,
+        "2018-02-20/Benign": 5658840,
+        "2018-02-20/DDoS attacks-LOIC-HTTP": 576191,
+        "2018-02-21/Benign": 360790,
+        "2018-02-21/DDOS attack-HOIC": 686012,
+        "2018-02-21/DDOS attack-LOIC-UDP": 1730
+      },
+      "used": {
+        "2018-02-15/Benign": 20437,
+        "2018-02-15/DoS attacks-GoldenEye": 1158,
+        "2018-02-15/DoS attacks-Slowloris": 311,
+        "2018-02-16/Benign": 12377,
+        "2018-02-16/DoS attacks-Hulk": 12798,
+        "2018-02-20/Benign": 157626,
+        "2018-02-20/DDoS attacks-LOIC-HTTP": 15982,
+        "2018-02-21/Benign": 10108,
+        "2018-02-21/DDOS attack-HOIC": 19152,
+        "2018-02-21/DDOS attack-LOIC-UDP": 51
+      }
+    },
+    "calibration": {
+      "source": "train",
+      "before": {
+        "2018-02-22/Benign": 1042594,
+        "2018-02-22/Brute Force -Web": 249,
+        "2018-02-22/Brute Force -XSS": 79,
+        "2018-02-22/SQL Injection": 34
+      },
+      "retained": {
+        "2018-02-22/Benign": 705998,
+        "2018-02-22/Brute Force -Web": 243,
+        "2018-02-22/Brute Force -XSS": 75,
+        "2018-02-22/SQL Injection": 34
+      },
+      "used": {
+        "2018-02-22/Benign": 705998,
+        "2018-02-22/Brute Force -Web": 243,
+        "2018-02-22/Brute Force -XSS": 75,
+        "2018-02-22/SQL Injection": 34
+      }
+    },
+    "assessment": {
+      "source": "validation",
+      "before": {
+        "2018-02-23/Benign": 696624,
+        "2018-02-23/Brute Force -Web": 329,
+        "2018-02-23/Brute Force -XSS": 144,
+        "2018-02-23/SQL Injection": 48,
+        "2018-02-28/Benign": 343415,
+        "2018-02-28/Infilteration": 43515
+      },
+      "retained": {
+        "2018-02-23/Benign": 696624,
+        "2018-02-23/Brute Force -Web": 329,
+        "2018-02-23/Brute Force -XSS": 144,
+        "2018-02-23/SQL Injection": 48,
+        "2018-02-28/Benign": 343415,
+        "2018-02-28/Infilteration": 43515
+      },
+      "used": {
+        "2018-02-23/Benign": 696624,
+        "2018-02-23/Brute Force -Web": 329,
+        "2018-02-23/Brute Force -XSS": 144,
+        "2018-02-23/SQL Injection": 48,
+        "2018-02-28/Benign": 343415,
+        "2018-02-28/Infilteration": 43515
+      }
+    }
+  },
+  "files": {
+    "calibration-indices.npy": "2aecc80626f24137297e8242d65f27bf2fa67ef8f6d2ee7ddafc1f56bf78373f",
+    "reference-77.npy": "e697a77430f3106645d0020e5f1a55519a56a956c4cf8bdc9a7e2dbd7b04feea",
+    "fit-77.npy": "c73a154b6058ae2eb7a385c6633367d28e8fe449b479603ef252d338a608244b",
+    "assessment-indices.npy": "45e709b92b92a0d6e3123a54fdad3b24131ee5b959c18ca0bcdf2d1f5549b980",
+    "reference-state.npy": "f8b115d0d958e97366bfcf6a1509474a0384076800d1f6811d40ef36cf85a935",
+    "fit-indices.npy": "3603fbe4eb84f1f5632c02b4eeeacd998aab6efa0763c7e70233d07fdbf59203",
+    "reference-indices.npy": "477209f8795f18f71e76e3144d929d67f3d679a4b49f69f6e8e8a5ceb6fb9755",
+    "assessment-77.npy": "0f4758d9a29e4cae9f99a520b9abd9ec99f7b98aef0aa42950bc256345f24c83",
+    "calibration-77.npy": "fe29e487347943bcceef30cff81d3b10219aa3caa3cb65ca90ea8a6cdf95e771"
+  },
+  "cross_role_hash_matches": {
+    "76": 0,
+    "77": 0
+  }
+}

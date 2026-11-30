@@ -1,0 +1,8 @@
+{
+  "protocol": "6c42967a2d9768c3238758c9fbc9e2f7289a419c19de8c437b3631cb7297f28a",
+  "implementation": "0fe25e736b36367b0d4c1fe48f1a67bf5d34d76f651d12b8a2eba502d8fa011d",
+  "python": "3.14.3",
+  "numpy": "2.4.4",
+  "pandas": "3.0.2",
+  "sklearn": "1.8.0"
+}

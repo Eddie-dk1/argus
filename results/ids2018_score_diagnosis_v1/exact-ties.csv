@@ -1,0 +1,5 @@
+model,day,mixed_scores,attacks_at_mixed_scores,benign_at_mixed_scores,attacks,benign
+random_forest,2018-02-23,14,239,574728,521,696624
+random_forest,2018-02-28,1118,43515,338170,43515,343415
+hist_gradient_boosting,2018-02-23,21,215,9728,521,696624
+hist_gradient_boosting,2018-02-28,2701,43515,313137,43515,343415

@@ -1,0 +1,60 @@
+{
+  "random_forest": {
+    "both_days": {
+      "attacks": 44036,
+      "benign": 1040039,
+      "fp_budget": 1040,
+      "zero_score_attacks": 34172,
+      "zero_score_benign": 843178,
+      "max_tp_at_budget": 170,
+      "min_fp_at_half_recall": 1040039
+    },
+    "2018-02-23": {
+      "attacks": 521,
+      "benign": 696624,
+      "fp_budget": 696,
+      "zero_score_attacks": 136,
+      "zero_score_benign": 570390,
+      "max_tp_at_budget": 73,
+      "min_fp_at_half_recall": 11926
+    },
+    "2018-02-28": {
+      "attacks": 43515,
+      "benign": 343415,
+      "fp_budget": 343,
+      "zero_score_attacks": 34036,
+      "zero_score_benign": 272788,
+      "max_tp_at_budget": 53,
+      "min_fp_at_half_recall": 343415
+    }
+  },
+  "hist_gradient_boosting": {
+    "both_days": {
+      "attacks": 44036,
+      "benign": 1040039,
+      "fp_budget": 1040,
+      "zero_score_attacks": 0,
+      "zero_score_benign": 0,
+      "max_tp_at_budget": 102,
+      "min_fp_at_half_recall": 442047
+    },
+    "2018-02-23": {
+      "attacks": 521,
+      "benign": 696624,
+      "fp_budget": 696,
+      "zero_score_attacks": 0,
+      "zero_score_benign": 0,
+      "max_tp_at_budget": 156,
+      "min_fp_at_half_recall": 5957
+    },
+    "2018-02-28": {
+      "attacks": 43515,
+      "benign": 343415,
+      "fp_budget": 343,
+      "zero_score_attacks": 0,
+      "zero_score_benign": 0,
+      "max_tp_at_budget": 25,
+      "min_fp_at_half_recall": 165267
+    }
+  }
+}

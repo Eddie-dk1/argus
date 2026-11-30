@@ -1,0 +1,17 @@
+{
+  "purpose": "Development diagnosis of ranking degradation versus score shift at a frozen operating point. Primary HGB, matched RF control.",
+  "source_protocol": "cicids2017_s8_protocol_v1.json",
+  "train_days": ["Monday", "Tuesday"],
+  "calibration_day": "Wednesday",
+  "assessment_day": "Thursday",
+  "cohort": "Use retained S8 rows. Assign identical model-input groups to the earliest of these three roles. Preserve duplicates within role.",
+  "models": ["hgb", "rf"],
+  "seed": 42,
+  "parameters": "Unchanged S8 implementation, features, parameters and probabilities. No learned preprocessing.",
+  "threshold": "On calibration maximize TP at FP <= floor(benign/1000), then minimize FP, then maximize threshold. Inclusive >=; all distinct scores plus reject-all.",
+  "diagnostics": "TP, FP, FN, TN, precision, recall, F1, AP versus prevalence, ROC-AUC, budget and classwise score quantiles for each day. Report all outcomes.",
+  "quantiles": [0, 0.05, 0.5, 0.95, 0.99, 1],
+  "budget": {"fits": 2, "calibrations": 2, "attempts_per_model": 1, "threads": 1},
+  "failure_policy": "A failed or interrupted fit spends its slot. No retries or additional models. Freeze both thresholds before Thursday scoring.",
+  "test_policy": "Friday historical aggregate only. No test rows or scores."
+}

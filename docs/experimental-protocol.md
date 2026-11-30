@@ -383,6 +383,16 @@ recorded separately.
 
 ## Leakage and quality checks
 
+For each new feature version, record the ordered feature contract and compare exact
+post-transform model inputs across the disjoint fit, calibration and assessment
+roles before using their metrics. Repeat on the effective dtype and on the actual
+selected fit rows. A column projection, precision conversion or change of window
+membership can introduce matches even when the raw records differ. For sequences,
+check both the complete ordered tensor and the underlying member IDs across roles.
+Retain overlap counts and investigate any matches before making a quality claim.
+The [input audit and reproduction commands](plan-fix-05-input-leakage.md) cover
+the current CERT and network baselines and the reusable tensor check.
+
 Every run must pass or explicitly waive:
 
 - split labels are exhaustive and mutually exclusive;

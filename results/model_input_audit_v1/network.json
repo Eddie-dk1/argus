@@ -1,0 +1,694 @@
+{
+  "2017": {
+    "rows_distinct": {
+      "train": [
+        1664732,
+        1395921
+      ],
+      "validation": [
+        394117,
+        327129
+      ],
+      "test": [
+        558162,
+        472809
+      ]
+    },
+    "shared": {
+      "train/validation": 0,
+      "train/test": 0,
+      "validation/test": 0
+    },
+    "rate_check": {
+      "positive_duration_rows": 1664732,
+      "mismatches": [
+        13225,
+        0,
+        0,
+        0
+      ],
+      "max_relative_bytes_error": 0.004975124378109541
+    },
+    "train_ranges": {
+      "Flow Duration": [
+        1.0,
+        120000000.0
+      ],
+      "Total Fwd Packets": [
+        1.0,
+        112141.0
+      ],
+      "Total Backward Packets": [
+        0.0,
+        157388.0
+      ],
+      "Total Length of Fwd Packets": [
+        0.0,
+        2428415.0
+      ],
+      "Total Length of Bwd Packets": [
+        0.0,
+        399000000.0
+      ],
+      "Fwd Packet Length Max": [
+        0.0,
+        24820.0
+      ],
+      "Fwd Packet Length Min": [
+        0.0,
+        2293.0
+      ],
+      "Fwd Packet Length Mean": [
+        0.0,
+        4672.0
+      ],
+      "Fwd Packet Length Std": [
+        0.0,
+        7125.5966796875
+      ],
+      "Bwd Packet Length Max": [
+        0.0,
+        19530.0
+      ],
+      "Bwd Packet Length Min": [
+        0.0,
+        2896.0
+      ],
+      "Bwd Packet Length Mean": [
+        0.0,
+        4370.6865234375
+      ],
+      "Bwd Packet Length Std": [
+        0.0,
+        6715.73828125
+      ],
+      "Flow Bytes/s": [
+        0.0,
+        2071000064.0
+      ],
+      "Flow Packets/s": [
+        0.0167017113417387,
+        3000000.0
+      ],
+      "Flow IAT Mean": [
+        0.5,
+        120000000.0
+      ],
+      "Flow IAT Std": [
+        0.0,
+        84800264.0
+      ],
+      "Flow IAT Max": [
+        1.0,
+        120000000.0
+      ],
+      "Flow IAT Min": [
+        0.0,
+        120000000.0
+      ],
+      "Fwd IAT Total": [
+        0.0,
+        120000000.0
+      ],
+      "Fwd IAT Mean": [
+        0.0,
+        120000000.0
+      ],
+      "Fwd IAT Std": [
+        0.0,
+        84602928.0
+      ],
+      "Fwd IAT Max": [
+        0.0,
+        120000000.0
+      ],
+      "Fwd IAT Min": [
+        0.0,
+        120000000.0
+      ],
+      "Bwd IAT Total": [
+        0.0,
+        120000000.0
+      ],
+      "Bwd IAT Mean": [
+        0.0,
+        120000000.0
+      ],
+      "Bwd IAT Std": [
+        0.0,
+        84418016.0
+      ],
+      "Bwd IAT Max": [
+        0.0,
+        120000000.0
+      ],
+      "Bwd IAT Min": [
+        0.0,
+        120000000.0
+      ],
+      "Fwd PSH Flags": [
+        0.0,
+        1.0
+      ],
+      "Bwd PSH Flags": [
+        0.0,
+        0.0
+      ],
+      "Fwd URG Flags": [
+        0.0,
+        0.0
+      ],
+      "Bwd URG Flags": [
+        0.0,
+        0.0
+      ],
+      "Fwd Header Length": [
+        0.0,
+        2289684.0
+      ],
+      "Bwd Header Length": [
+        0.0,
+        3147772.0
+      ],
+      "Fwd Packets/s": [
+        0.00848296470940113,
+        3000000.0
+      ],
+      "Bwd Packets/s": [
+        0.0,
+        2000000.0
+      ],
+      "Min Packet Length": [
+        0.0,
+        1448.0
+      ],
+      "Max Packet Length": [
+        0.0,
+        24820.0
+      ],
+      "Packet Length Mean": [
+        0.0,
+        3337.142822265625
+      ],
+      "Packet Length Std": [
+        0.0,
+        4414.54736328125
+      ],
+      "Packet Length Variance": [
+        0.0,
+        19488226.0
+      ],
+      "FIN Flag Count": [
+        0.0,
+        1.0
+      ],
+      "SYN Flag Count": [
+        0.0,
+        1.0
+      ],
+      "RST Flag Count": [
+        0.0,
+        1.0
+      ],
+      "PSH Flag Count": [
+        0.0,
+        1.0
+      ],
+      "ACK Flag Count": [
+        0.0,
+        1.0
+      ],
+      "URG Flag Count": [
+        0.0,
+        1.0
+      ],
+      "CWE Flag Count": [
+        0.0,
+        0.0
+      ],
+      "ECE Flag Count": [
+        0.0,
+        1.0
+      ],
+      "Down/Up Ratio": [
+        0.0,
+        108.0
+      ],
+      "Average Packet Size": [
+        0.0,
+        3893.333251953125
+      ],
+      "Avg Fwd Segment Size": [
+        0.0,
+        4672.0
+      ],
+      "Avg Bwd Segment Size": [
+        0.0,
+        4370.6865234375
+      ],
+      "Fwd Avg Bytes/Bulk": [
+        0.0,
+        0.0
+      ],
+      "Fwd Avg Packets/Bulk": [
+        0.0,
+        0.0
+      ],
+      "Fwd Avg Bulk Rate": [
+        0.0,
+        0.0
+      ],
+      "Bwd Avg Bytes/Bulk": [
+        0.0,
+        0.0
+      ],
+      "Bwd Avg Packets/Bulk": [
+        0.0,
+        0.0
+      ],
+      "Bwd Avg Bulk Rate": [
+        0.0,
+        0.0
+      ],
+      "Subflow Fwd Packets": [
+        1.0,
+        112141.0
+      ],
+      "Subflow Fwd Bytes": [
+        0.0,
+        2428415.0
+      ],
+      "Subflow Bwd Packets": [
+        0.0,
+        157388.0
+      ],
+      "Subflow Bwd Bytes": [
+        0.0,
+        399368704.0
+      ],
+      "Init_Win_bytes_forward": [
+        -1.0,
+        65535.0
+      ],
+      "Init_Win_bytes_backward": [
+        -1.0,
+        65535.0
+      ],
+      "act_data_pkt_fwd": [
+        0.0,
+        108273.0
+      ],
+      "min_seg_size_forward": [
+        0.0,
+        138.0
+      ],
+      "Active Mean": [
+        0.0,
+        107000000.0
+      ],
+      "Active Std": [
+        0.0,
+        74200000.0
+      ],
+      "Active Max": [
+        0.0,
+        107000000.0
+      ],
+      "Active Min": [
+        0.0,
+        107000000.0
+      ],
+      "Idle Mean": [
+        0.0,
+        120000000.0
+      ],
+      "Idle Std": [
+        0.0,
+        76900000.0
+      ],
+      "Idle Max": [
+        0.0,
+        120000000.0
+      ],
+      "Idle Min": [
+        0.0,
+        120000000.0
+      ]
+    },
+    "day_transition": {
+      "fit": 836287,
+      "calibration": 559634,
+      "fit_calibration_shared": 0,
+      "fit_thursday_shared": 0,
+      "calibration_thursday_shared": 0
+    }
+  },
+  "2018": {
+    "rows_distinct": {
+      "train": [
+        13114694,
+        8468096
+      ],
+      "fit_sample": [
+        250000,
+        210033
+      ],
+      "validation": [
+        1084075,
+        928859
+      ],
+      "test": [
+        980569,
+        850343
+      ]
+    },
+    "shared": {
+      "train/validation": 0,
+      "train/test": 0,
+      "fit_sample/validation": 0,
+      "fit_sample/test": 0,
+      "validation/test": 0
+    },
+    "rate_check": {
+      "positive_duration_rows": 13114694,
+      "mismatches": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_relative_bytes_error": 1.2833370521825316e-07
+    },
+    "train_ranges": {
+      "Flow Duration": [
+        1.0,
+        120000000.0
+      ],
+      "Tot Fwd Pkts": [
+        1.0,
+        309629.0
+      ],
+      "Tot Bwd Pkts": [
+        0.0,
+        38418.0
+      ],
+      "TotLen Fwd Pkts": [
+        0.0,
+        9908128.0
+      ],
+      "TotLen Bwd Pkts": [
+        0.0,
+        56069496.0
+      ],
+      "Fwd Pkt Len Max": [
+        0.0,
+        64440.0
+      ],
+      "Fwd Pkt Len Min": [
+        0.0,
+        1460.0
+      ],
+      "Fwd Pkt Len Mean": [
+        0.0,
+        16529.314453125
+      ],
+      "Fwd Pkt Len Std": [
+        0.0,
+        18401.58203125
+      ],
+      "Bwd Pkt Len Max": [
+        0.0,
+        65160.0
+      ],
+      "Bwd Pkt Len Min": [
+        0.0,
+        1460.0
+      ],
+      "Bwd Pkt Len Mean": [
+        0.0,
+        30375.083984375
+      ],
+      "Bwd Pkt Len Std": [
+        0.0,
+        22448.4140625
+      ],
+      "Flow Byts/s": [
+        0.0,
+        1806642816.0
+      ],
+      "Flow Pkts/s": [
+        0.016666673123836517,
+        6000000.0
+      ],
+      "Flow IAT Mean": [
+        0.20000000298023224,
+        119999952.0
+      ],
+      "Flow IAT Std": [
+        0.0,
+        84808080.0
+      ],
+      "Flow IAT Max": [
+        1.0,
+        119999952.0
+      ],
+      "Flow IAT Min": [
+        0.0,
+        119999952.0
+      ],
+      "Fwd IAT Tot": [
+        0.0,
+        120000000.0
+      ],
+      "Fwd IAT Mean": [
+        0.0,
+        119999952.0
+      ],
+      "Fwd IAT Std": [
+        0.0,
+        84808080.0
+      ],
+      "Fwd IAT Max": [
+        0.0,
+        119999952.0
+      ],
+      "Fwd IAT Min": [
+        0.0,
+        119999952.0
+      ],
+      "Bwd IAT Tot": [
+        0.0,
+        119999864.0
+      ],
+      "Bwd IAT Mean": [
+        0.0,
+        119991832.0
+      ],
+      "Bwd IAT Std": [
+        0.0,
+        84837192.0
+      ],
+      "Bwd IAT Max": [
+        0.0,
+        119991832.0
+      ],
+      "Bwd IAT Min": [
+        0.0,
+        119991832.0
+      ],
+      "Fwd PSH Flags": [
+        0.0,
+        1.0
+      ],
+      "Bwd PSH Flags": [
+        0.0,
+        0.0
+      ],
+      "Fwd URG Flags": [
+        0.0,
+        0.0
+      ],
+      "Bwd URG Flags": [
+        0.0,
+        0.0
+      ],
+      "Fwd Header Len": [
+        0.0,
+        2477032.0
+      ],
+      "Bwd Header Len": [
+        0.0,
+        768372.0
+      ],
+      "Fwd Pkts/s": [
+        0.008333372883498669,
+        6000000.0
+      ],
+      "Bwd Pkts/s": [
+        0.0,
+        2000000.0
+      ],
+      "Pkt Len Min": [
+        0.0,
+        1460.0
+      ],
+      "Pkt Len Max": [
+        0.0,
+        65160.0
+      ],
+      "Pkt Len Mean": [
+        0.0,
+        16691.333984375
+      ],
+      "Pkt Len Std": [
+        0.0,
+        22463.890625
+      ],
+      "Pkt Len Var": [
+        0.0,
+        504626400.0
+      ],
+      "FIN Flag Cnt": [
+        0.0,
+        1.0
+      ],
+      "SYN Flag Cnt": [
+        0.0,
+        1.0
+      ],
+      "RST Flag Cnt": [
+        0.0,
+        1.0
+      ],
+      "PSH Flag Cnt": [
+        0.0,
+        1.0
+      ],
+      "ACK Flag Cnt": [
+        0.0,
+        1.0
+      ],
+      "URG Flag Cnt": [
+        0.0,
+        1.0
+      ],
+      "CWE Flag Count": [
+        0.0,
+        0.0
+      ],
+      "ECE Flag Cnt": [
+        0.0,
+        1.0
+      ],
+      "Down/Up Ratio": [
+        0.0,
+        311.0
+      ],
+      "Pkt Size Avg": [
+        0.0,
+        16801.14453125
+      ],
+      "Fwd Seg Size Avg": [
+        0.0,
+        16529.314453125
+      ],
+      "Bwd Seg Size Avg": [
+        0.0,
+        30375.083984375
+      ],
+      "Fwd Byts/b Avg": [
+        0.0,
+        0.0
+      ],
+      "Fwd Pkts/b Avg": [
+        0.0,
+        0.0
+      ],
+      "Fwd Blk Rate Avg": [
+        0.0,
+        0.0
+      ],
+      "Bwd Byts/b Avg": [
+        0.0,
+        0.0
+      ],
+      "Bwd Pkts/b Avg": [
+        0.0,
+        0.0
+      ],
+      "Bwd Blk Rate Avg": [
+        0.0,
+        0.0
+      ],
+      "Subflow Fwd Pkts": [
+        1.0,
+        309629.0
+      ],
+      "Subflow Fwd Byts": [
+        0.0,
+        9908128.0
+      ],
+      "Subflow Bwd Pkts": [
+        0.0,
+        38418.0
+      ],
+      "Subflow Bwd Byts": [
+        0.0,
+        56069496.0
+      ],
+      "Init Fwd Win Byts": [
+        -1.0,
+        65535.0
+      ],
+      "Init Bwd Win Byts": [
+        -1.0,
+        65535.0
+      ],
+      "Fwd Act Data Pkts": [
+        0.0,
+        309628.0
+      ],
+      "Fwd Seg Size Min": [
+        0.0,
+        56.0
+      ],
+      "Active Mean": [
+        0.0,
+        113269144.0
+      ],
+      "Active Std": [
+        0.0,
+        75232416.0
+      ],
+      "Active Max": [
+        0.0,
+        113269144.0
+      ],
+      "Active Min": [
+        0.0,
+        113269144.0
+      ],
+      "Idle Mean": [
+        0.0,
+        119999952.0
+      ],
+      "Idle Std": [
+        0.0,
+        76393952.0
+      ],
+      "Idle Max": [
+        0.0,
+        119999952.0
+      ],
+      "Idle Min": [
+        0.0,
+        119999952.0
+      ]
+    },
+    "transfer": {
+      "shared_rows": 106,
+      "paired_rows": 980463,
+      "shared_paired_rows": 0
+    }
+  }
+}

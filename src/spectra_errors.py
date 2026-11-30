@@ -37,6 +37,13 @@ def error_page(root, entry, profile, kind, offset=0, limit=25):
             or not np.isin(labels, (0, 1)).all() or not np.isin(decisions, (0, 1)).all()):
         raise ValueError('Invalid prediction rows')
     metrics = run['profiles'][profile]
+    comparison_scores = scores
+    if run['role'] == 'validation' and run['model'] == 'lstm_autoencoder':
+        # CSV stores short decimal representations of the model's float32 values.
+        comparison_scores = scores.astype(np.float32)
+    if (not np.isfinite(comparison_scores).all()
+            or not np.array_equal(decisions, comparison_scores >= metrics['threshold'])):
+        raise ValueError('Saved decisions differ from the profile threshold')
     counts = np.bincount(labels.astype(int)*2 + decisions.astype(int), minlength=4)
     if counts.tolist() != [metrics[k] for k in ('tn', 'fp', 'fn', 'tp')]:
         raise ValueError('Prediction counts differ from sealed metrics')

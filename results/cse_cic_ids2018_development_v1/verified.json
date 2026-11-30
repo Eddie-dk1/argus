@@ -1,0 +1,28 @@
+{
+  "comparisons": {
+    "train": {
+      "rows": 13114694,
+      "distinct": 8468096,
+      "overlap_with_earlier": 0
+    },
+    "validation": {
+      "rows": 1084075,
+      "distinct": 928859,
+      "overlap_with_earlier": 0
+    },
+    "test": {
+      "rows": 980569,
+      "distinct": 850343,
+      "overlap_with_earlier": 0
+    }
+  },
+  "seals": {
+    "train/X.bin": "9db26e2a1ebc8c7bff2982c88dbe55e3729eb319d07eaf284724e96c0c8c4cdb",
+    "train/membership.csv": "4f723a726c27b3c9fb035abc0256e40c7c0da3d728426dd0d5596d0bfe415dfd",
+    "validation/X.bin": "7aa3dcdad867e2206f8279d2abb282ef63ffc731a8b15a824d92b2bb1257d594",
+    "validation/membership.csv": "7f6d76b630f08af9bb65ff79d0bd654b2f7d4789a9869b3b7336346633292836",
+    "test/X.bin": "cb321bc643f25cc59de7b3f673a0cacf3a6908264d76afb29f0236e8c7d975e3",
+    "test/membership.csv": "09c89436a1bdd189a5188e6817abe7378db9a12d9a3a64f0d54f350f9e0e4bb1"
+  },
+  "preparation_sha256": "2bd7ee3f69bba9b3e64327cc10eab1ae1633ec61941fac740b67b06a194e98c7"
+}

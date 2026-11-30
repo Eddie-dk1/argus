@@ -1,0 +1,73 @@
+day,family,band,rows,model
+2018-02-23,Benign,zero,570390,random_forest
+2018-02-23,Benign,"(0,1e-4]",23018,random_forest
+2018-02-23,Benign,"(1e-4,1e-3]",4924,random_forest
+2018-02-23,Benign,"(1e-3,.01]",76745,random_forest
+2018-02-23,Benign,"(.01,.1]",13815,random_forest
+2018-02-23,Benign,"(.1,1]",7732,random_forest
+2018-02-23,Brute Force -Web,zero,123,random_forest
+2018-02-23,Brute Force -Web,"(0,1e-4]",0,random_forest
+2018-02-23,Brute Force -Web,"(1e-4,1e-3]",0,random_forest
+2018-02-23,Brute Force -Web,"(1e-3,.01]",25,random_forest
+2018-02-23,Brute Force -Web,"(.01,.1]",108,random_forest
+2018-02-23,Brute Force -Web,"(.1,1]",73,random_forest
+2018-02-23,Brute Force -XSS,zero,5,random_forest
+2018-02-23,Brute Force -XSS,"(0,1e-4]",0,random_forest
+2018-02-23,Brute Force -XSS,"(1e-4,1e-3]",0,random_forest
+2018-02-23,Brute Force -XSS,"(1e-3,.01]",6,random_forest
+2018-02-23,Brute Force -XSS,"(.01,.1]",41,random_forest
+2018-02-23,Brute Force -XSS,"(.1,1]",92,random_forest
+2018-02-23,SQL Injection,zero,8,random_forest
+2018-02-23,SQL Injection,"(0,1e-4]",0,random_forest
+2018-02-23,SQL Injection,"(1e-4,1e-3]",0,random_forest
+2018-02-23,SQL Injection,"(1e-3,.01]",1,random_forest
+2018-02-23,SQL Injection,"(.01,.1]",29,random_forest
+2018-02-23,SQL Injection,"(.1,1]",10,random_forest
+2018-02-28,Benign,zero,272788,random_forest
+2018-02-28,Benign,"(0,1e-4]",2168,random_forest
+2018-02-28,Benign,"(1e-4,1e-3]",767,random_forest
+2018-02-28,Benign,"(1e-3,.01]",9662,random_forest
+2018-02-28,Benign,"(.01,.1]",47974,random_forest
+2018-02-28,Benign,"(.1,1]",10056,random_forest
+2018-02-28,Infilteration,zero,34036,random_forest
+2018-02-28,Infilteration,"(0,1e-4]",417,random_forest
+2018-02-28,Infilteration,"(1e-4,1e-3]",149,random_forest
+2018-02-28,Infilteration,"(1e-3,.01]",855,random_forest
+2018-02-28,Infilteration,"(.01,.1]",5761,random_forest
+2018-02-28,Infilteration,"(.1,1]",2297,random_forest
+2018-02-23,Benign,zero,0,hist_gradient_boosting
+2018-02-23,Benign,"(0,1e-4]",675412,hist_gradient_boosting
+2018-02-23,Benign,"(1e-4,1e-3]",16258,hist_gradient_boosting
+2018-02-23,Benign,"(1e-3,.01]",3993,hist_gradient_boosting
+2018-02-23,Benign,"(.01,.1]",528,hist_gradient_boosting
+2018-02-23,Benign,"(.1,1]",433,hist_gradient_boosting
+2018-02-23,Brute Force -Web,zero,0,hist_gradient_boosting
+2018-02-23,Brute Force -Web,"(0,1e-4]",81,hist_gradient_boosting
+2018-02-23,Brute Force -Web,"(1e-4,1e-3]",135,hist_gradient_boosting
+2018-02-23,Brute Force -Web,"(1e-3,.01]",29,hist_gradient_boosting
+2018-02-23,Brute Force -Web,"(.01,.1]",7,hist_gradient_boosting
+2018-02-23,Brute Force -Web,"(.1,1]",77,hist_gradient_boosting
+2018-02-23,Brute Force -XSS,zero,0,hist_gradient_boosting
+2018-02-23,Brute Force -XSS,"(0,1e-4]",3,hist_gradient_boosting
+2018-02-23,Brute Force -XSS,"(1e-4,1e-3]",37,hist_gradient_boosting
+2018-02-23,Brute Force -XSS,"(1e-3,.01]",32,hist_gradient_boosting
+2018-02-23,Brute Force -XSS,"(.01,.1]",1,hist_gradient_boosting
+2018-02-23,Brute Force -XSS,"(.1,1]",71,hist_gradient_boosting
+2018-02-23,SQL Injection,zero,0,hist_gradient_boosting
+2018-02-23,SQL Injection,"(0,1e-4]",12,hist_gradient_boosting
+2018-02-23,SQL Injection,"(1e-4,1e-3]",24,hist_gradient_boosting
+2018-02-23,SQL Injection,"(1e-3,.01]",8,hist_gradient_boosting
+2018-02-23,SQL Injection,"(.01,.1]",3,hist_gradient_boosting
+2018-02-23,SQL Injection,"(.1,1]",1,hist_gradient_boosting
+2018-02-28,Benign,zero,0,hist_gradient_boosting
+2018-02-28,Benign,"(0,1e-4]",306210,hist_gradient_boosting
+2018-02-28,Benign,"(1e-4,1e-3]",13364,hist_gradient_boosting
+2018-02-28,Benign,"(1e-3,.01]",2566,hist_gradient_boosting
+2018-02-28,Benign,"(.01,.1]",899,hist_gradient_boosting
+2018-02-28,Benign,"(.1,1]",20376,hist_gradient_boosting
+2018-02-28,Infilteration,zero,0,hist_gradient_boosting
+2018-02-28,Infilteration,"(0,1e-4]",36188,hist_gradient_boosting
+2018-02-28,Infilteration,"(1e-4,1e-3]",1781,hist_gradient_boosting
+2018-02-28,Infilteration,"(1e-3,.01]",434,hist_gradient_boosting
+2018-02-28,Infilteration,"(.01,.1]",204,hist_gradient_boosting
+2018-02-28,Infilteration,"(.1,1]",4908,hist_gradient_boosting

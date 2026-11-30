@@ -11,11 +11,12 @@ import joblib
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier, IsolationForest, RandomForestClassifier
 
-from cicids2017_control import calibrate, load_role, state_for
+from cicids2017_control import load_role, state_for
 from cicids2017_preparation import ID, MEMBERSHIP, CONFIG, protocol, require, seal
 from experiment import verify
 from experiment_tracking import file_sha256, environment_metadata
-from utils import compute_classification_metrics, load_json, save_json
+from network_evaluation import calibrate, network_metrics
+from utils import load_json, save_json
 
 MODELS = {"hgb":HistGradientBoostingClassifier, "if":IsolationForest,"rf":RandomForestClassifier}
 RF_SEAL = "35c8c9b95d9b1cc635e33ee4fcd234108fef10e11f1b9d0bc943280125e5520a"
@@ -55,11 +56,9 @@ def timed(model,name,x):
 
 
 def describe(y,scores,flags,families,state):
-    metrics = compute_classification_metrics(y,flags,scores)
+    metrics = network_metrics(y, flags, scores, fp_rate_key="fp_per_1000_benign")
     if not flags.any():
         metrics["precision"] = None
-    cm = metrics["confusion_matrix"]
-    metrics["fp_per_1000_benign"] = 1000*cm[0][1]/sum(cm[0]) if sum(cm[0]) else None
     by_family = {}
     for label,code in state["family_codes"].items():
         if label=="BENIGN":
