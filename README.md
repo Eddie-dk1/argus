@@ -1,8 +1,20 @@
 # Argus
 
-Argus studies whether changes in a person's daily computer activity can identify insider-threat events at a low false-alarm rate. The project evaluates account-day predictions on CERT r4.2 and provides a deterministic synthetic benchmark for comparing anomaly detectors.
+Argus studies how reliably models detect insider threats in account activity (CERT r4.2) and attacks in network traffic (CICIDS2017 and CSE-CIC-IDS2018) under a false-alarm budget. A deterministic synthetic benchmark supports reproducible detector comparisons.
 
-## CERT r4.2 results
+## First model improvement series
+
+Each candidate was compared with its own control on the same previously studied development records. The budget was at most one false alarm per 1,000 background records in each assessment day or fold.
+
+| Dataset and change | Detections, control → candidate | False alarms, control → candidate | Decision |
+|---|---:|---:|---|
+| CERT r4.2 · revised HGB threshold calibration | 555 → 554 of 646 positive account-days | 118 → 105 | Advance to robustness testing. All three folds met both the budget and the 50% recall target, up from two. Scenario 3 remains at 8 of 32 days. |
+| CICIDS2017 · HGB threshold calibrated on Wednesday background | 522 → 557 of 2,215 attack flows on Thursday (seed 42) | 62 → 64 | Partial gain. Seed 7 gained 77 detections and seed 21 gained none. The protocol required a gain on every seed. All three missed every Infiltration flow (35). |
+| CSE-CIC-IDS2018 · additional RF feature measuring deviation from background | 52 → 35 of 44,036 attack flows across two February days | 581 → 433 | Reject this feature. Recall fell on both days. On February 28 the candidate detected only 34 of 43,515 attack flows. |
+
+Independent confirmation remains open for all three datasets. Repeated seeds used the same assessment records. Only the CERT candidate qualified for further testing. [First-series decisions and evidence](docs/plan-fix-12-first-series-verdict.md) · [Preregistered criteria](docs/plan-fix-08-registration.md) · [Open model-quality issues](docs/quality-improvement-register.md)
+
+## Earlier CERT r4.2 results
 
 The S6 experiment tested two changes to histogram gradient boosting (HGB): comparing activity with the account's own recent history and weighting training days by group and class. Model selection used inner group splits. All three decision thresholds were fixed before outer assessment.
 
@@ -19,7 +31,7 @@ These figures come from three previously used development folds with model seed 
 
 S3 delivered frozen inference and replay. S4 completed the baseline investigations and bounded model comparisons. S6.3 completed the personal-history and group-weight experiment. [S6.4 paired analysis](docs/s6-paired-assessment.md) and the [RF experiment](docs/s6-rf-experiment.md) are complete. The [Isolation Forest comparison](docs/s6-if-experiment.md) stopped after all nine internal pairs. Neither variant reached the operating target on any rotation.
 
-The synthetic benchmark covers random forest, isolation forest and an LSTM autoencoder. Spectra Lab has a [local frozen run and profile viewer](docs/s5-frozen-overview.md). The [CICIDS2017 model comparison and frozen Friday evaluation](docs/s8-cicids2017-comparison.md) found low Friday recall for the Thursday-selected HGB. CSE-CIC-IDS2018 intake is next. The published v0.2.0 release documents the historical synthetic reference.
+The synthetic benchmark covers random forest, isolation forest and an LSTM autoencoder. Spectra Lab has a [local frozen run and profile viewer](docs/s5-frozen-overview.md). The [CICIDS2017 model comparison and frozen Friday evaluation](docs/s8-cicids2017-comparison.md) found low Friday recall for the Thursday-selected HGB. CSE-CIC-IDS2018 intake, development experiments and frozen evaluation are complete. [CSE-CIC-IDS2018 evaluation](docs/s8-cse-cic-ids2018-final.md) The published v0.2.0 release documents the historical synthetic reference.
 
 ## Setup
 
@@ -150,12 +162,12 @@ Argus is a research prototype. Spectra Lab is the local research workspace. Its 
 - [Architecture](docs/architecture.md), [roadmap](docs/roadmap.md)
 - [Completed S4 quality plan](docs/s4-model-quality-plan.md)
 - [S4 quality synthesis and fixed-case review](docs/s4-quality-synthesis.md)
-- [Next bounded quality protocol](docs/s6-personal-context-plan.md)
+- [S6 personal-context protocol](docs/s6-personal-context-plan.md)
 - [Dataset research](docs/datasets.md), [feature contracts](docs/features.md)
 - [Spectra implementation plan](docs/spectra-lab-implementation-plan.md)
 - [Design requirements](docs/design.md), [literature](docs/literature-review.md)
 
-Git contains code, tests, configs, protocols and the existing compact synthetic
+Git contains code, tests, configs, protocols, compact research results and the synthetic
 reference. Downloaded data, weights, full predictions, experiment directories,
 local reports, presentations and design previews stay outside version control.
 
