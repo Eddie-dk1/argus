@@ -2,6 +2,21 @@
 
 Argus studies how reliably models detect insider threats in account activity (CERT r4.2) and attacks in network traffic (CICIDS2017 and CSE-CIC-IDS2018) under a false-alarm budget. A deterministic synthetic benchmark supports reproducible detector comparisons.
 
+## Latest model comparison · December 2026
+
+Step 16 compared random forests (RF), histogram gradient boosting (HGB) and logistic regression on previously studied development data. Each tree family used two minimum leaf sizes. All 15 fits used seed 42. Thresholds were fixed on calibration data before assessment. No candidate met all criteria for its direction.
+
+| Assessment and model | Detected / positive | False alarms / limit | Change in detections and false alarms vs. control |
+|---|---:|---:|---|
+| CERT, fold 1 · RF32 | 181 / 222 account-days | 43 / 65 | +1 and +11 vs. historical S6 HGB |
+| CICIDS2017, Thursday · HGB100 | 1,798 / 2,215 flows | 125 / 391 | −2 and −100 vs. historical HGB seed 7 |
+| IDS2018, February 23 · HGB100 | 12 / 521 flows | 799 / 696 | +2 and −18 vs. HGB20 |
+| IDS2018, February 28 · HGB100 | 134 / 43,515 flows | 764 / 343 | −36 and −53 vs. HGB20 |
+
+CERT scenario 3 reached 8/32 days. CICIDS2017 reached 93.50% precision and 81.17% recall overall but missed all 35 Infiltration flows. On February 28, identical IDS2018 inputs with opposing labels cap any deterministic decision using these 76 fields at 10,964 detections (25.20%) within budget. The best retrospective ceiling among the five fitted rankings was 108. IDS2018 logistic regression reached its iteration limit before convergence.
+
+[Comparison and reproduction instructions](docs/plan-fix-16.md) · [Metrics](docs/plan-fix-16/metrics.csv) · [Open quality issues](docs/quality-improvement-register.md) · [Q5 findings](docs/model-quality-q5.md) · [First-series manuscript](docs/plan-fix-15-manuscript.pdf)
+
 ## First model improvement series
 
 Each candidate was compared with its own control on the same previously studied development records. The budget was at most one false alarm per 1,000 background records in each assessment day or fold.
