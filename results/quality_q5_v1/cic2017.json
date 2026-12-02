@@ -1,0 +1,106 @@
+{
+  "frozen": {
+    "threshold": 0.004593636034761388,
+    "operator": ">=",
+    "registration": "3660a9e4d761cd465e035461734ec9f21edbf5bac9aa7065e1de494efa5fb3a9",
+    "source_sha256": "afe15464bd4570fb00b3976976672e461857bbd37f739ff8ff7240da2a2c650d",
+    "cohort": "d0f22efeaaea24664f3274527bb4c798f4838f0e0d30ddfaf0cfabb0ebf22ad5",
+    "model_sha256": {
+      "42": "7e37ed11c80aac2860152403cf730a12d084d9c82bd6588b09f2603bae16f8c5",
+      "7": "1afbb394fb6f7ed0f40cfbaf3ee28cd81745a7016bd1d7b8f6aa2ea8215d28a2",
+      "21": "c8e505bf86f0d2f865950190babe855310ecc157a9ab5bb5cef6983fff9041f9"
+    },
+    "calibration": {
+      "precision": 0.8464079273327828,
+      "recall": 0.008281757510140103,
+      "f1_score": 0.016403018155340583,
+      "accuracy": 0.6069405008569309,
+      "false_positive_rate": 0.0009842415519266793,
+      "confusion_matrix": [
+        [
+          377584,
+          372
+        ],
+        [
+          245482,
+          2050
+        ]
+      ],
+      "support": {
+        "normal": 377956,
+        "anomaly": 247532,
+        "total": 625488
+      },
+      "anomaly_prevalence": 0.39574220448673675,
+      "roc_auc": 0.7053989895625072,
+      "pr_auc": 0.5935183913738045,
+      "fp_per_1000": 0.9842415519266793
+    }
+  },
+  "metrics": {
+    "precision": 0.8806262230919765,
+    "recall": 0.8126410835214447,
+    "f1_score": 0.8452688424512796,
+    "accuracy": 0.998327907702535,
+    "false_positive_rate": 0.0006226046307495241,
+    "confusion_matrix": [
+      [
+        391658,
+        244
+      ],
+      [
+        415,
+        1800
+      ]
+    ],
+    "support": {
+      "normal": 391902,
+      "anomaly": 2215,
+      "total": 394117
+    },
+    "anomaly_prevalence": 0.0056201584808572074,
+    "roc_auc": 0.9872974531927079,
+    "pr_auc": 0.8084719238071478,
+    "fp_per_1000": 0.6226046307495241
+  },
+  "families": {
+    "Infiltration": {
+      "support": 35,
+      "tp": 0
+    },
+    "Web Attack \u00ef\u00bf\u00bd Brute Force": {
+      "support": 1507,
+      "tp": 1210
+    },
+    "Web Attack \u00ef\u00bf\u00bd Sql Injection": {
+      "support": 21,
+      "tp": 1
+    },
+    "Web Attack \u00ef\u00bf\u00bd XSS": {
+      "support": 652,
+      "tp": 589
+    }
+  },
+  "paired": {
+    "42": {
+      "recovered": 1243,
+      "lost": 0,
+      "new_fp": 190,
+      "removed_fp": 10
+    },
+    "7": {
+      "recovered": 0,
+      "lost": 0,
+      "new_fp": 19,
+      "removed_fp": 0
+    },
+    "21": {
+      "recovered": 1270,
+      "lost": 0,
+      "new_fp": 197,
+      "removed_fp": 3
+    }
+  },
+  "primary_pass": true,
+  "all_components_pass": false
+}

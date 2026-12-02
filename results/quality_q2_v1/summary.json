@@ -1,0 +1,170 @@
+{
+  "ids2018": {
+    "2018-02-23": {
+      "shared_input": {
+        "TP": 0,
+        "FN": 0
+      },
+      "shared_score_only": {
+        "TP": 0,
+        "FN": 433
+      },
+      "distinct_score": {
+        "TP": 2,
+        "FN": 86
+      },
+      "attacks_with_more_background_twins_than_fp_budget": 0
+    },
+    "2018-02-28": {
+      "shared_input": {
+        "TP": 43,
+        "FN": 32854
+      },
+      "shared_score_only": {
+        "TP": 7,
+        "FN": 10606
+      },
+      "distinct_score": {
+        "TP": 0,
+        "FN": 5
+      },
+      "attacks_with_more_background_twins_than_fp_budget": 4713
+    }
+  },
+  "cic2017": {
+    "A": {
+      "BENIGN": [
+        391668,
+        19,
+        162,
+        3,
+        10,
+        21,
+        0,
+        19
+      ],
+      "Infiltration": [
+        35,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Web Attack ï¿½ Brute Force": [
+        356,
+        0,
+        815,
+        4,
+        0,
+        0,
+        15,
+        317
+      ],
+      "Web Attack ï¿½ Sql Injection": [
+        20,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Web Attack ï¿½ XSS": [
+        80,
+        0,
+        367,
+        7,
+        0,
+        1,
+        5,
+        192
+      ]
+    },
+    "B": {
+      "BENIGN": [
+        391645,
+        14,
+        183,
+        10,
+        10,
+        8,
+        0,
+        32
+      ],
+      "Infiltration": [
+        35,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Web Attack ï¿½ Brute Force": [
+        297,
+        0,
+        858,
+        20,
+        0,
+        0,
+        10,
+        322
+      ],
+      "Web Attack ï¿½ Sql Injection": [
+        20,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Web Attack ï¿½ XSS": [
+        63,
+        0,
+        372,
+        19,
+        0,
+        0,
+        3,
+        195
+      ]
+    }
+  },
+  "cert": {
+    "TP": {
+      "n": 8,
+      "short_history": 0,
+      "median": {
+        "prior7": 5.0,
+        "prior30": 21.0,
+        "margin": 0.21690581056704583,
+        "off_hours": 35.0
+      },
+      "margin_range": [
+        0.18845507080935953,
+        0.2218879193786788
+      ]
+    },
+    "FN": {
+      "n": 24,
+      "short_history": 0,
+      "median": {
+        "prior7": 5.0,
+        "prior30": 21.0,
+        "margin": -0.7758699582753326,
+        "off_hours": 1.0
+      },
+      "margin_range": [
+        -0.7771635719058684,
+        -0.28772012554646914
+      ]
+    }
+  }
+}

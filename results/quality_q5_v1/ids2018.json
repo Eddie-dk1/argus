@@ -1,0 +1,30 @@
+{
+  "2018-02-23": {
+    "A": {
+      "tp_upper": 6,
+      "fp_at_best": 599,
+      "positive": 521,
+      "benign": 696624
+    },
+    "B": {
+      "tp_upper": 1,
+      "fp_at_best": 126,
+      "positive": 521,
+      "benign": 696624
+    }
+  },
+  "2018-02-28": {
+    "A": {
+      "tp_upper": 61,
+      "fp_at_best": 340,
+      "positive": 43515,
+      "benign": 343415
+    },
+    "B": {
+      "tp_upper": 62,
+      "fp_at_best": 342,
+      "positive": 43515,
+      "benign": 343415
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "registration_sha256": "aa1c59cf55e3ee6fb105189802cf301b5ebda129679457518e7ca22e76462a6e",
+  "zero_iqr_fields": [
+    "Fwd PSH Flags",
+    "Bwd PSH Flags",
+    "Fwd URG Flags",
+    "Bwd URG Flags",
+    "FIN Flag Cnt",
+    "SYN Flag Cnt",
+    "RST Flag Cnt",
+    "URG Flag Cnt",
+    "CWE Flag Count",
+    "ECE Flag Cnt",
+    "Fwd Byts/b Avg",
+    "Fwd Pkts/b Avg",
+    "Fwd Blk Rate Avg",
+    "Bwd Byts/b Avg",
+    "Bwd Pkts/b Avg",
+    "Bwd Blk Rate Avg",
+    "Active Mean",
+    "Active Std",
+    "Active Max",
+    "Active Min",
+    "Idle Mean",
+    "Idle Std",
+    "Idle Max",
+    "Idle Min"
+  ],
+  "roles": {
+    "fit": {
+      "benign": {
+        "rows": 200548,
+        "cap": 152996,
+        "cap_only_zero_iqr": 18454,
+        "has_initial_window_minus_one": 76592,
+        "maximum_only_initial_window_minus_one": 0,
+        "distinct": 22373,
+        "q0_q50_q95_q100": [
+          1.0,
+          20.0,
+          20.0,
+          20.0
+        ]
+      },
+      "attack": {
+        "rows": 49452,
+        "cap": 37044,
+        "cap_only_zero_iqr": 12875,
+        "has_initial_window_minus_one": 35339,
+        "maximum_only_initial_window_minus_one": 0,
+        "distinct": 4274,
+        "q0_q50_q95_q100": [
+          1.0,
+          20.0,
+          20.0,
+          20.0
+        ]
+      }
+    },
+    "calibration": {
+      "benign": {
+        "rows": 705998,
+        "cap": 572062,
+        "cap_only_zero_iqr": 21502,
+        "has_initial_window_minus_one": 275834,
+        "maximum_only_initial_window_minus_one": 0,
+        "distinct": 52615,
+        "q0_q50_q95_q100": [
+          1.0,
+          20.0,
+          20.0,
+          20.0
+        ]
+      },
+      "attack": {
+        "rows": 352,
+        "cap": 243,
+        "cap_only_zero_iqr": 89,
+        "has_initial_window_minus_one": 144,
+        "maximum_only_initial_window_minus_one": 0,
+        "distinct": 94,
+        "q0_q50_q95_q100": [
+          1.0,
+          20.0,
+          20.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "calibration_control_matrix": [
+    [
+      705750,
+      248
+    ],
+    [
+      349,
+      3
+    ]
+  ],
+  "mechanism": {
+    "missed": 349,
+    "shared_score": 327,
+    "exact_input": 0,
+    "distinct_input": 327,
+    "different_from_some": 246,
+    "absent_from_peers": 29,
+    "different_with_supported_maxima": 167
+  },
+  "decision": "admit_q4"
+}

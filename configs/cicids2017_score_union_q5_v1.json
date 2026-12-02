@@ -1,0 +1,13 @@
+{
+  "id": "argus.cicids2017.score_union.q5.v1",
+  "date": "2026-12-01",
+  "hypothesis": "Complementary HGB decisions observed in Q2 may improve Thursday detection with one joint Wednesday FP1 cutoff.",
+  "population": "Exactly point 10 fit Monday + Tuesday, Wednesday calibration after original overlap exclusion, Thursday assessment. Previously studied development; no Friday data.",
+  "source": "results/cicids2017_threshold_trial_v1/summary.json",
+  "seeds": [42, 7, 21],
+  "control": "Prespecified primary single HGB42 with profile B; also report B7 and B21 and paired outcomes against every constituent. A best-single comparison on Thursday is descriptive.",
+  "candidate": "One fixed score max(p42,p7,p21) on the same row. No learned weights, member selection, normalization or tuning. At most one joint cutoff, nextafter(descending Wednesday benign scores[floor(N_benign/1000)], +infinity), decisions >= cutoff; save cutoff before accessing Thursday arrays.",
+  "budget": "Zero model fits, 1 candidate, 1 joint calibration, no additional trials. Exclusive start, failed/interrupted slot spent. No external test or production switch.",
+  "primary": "At least 111 net additional TP (5 percentage points on 2215 positives) vs B42, at most 391 Thursday FP, no decrease in absolute TP for any Thursday attack family vs B42.",
+  "secondary": "For a claim of benefit over all component models require strict TP gain over EACH at the same daily budget; report all FP costs, family-specific failures, precision, recall, F1, AP. A single day cannot establish transfer or seed robustness."
+}

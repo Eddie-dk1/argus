@@ -1,0 +1,37 @@
+{
+  "id": "argus.ids2018.max_deviation.q3.v1",
+  "date": "2026-12-01",
+  "hypothesis": "One extra maximum-deviation feature may separate some attacks with distinct 76-field inputs sharing the RF score of benign flows. A deterministic transform cannot distinguish exact input twins.",
+  "population": "Reuse the ordered rows, 76-field schema, first-series reference-state and earliest-role assignment in the pinned cohorts. Reference: 14 Feb benign. Fit: 15,16,20,21 Feb. Calibration: 22 Feb. Q4 assessment only: 23,28 Feb, already studied development. Never open March test.",
+  "arms": {
+    "A": "RF on 76 fields; reuse sealed seed42 A after parity, other seeds use the same RF config.",
+    "B": "Same rows, order, RF parameters and seed; append exactly one float32 maximum. Do not retain the old mean."
+  },
+  "formula": "Per coordinate in float64: min(20, abs(x - median) / max(q75 - q25, 1e-6)). Take maximum over 76, cast float32. Reuse sealed 3x76 earlier background state. Reject nonfinite or incompatible input; no imputation. Preserve signed finite exporter values, including initial-window -1. Only completed flow fields available at prediction.",
+  "q3_access": "Use fit/calibration prepared inputs and train membership, frozen state and RF42 calibration scores only. Calibration labels for diagnostic counts; no fitting or threshold selection. No assessment rows, scores or threshold search.",
+  "q3_checks": "Count nonfinite inputs, zero-IQR fields, endpoint cap hits, cap hits attributable solely to zero-IQR fields, raw initial-window -1 and sole maxima attributable to those values. Report per-role/class counts, percentiles and number of feature values. Compare scalar single-flow replay to batch transform on synthetic cases and deterministic real rows.",
+  "q3_mechanism": "For each calibration attack below the frozen RF42 A cutoff with a benign equal score, exclude exact 76-field twins of benign flows. Count remaining attacks with at least one benign score peer having a different candidate feature. Also count those with feature absent among all benign same-score peers. Neither count is a TP gain.",
+  "q3_gate": "Stop before Q4 on hash/schema/finite/parity failure, a constant feature in fit or calibration, or zero distinguishable missed calibration attacks in the mechanism check. Stop if all varying evidence is driven by suspect scales/exporter codes: require at least one distinguishable missed attack whose maximum is attained by a positive-IQR field without initial-window -1 and a differing benign score peer likewise supported. Otherwise admit one Q4 comparison; saturation and skew remain reported limitations. Any formula revision is a new registration.",
+  "q4": {
+    "seeds": [
+      42,
+      7,
+      21
+    ],
+    "max_fits": 6,
+    "max_calibrations": 6,
+    "reference_fits": 0,
+    "resource_limits": "One thread, 240 active minutes total, 8 GiB peak RSS, 16 GiB additional storage. Failed/interrupted slots spent; technical stop without replacement.",
+    "calibration": "Per arm, Feb 22 only. Score >= threshold. Distinct scores plus nextafter(max,+inf); maximize TP at FP<=floor(benign/1000), then minimize FP then maximize threshold. Freeze both numerical cutoffs before assessment.",
+    "acceptance": "Each seed: mean of the two daily recalls improves by at least 0.01 absolute; strictly more TP on both full days; FP<=696 and <=343 on Feb 23 and 28. Open both reserves only on full seed42 pass. Report each seed, all failures; all three must pass for robustness review.",
+    "verification": "Before assessment seal model, feature contract, reference state, threshold and cohort order. Verify cross-role disjointness on actual float32 inputs at both widths. Reproduce control42 scores exactly on its frozen roles.",
+    "report": "Daily and family confusion, precision, recall, F1, AP, gained/lost TP/FP and resources. Break out paired outcomes for exact input twins, distinct input/shared control score and distinct score. For each seed derive groups from its own control. Full-day endpoints determine success."
+  },
+  "sha256": {
+    "configs/plan_fix_first_series_v1.json": "6c42967a2d9768c3238758c9fbc9e2f7289a419c19de8c437b3631cb7297f28a",
+    "configs/cse_cic_ids2018_development_v1.json": "7eae90051ac21efead8df5295c357b469926470f1bb0bdddf5d8aac2c456b4fb",
+    "results/ids2018_deviation_v1/cohorts.json": "72ede47be9b2796666d1bcb98a61cd7f76d3aa1f44095dd141c4a1bf36b0a64c",
+    "results/ids2018_deviation_v1/summary.json": "11221c4686a43e1d2f75fff98395d54f2c35f6fe3ebbe128a00013b84ac52e94",
+    "results/quality_q2_v1/summary.json": "32f753e9b9a246fa95bbe9799af54eb5625609d258fa24b5908aa8d468dfc5e3"
+  }
+}
