@@ -25,6 +25,8 @@ tmp_html/
 docs/*
 !docs/
 !docs/*.md
+!docs/plan-fix-13/
+!docs/plan-fix-14/
 !docs/releases/
 !docs/releases/*.md
 docs/final_report_*.md
@@ -32,6 +34,8 @@ docs/practice_*.md
 docs/*stage_*.md
 *.docx
 *.pdf
+!docs/plan-fix-15-manuscript.pdf
+!docs/model-quality-q5-brief.pdf
 *.html
 !tools/cert_quality_progress.html
 src/build_practice_*.py
@@ -77,3 +81,10 @@ results/experiments/
 /frontend/spectra/node_modules/
 /frontend/spectra/dist/
 !frontend/spectra/index.html
+
+!docs/plan-fix-16/
+docs/plan-fix-16/*
+!docs/plan-fix-16/results.json
+!docs/plan-fix-16/input-bound.json
+!docs/plan-fix-16/metrics.csv
+!docs/plan-fix-16/curves.svg
