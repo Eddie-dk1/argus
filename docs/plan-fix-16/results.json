@@ -1,0 +1,3052 @@
+{
+  "CERT": {
+    "cohort": {
+      "x": [
+        "c76aac84b2f2a1ff820595a4f1d38fe1b9b81e69a673e268b04163b489843eb1",
+        "812574b3d9997e0c5fae501c25014a2af4976cbed04cc09234ed09f541dc6766",
+        "5bd259b5201cd34b0e300586aba346e933ff9851c297e8ffe642a8d4772569ed"
+      ],
+      "y": [
+        "4f8fdc1c42fd538ff382b0a3fd7973d77dfbb751b63b9ceef4dd6e8cdbd44822",
+        "03b0d4ed304e9efc8d8ba02a8e3750a91033a1e961d89c1905d34eb9096c6b5a",
+        "ad3a9021133b185c4d1cc6b83dbaeead3800647432658610187e4d1a0dab3ff1"
+      ],
+      "config": "d72a362de96b885b8a34bbb3f17667797217c058071d1cfe7029ff41d2055d7f",
+      "script": "9f3ac0a5919af8a8bcf0ddc8cade7896b2321be4b1db73f8d016f89753aa2982",
+      "sklearn": "1.8.0"
+    },
+    "arms": {
+      "RF2": {
+        "curve": {
+          "cal": {
+            "p": 77,
+            "n": 26245,
+            "tp": 71,
+            "fp": 26,
+            "ap": 0.9298771974959532
+          },
+          "train": {
+            "p": 347,
+            "n": 105785,
+            "tp": 347,
+            "fp": 20,
+            "ap": 0.9999350570280472
+          },
+          "fold1": {
+            "p": 222,
+            "n": 65357,
+            "tp": 191,
+            "fp": 227,
+            "ap": 0.7972248938533922
+          },
+          "fold1/1": {
+            "p": 10,
+            "n": 0,
+            "tp": 9,
+            "fp": 0
+          },
+          "fold1/2": {
+            "p": 180,
+            "n": 0,
+            "tp": 173,
+            "fp": 0
+          },
+          "fold1/3": {
+            "p": 32,
+            "n": 0,
+            "tp": 9,
+            "fp": 0
+          }
+        },
+        "predict_s": 0.061054958030581474,
+        "bytes": 1116363,
+        "scores": [
+          "a42617efaf0270df6c2bef2c094ce5e0b03aec2385e23d8c219447688088fb22",
+          "b6a7809a235011149b2f2ec56806a6426af63ed837b890aedbb2d270b1a23c80",
+          "9e4e4fd38e7233d11ed8151de837c4ab9848c4a0e48ef5c89f5845004b71a0e6"
+        ],
+        "threshold": 0.16188698272738117,
+        "model": "71006a9149fbb81eb902bea8406d79db7fdab2c1a3db1f26324fde1920ae6ba2",
+        "fit_s": 8.39297937497031,
+        "warnings": [],
+        "rank_bound": {
+          "fold1": {
+            "p": 222,
+            "n": 65357,
+            "tp": 155,
+            "fp": 65
+          },
+          "fold1/1": {
+            "p": 10,
+            "n": 0,
+            "tp": 5,
+            "fp": 0
+          },
+          "fold1/2": {
+            "p": 180,
+            "n": 0,
+            "tp": 149,
+            "fp": 0
+          },
+          "fold1/3": {
+            "p": 32,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          }
+        }
+      },
+      "RF32": {
+        "curve": {
+          "cal": {
+            "p": 77,
+            "n": 26245,
+            "tp": 70,
+            "fp": 26,
+            "ap": 0.9207094161669629
+          },
+          "train": {
+            "p": 347,
+            "n": 105785,
+            "tp": 335,
+            "fp": 123,
+            "ap": 0.9603156979592135
+          },
+          "fold1": {
+            "p": 222,
+            "n": 65357,
+            "tp": 181,
+            "fp": 43,
+            "ap": 0.8554934055309995
+          },
+          "fold1/1": {
+            "p": 10,
+            "n": 0,
+            "tp": 8,
+            "fp": 0
+          },
+          "fold1/2": {
+            "p": 180,
+            "n": 0,
+            "tp": 165,
+            "fp": 0
+          },
+          "fold1/3": {
+            "p": 32,
+            "n": 0,
+            "tp": 8,
+            "fp": 0
+          }
+        },
+        "predict_s": 0.05630691605620086,
+        "bytes": 635883,
+        "scores": [
+          "32552ed69acb4900e96f09bc984903cc58e62a376aea18cbb27f01fb937624dc",
+          "9c529a4d1c854ee28ade90864d56c5be195d57a5ea65898379d4cb7ed85e9706",
+          "b03197c97ff7ee65d73cf693c0a0934146782572fcb9a34f4811fd4eab4b67ce"
+        ],
+        "threshold": 0.12421533663755759,
+        "model": "1b8b10c5dbc858f6b39ab780f43f8322ad216cea38c1de215fe11c5146cb2e71",
+        "fit_s": 6.894232832943089,
+        "warnings": [],
+        "rank_bound": {
+          "fold1": {
+            "p": 222,
+            "n": 65357,
+            "tp": 183,
+            "fp": 65
+          },
+          "fold1/1": {
+            "p": 10,
+            "n": 0,
+            "tp": 8,
+            "fp": 0
+          },
+          "fold1/2": {
+            "p": 180,
+            "n": 0,
+            "tp": 167,
+            "fp": 0
+          },
+          "fold1/3": {
+            "p": 32,
+            "n": 0,
+            "tp": 8,
+            "fp": 0
+          }
+        }
+      },
+      "HGB20": {
+        "curve": {
+          "cal": {
+            "p": 77,
+            "n": 26245,
+            "tp": 0,
+            "fp": 0,
+            "ap": 0.22504803217557806
+          },
+          "train": {
+            "p": 347,
+            "n": 105785,
+            "tp": 0,
+            "fp": 0,
+            "ap": 0.41673140885725296
+          },
+          "fold1": {
+            "p": 222,
+            "n": 65357,
+            "tp": 0,
+            "fp": 0,
+            "ap": 0.3059507815330381
+          },
+          "fold1/1": {
+            "p": 10,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "fold1/2": {
+            "p": 180,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "fold1/3": {
+            "p": 32,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          }
+        },
+        "predict_s": 0.5034026670036837,
+        "bytes": 474802,
+        "scores": [
+          "14e59064752e2166e254724aa2e6214fbc85843a1087ba8760619c2e2df2ef60",
+          "9143e12369ff315d2ec25369637e4f9811cec863da2caa0538dc675eaff72584",
+          "ac22ef0c32b9452cc9b8ba943dabc042072894035cd0ecfb012e133aa5b3eb2d"
+        ],
+        "threshold": 1.0000000000000002,
+        "model": "8b1072d69cb165d3f6f1639e51dc9e2b5f69b414703031a62787d235f82aed68",
+        "fit_s": 4.152942709042691,
+        "warnings": [],
+        "rank_bound": {
+          "fold1": {
+            "p": 222,
+            "n": 65357,
+            "tp": 0,
+            "fp": 0
+          },
+          "fold1/1": {
+            "p": 10,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "fold1/2": {
+            "p": 180,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "fold1/3": {
+            "p": 32,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          }
+        }
+      },
+      "HGB100": {
+        "curve": {
+          "cal": {
+            "p": 77,
+            "n": 26245,
+            "tp": 0,
+            "fp": 0,
+            "ap": 0.28563568983571475
+          },
+          "train": {
+            "p": 347,
+            "n": 105785,
+            "tp": 0,
+            "fp": 0,
+            "ap": 0.5570181901166854
+          },
+          "fold1": {
+            "p": 222,
+            "n": 65357,
+            "tp": 0,
+            "fp": 0,
+            "ap": 0.23749535345676773
+          },
+          "fold1/1": {
+            "p": 10,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "fold1/2": {
+            "p": 180,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "fold1/3": {
+            "p": 32,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          }
+        },
+        "predict_s": 0.40964045794680715,
+        "bytes": 474242,
+        "scores": [
+          "d611a3327d097420a8f0fca2c5002be826be9e3ff879c4eaf616c7063e66167a",
+          "d5b0fe279f864067b838f306d193c109c96882bdc27c0d30186584d37e7b3ee6",
+          "be881222341c4e625e2627bf9b8ad33e151976ab2652a5085c0d1a9807689411"
+        ],
+        "threshold": 1.0000000000000002,
+        "model": "84150dc61cadeff5d7ab8a8ba4892134e2bed9b22eaa3a394890b94f2a3edf1d",
+        "fit_s": 3.8762477500131354,
+        "warnings": [],
+        "rank_bound": {
+          "fold1": {
+            "p": 222,
+            "n": 65357,
+            "tp": 0,
+            "fp": 0
+          },
+          "fold1/1": {
+            "p": 10,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "fold1/2": {
+            "p": 180,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "fold1/3": {
+            "p": 32,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          }
+        }
+      },
+      "LR": {
+        "curve": {
+          "cal": {
+            "p": 77,
+            "n": 26245,
+            "tp": 23,
+            "fp": 26,
+            "ap": 0.36503901082800244
+          },
+          "train": {
+            "p": 347,
+            "n": 105785,
+            "tp": 75,
+            "fp": 12,
+            "ap": 0.5226697388237831
+          },
+          "fold1": {
+            "p": 222,
+            "n": 65357,
+            "tp": 41,
+            "fp": 8,
+            "ap": 0.3557501550301131
+          },
+          "fold1/1": {
+            "p": 10,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "fold1/2": {
+            "p": 180,
+            "n": 0,
+            "tp": 39,
+            "fp": 0
+          },
+          "fold1/3": {
+            "p": 32,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          }
+        },
+        "predict_s": 0.002543833921663463,
+        "bytes": 4458,
+        "scores": [
+          "d04e965545bf35ad384e5e371daec8341a04644fcb9017f9a5dbbac9660de57d",
+          "5a5ad9ba3e8e2d5310b7a1ce72606e4aa55a72978c86e93dcab22f39951f35ad",
+          "0d205595192fda33aeb3b7c28e28414d6160fb7f47ad0a8232e293dd202582b3"
+        ],
+        "threshold": 0.5247999645549261,
+        "model": "c0cd76520cd67756d3c2d89d5c4a29a3a35fad5628f48d0ecd90f5ccb3bf3301",
+        "fit_s": 1.233236417057924,
+        "warnings": [],
+        "rank_bound": {
+          "fold1": {
+            "p": 222,
+            "n": 65357,
+            "tp": 64,
+            "fp": 65
+          },
+          "fold1/1": {
+            "p": 10,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "fold1/2": {
+            "p": 180,
+            "n": 0,
+            "tp": 61,
+            "fp": 0
+          },
+          "fold1/3": {
+            "p": 32,
+            "n": 0,
+            "tp": 2,
+            "fp": 0
+          }
+        }
+      }
+    },
+    "pairs": {
+      "RF2-RF2": {
+        "fold1": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fold1/1": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fold1/2": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fold1/3": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "RF2-RF32": {
+        "fold1": [
+          0,
+          10,
+          17,
+          201
+        ],
+        "fold1/1": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "fold1/2": [
+          0,
+          8,
+          0,
+          0
+        ],
+        "fold1/3": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "RF2-HGB20": {
+        "fold1": [
+          0,
+          191,
+          0,
+          227
+        ],
+        "fold1/1": [
+          0,
+          9,
+          0,
+          0
+        ],
+        "fold1/2": [
+          0,
+          173,
+          0,
+          0
+        ],
+        "fold1/3": [
+          0,
+          9,
+          0,
+          0
+        ]
+      },
+      "RF2-HGB100": {
+        "fold1": [
+          0,
+          191,
+          0,
+          227
+        ],
+        "fold1/1": [
+          0,
+          9,
+          0,
+          0
+        ],
+        "fold1/2": [
+          0,
+          173,
+          0,
+          0
+        ],
+        "fold1/3": [
+          0,
+          9,
+          0,
+          0
+        ]
+      },
+      "RF2-LR": {
+        "fold1": [
+          1,
+          151,
+          4,
+          223
+        ],
+        "fold1/1": [
+          0,
+          8,
+          0,
+          0
+        ],
+        "fold1/2": [
+          1,
+          135,
+          0,
+          0
+        ],
+        "fold1/3": [
+          0,
+          8,
+          0,
+          0
+        ]
+      },
+      "HGB20-RF2": {
+        "fold1": [
+          191,
+          0,
+          227,
+          0
+        ],
+        "fold1/1": [
+          9,
+          0,
+          0,
+          0
+        ],
+        "fold1/2": [
+          173,
+          0,
+          0,
+          0
+        ],
+        "fold1/3": [
+          9,
+          0,
+          0,
+          0
+        ]
+      },
+      "HGB20-RF32": {
+        "fold1": [
+          181,
+          0,
+          43,
+          0
+        ],
+        "fold1/1": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "fold1/2": [
+          165,
+          0,
+          0,
+          0
+        ],
+        "fold1/3": [
+          8,
+          0,
+          0,
+          0
+        ]
+      },
+      "HGB20-HGB20": {
+        "fold1": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fold1/1": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fold1/2": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fold1/3": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "HGB20-HGB100": {
+        "fold1": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fold1/1": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fold1/2": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fold1/3": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "HGB20-LR": {
+        "fold1": [
+          41,
+          0,
+          8,
+          0
+        ],
+        "fold1/1": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "fold1/2": [
+          39,
+          0,
+          0,
+          0
+        ],
+        "fold1/3": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "CICIDS2017": {
+    "cohort": {
+      "x": [
+        "623cf21c7745996344326cf8bcd982a97fdf39bf5adf5230cd89c87ca8743718",
+        "3c4ccf905ad8a231100b41c34de64347f6f25c49ae9969fb7dadacc6c0d0d388",
+        "5ff5f3ba83cce0c2dc3bf368d8a553e33ed367b840f0e031831adf8f0291007a"
+      ],
+      "y": [
+        "b2aa18dd5e2bae53fb9d9e6f92e2b6bcfc10cee7b9ae499d9ed9d25d49998235",
+        "030677ea10fe21478a4280d97392557ace9a2ef80e6332e8bb42c58de997456b",
+        "4d323cef015ff3fef4857a05e5b3d7857e4516499a07edc7a8392ee49f1d2b5f"
+      ],
+      "config": "d72a362de96b885b8a34bbb3f17667797217c058071d1cfe7029ff41d2055d7f",
+      "script": "b14479411b0c07bd2bd320208550ec6ace4fbf06f2b2d5e84571a08f7dff5d06",
+      "sklearn": "1.8.0"
+    },
+    "arms": {
+      "RF2": {
+        "curve": {
+          "cal": {
+            "p": 247532,
+            "n": 377956,
+            "tp": 1692,
+            "fp": 377,
+            "ap": 0.4049551906107236
+          },
+          "train": {
+            "p": 13826,
+            "n": 960250,
+            "tp": 13826,
+            "fp": 338,
+            "ap": 0.9999984077195933
+          },
+          "Thursday": {
+            "p": 2215,
+            "n": 391902,
+            "tp": 28,
+            "fp": 202,
+            "ap": 0.39491261790861754
+          },
+          "Thursday/Infiltration": {
+            "p": 35,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": {
+            "p": 1507,
+            "n": 0,
+            "tp": 21,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": {
+            "p": 21,
+            "n": 0,
+            "tp": 3,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": {
+            "p": 652,
+            "n": 0,
+            "tp": 3,
+            "fp": 0
+          }
+        },
+        "predict_s": 0.38034420902840793,
+        "bytes": 2280523,
+        "scores": [
+          "c8262d3dbebd2f1cb424e72697519af382a863491a262ec851a451127342bafa",
+          "b8ed0348d28c393910e20c3d65641d1fcd63f2b48dac6c5230ad0171a6bba78f",
+          "c03ffdcc7caa36b5359bef8e64b20c303d3a372e9c2fa1163e4f0aacb114d7d8"
+        ],
+        "threshold": 0.12144779466606644,
+        "model": "00df5c0fa444f4885cab255b86db95289028fa8afa1070241085eb6e47afe6f8",
+        "fit_s": 48.71280974999536,
+        "warnings": [],
+        "rank_bound": {
+          "Thursday": {
+            "p": 2215,
+            "n": 391902,
+            "tp": 85,
+            "fp": 376
+          },
+          "Thursday/Infiltration": {
+            "p": 35,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": {
+            "p": 1507,
+            "n": 0,
+            "tp": 62,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": {
+            "p": 21,
+            "n": 0,
+            "tp": 6,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": {
+            "p": 652,
+            "n": 0,
+            "tp": 16,
+            "fp": 0
+          }
+        }
+      },
+      "RF32": {
+        "curve": {
+          "cal": {
+            "p": 247532,
+            "n": 377956,
+            "tp": 1684,
+            "fp": 268,
+            "ap": 0.4333416087476674
+          },
+          "train": {
+            "p": 13826,
+            "n": 960250,
+            "tp": 13796,
+            "fp": 714,
+            "ap": 0.9993557926489872
+          },
+          "Thursday": {
+            "p": 2215,
+            "n": 391902,
+            "tp": 66,
+            "fp": 131,
+            "ap": 0.028788486443358678
+          },
+          "Thursday/Infiltration": {
+            "p": 35,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": {
+            "p": 1507,
+            "n": 0,
+            "tp": 58,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": {
+            "p": 21,
+            "n": 0,
+            "tp": 6,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": {
+            "p": 652,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          }
+        },
+        "predict_s": 0.3507448750315234,
+        "bytes": 1286923,
+        "scores": [
+          "9e2706062e1defc40d6271ffd005ab6bb64c9c4e8cadb9225eb4ce1dc27313c2",
+          "b5faa47e8885621df71f25021368ee1d8b9ce7392541a772a54e54f8f387f843",
+          "39170e428d62aa3d18c8dd0f85b034fb1b19b7958de6635e026780517c254464"
+        ],
+        "threshold": 0.14280434487039956,
+        "model": "8cf471d2371c6cbc33d1bf04568dc84dde8e9311b6efc03ea0276693c7957369",
+        "fit_s": 48.591982042067684,
+        "warnings": [],
+        "rank_bound": {
+          "Thursday": {
+            "p": 2215,
+            "n": 391902,
+            "tp": 76,
+            "fp": 391
+          },
+          "Thursday/Infiltration": {
+            "p": 35,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": {
+            "p": 1507,
+            "n": 0,
+            "tp": 66,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": {
+            "p": 21,
+            "n": 0,
+            "tp": 7,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": {
+            "p": 652,
+            "n": 0,
+            "tp": 2,
+            "fp": 0
+          }
+        }
+      },
+      "HGB20": {
+        "curve": {
+          "cal": {
+            "p": 247532,
+            "n": 377956,
+            "tp": 2144,
+            "fp": 360,
+            "ap": 0.6272113042771135
+          },
+          "train": {
+            "p": 13826,
+            "n": 960250,
+            "tp": 13826,
+            "fp": 188,
+            "ap": 0.9999375053582031
+          },
+          "Thursday": {
+            "p": 2215,
+            "n": 391902,
+            "tp": 60,
+            "fp": 85,
+            "ap": 0.06012314002640302
+          },
+          "Thursday/Infiltration": {
+            "p": 35,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": {
+            "p": 1507,
+            "n": 0,
+            "tp": 33,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": {
+            "p": 21,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": {
+            "p": 652,
+            "n": 0,
+            "tp": 26,
+            "fp": 0
+          }
+        },
+        "predict_s": 1.9650825000135228,
+        "bytes": 481314,
+        "scores": [
+          "aa9de8445effb5a9c05382c7078a5c52f223da5e15a39477c3fe2e0040b0855d",
+          "969eaa42845fe2d30651912caaf9c3bd091f8813749b108e9b85a5757837e221",
+          "8f02c090c541fb1070660b8cb5b8ecc98ab76e67f2323486dfe2d160072fe10a"
+        ],
+        "threshold": 0.0008210992664118705,
+        "model": "f81328c12e77d43c8c2678b6d08a553dfb0ef6a0f894ca2fd83349d369124283",
+        "fit_s": 31.589684374979697,
+        "warnings": [],
+        "rank_bound": {
+          "Thursday": {
+            "p": 2215,
+            "n": 391902,
+            "tp": 61,
+            "fp": 391
+          },
+          "Thursday/Infiltration": {
+            "p": 35,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": {
+            "p": 1507,
+            "n": 0,
+            "tp": 33,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": {
+            "p": 21,
+            "n": 0,
+            "tp": 2,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": {
+            "p": 652,
+            "n": 0,
+            "tp": 26,
+            "fp": 0
+          }
+        }
+      },
+      "HGB100": {
+        "curve": {
+          "cal": {
+            "p": 247532,
+            "n": 377956,
+            "tp": 2142,
+            "fp": 376,
+            "ap": 0.7778723831404708
+          },
+          "train": {
+            "p": 13826,
+            "n": 960250,
+            "tp": 13826,
+            "fp": 267,
+            "ap": 0.9999373624847039
+          },
+          "Thursday": {
+            "p": 2215,
+            "n": 391902,
+            "tp": 1798,
+            "fp": 125,
+            "ap": 0.8529505572465262
+          },
+          "Thursday/Infiltration": {
+            "p": 35,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": {
+            "p": 1507,
+            "n": 0,
+            "tp": 1209,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": {
+            "p": 21,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": {
+            "p": 652,
+            "n": 0,
+            "tp": 588,
+            "fp": 0
+          }
+        },
+        "predict_s": 1.965689207892865,
+        "bytes": 481314,
+        "scores": [
+          "b9a497484fd7aa371d7b4bdbf8e79b27b0ebfe6e75a7027e123776ee3428dc52",
+          "96453887ca349eebffd961b4f3f0cfebdb97105687da24850df6a626c536e082",
+          "67eccf375f49b7ea25239a4e76402874a866b777b228057cce1f8dd7c6e4ae69"
+        ],
+        "threshold": 0.0008708574618941911,
+        "model": "3e750033217f6a78e8090ec6deb8280ea8dadf98c31a63912a954c92cb22b9ea",
+        "fit_s": 31.924842459033243,
+        "warnings": [],
+        "rank_bound": {
+          "Thursday": {
+            "p": 2215,
+            "n": 391902,
+            "tp": 1800,
+            "fp": 388
+          },
+          "Thursday/Infiltration": {
+            "p": 35,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": {
+            "p": 1507,
+            "n": 0,
+            "tp": 1209,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": {
+            "p": 21,
+            "n": 0,
+            "tp": 2,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": {
+            "p": 652,
+            "n": 0,
+            "tp": 589,
+            "fp": 0
+          }
+        }
+      },
+      "LR": {
+        "curve": {
+          "cal": {
+            "p": 247532,
+            "n": 377956,
+            "tp": 509,
+            "fp": 377,
+            "ap": 0.37869581387628526
+          },
+          "train": {
+            "p": 13826,
+            "n": 960250,
+            "tp": 9657,
+            "fp": 247,
+            "ap": 0.8918765332680723
+          },
+          "Thursday": {
+            "p": 2215,
+            "n": 391902,
+            "tp": 1,
+            "fp": 347,
+            "ap": 0.005079285094588413
+          },
+          "Thursday/Infiltration": {
+            "p": 35,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": {
+            "p": 1507,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": {
+            "p": 21,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": {
+            "p": 652,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          }
+        },
+        "predict_s": 0.011451749945990741,
+        "bytes": 3626,
+        "scores": [
+          "bd078774d39411e53e5ab4a42168dc17539f3a4c73c83d2fe1a4806697246a8d",
+          "0997e66edea65a48e75428ca1a5f5b164b715b1c216250577afab64a21c3f96f",
+          "77d9ec3db66b5054186cbfa8ab05a7183f4723351fcbf96ebac8e67c42eb8945"
+        ],
+        "threshold": 0.6364103650722399,
+        "model": "bae7b9297514f912150ef6267630c5ef61e00ca907f1ba8cd4ce67a6546c7d5b",
+        "fit_s": 13.798678208026104,
+        "warnings": [],
+        "rank_bound": {
+          "Thursday": {
+            "p": 2215,
+            "n": 391902,
+            "tp": 1,
+            "fp": 358
+          },
+          "Thursday/Infiltration": {
+            "p": 35,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": {
+            "p": 1507,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": {
+            "p": 21,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": {
+            "p": 652,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          }
+        }
+      }
+    },
+    "pairs": {
+      "RF2-RF2": {
+        "Thursday": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Infiltration": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "RF2-RF32": {
+        "Thursday": [
+          45,
+          7,
+          65,
+          136
+        ],
+        "Thursday/Infiltration": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": [
+          42,
+          5,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": [
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      "RF2-HGB20": {
+        "Thursday": [
+          59,
+          27,
+          67,
+          184
+        ],
+        "Thursday/Infiltration": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": [
+          33,
+          21,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": [
+          26,
+          3,
+          0,
+          0
+        ]
+      },
+      "RF2-HGB100": {
+        "Thursday": [
+          1791,
+          21,
+          104,
+          181
+        ],
+        "Thursday/Infiltration": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": [
+          1205,
+          17,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": [
+          586,
+          1,
+          0,
+          0
+        ]
+      },
+      "RF2-LR": {
+        "Thursday": [
+          1,
+          28,
+          332,
+          187
+        ],
+        "Thursday/Infiltration": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": [
+          0,
+          21,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": [
+          0,
+          3,
+          0,
+          0
+        ]
+      },
+      "HGB20-RF2": {
+        "Thursday": [
+          27,
+          59,
+          184,
+          67
+        ],
+        "Thursday/Infiltration": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": [
+          21,
+          33,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": [
+          3,
+          26,
+          0,
+          0
+        ]
+      },
+      "HGB20-RF32": {
+        "Thursday": [
+          65,
+          59,
+          116,
+          70
+        ],
+        "Thursday/Infiltration": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": [
+          58,
+          33,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": [
+          5,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": [
+          1,
+          26,
+          0,
+          0
+        ]
+      },
+      "HGB20-HGB20": {
+        "Thursday": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Infiltration": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "HGB20-HGB100": {
+        "Thursday": [
+          1738,
+          0,
+          85,
+          45
+        ],
+        "Thursday/Infiltration": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": [
+          1176,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": [
+          562,
+          0,
+          0,
+          0
+        ]
+      },
+      "HGB20-LR": {
+        "Thursday": [
+          1,
+          60,
+          308,
+          46
+        ],
+        "Thursday/Infiltration": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": [
+          0,
+          33,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": [
+          0,
+          26,
+          0,
+          0
+        ]
+      },
+      "historical7-RF2": {
+        "Thursday": [
+          21,
+          1793,
+          177,
+          200
+        ],
+        "Thursday/Infiltration": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": [
+          17,
+          1206,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": [
+          1,
+          587,
+          0,
+          0
+        ]
+      },
+      "historical7-RF32": {
+        "Thursday": [
+          65,
+          1799,
+          118,
+          212
+        ],
+        "Thursday/Infiltration": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": [
+          58,
+          1210,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": [
+          5,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": [
+          1,
+          589,
+          0,
+          0
+        ]
+      },
+      "historical7-HGB20": {
+        "Thursday": [
+          0,
+          1740,
+          20,
+          160
+        ],
+        "Thursday/Infiltration": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": [
+          0,
+          1177,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": [
+          0,
+          563,
+          0,
+          0
+        ]
+      },
+      "historical7-HGB100": {
+        "Thursday": [
+          0,
+          2,
+          85,
+          185
+        ],
+        "Thursday/Infiltration": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "historical7-LR": {
+        "Thursday": [
+          1,
+          1800,
+          170,
+          48
+        ],
+        "Thursday/Infiltration": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Brute Force": [
+          0,
+          1210,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd Sql Injection": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "Thursday/Web Attack \u00ef\u00bf\u00bd XSS": [
+          0,
+          589,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "IDS2018": {
+    "cohort": {
+      "x": [
+        "ac5c44c529265457dcfbcaa118fcd7613e6d61e7accf86fa78abcf190455e25c",
+        "9d56769bb55afe5277274364aa26f593539c94fc51db84b2a4483287c24b42f9",
+        "7aa3dcdad867e2206f8279d2abb282ef63ffc731a8b15a824d92b2bb1257d594"
+      ],
+      "y": [
+        "a55ecd8c6e48b871e6722331716f133a58f1ba2f5713924efbc60526056b766e",
+        "838323f1ab21680215d399dd6535869c27c2df81ca07d384144bd00fa3b7c198",
+        "04cd9d604e39abcd34590b74031df69ab9b755f798f4c4eb4955249030bf3bf7"
+      ],
+      "config": "d72a362de96b885b8a34bbb3f17667797217c058071d1cfe7029ff41d2055d7f",
+      "script": "b14479411b0c07bd2bd320208550ec6ace4fbf06f2b2d5e84571a08f7dff5d06",
+      "sklearn": "1.8.0"
+    },
+    "arms": {
+      "RF2": {
+        "curve": {
+          "cal": {
+            "p": 352,
+            "n": 705998,
+            "tp": 3,
+            "fp": 700,
+            "ap": 0.0028311734091956858
+          },
+          "train": {
+            "p": 49452,
+            "n": 200548,
+            "tp": 49408,
+            "fp": 107,
+            "ap": 0.9999828061760548
+          },
+          "2018-02-23": {
+            "p": 521,
+            "n": 696624,
+            "tp": 6,
+            "fp": 697,
+            "ap": 0.002518637990337294
+          },
+          "2018-02-23/Brute Force -Web": {
+            "p": 329,
+            "n": 0,
+            "tp": 3,
+            "fp": 0
+          },
+          "2018-02-23/Brute Force -XSS": {
+            "p": 144,
+            "n": 0,
+            "tp": 3,
+            "fp": 0
+          },
+          "2018-02-23/SQL Injection": {
+            "p": 48,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/twins": {
+            "p": 0,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/other": {
+            "p": 521,
+            "n": 696624,
+            "tp": 6,
+            "fp": 697
+          },
+          "2018-02-28": {
+            "p": 43515,
+            "n": 343415,
+            "tp": 130,
+            "fp": 632,
+            "ap": 0.12615813258248257
+          },
+          "2018-02-28/Infilteration": {
+            "p": 43515,
+            "n": 0,
+            "tp": 130,
+            "fp": 0
+          },
+          "2018-02-28/twins": {
+            "p": 32897,
+            "n": 50683,
+            "tp": 123,
+            "fp": 129
+          },
+          "2018-02-28/other": {
+            "p": 10618,
+            "n": 292732,
+            "tp": 7,
+            "fp": 503
+          }
+        },
+        "predict_s": 1.2141642079222947,
+        "bytes": 2991563,
+        "scores": [
+          "364c56f3a7620cda1607388b597904395faf3bd25ad164ccd1d6a277e8f48711",
+          "059ec0bde1e78d0551d4a288c8cc895c3d487c2b178868c581367555bf0755ce",
+          "e57d1328cf9f880aa48a40e692efac16bb556779248def0f05d36cff6f6dab85"
+        ],
+        "threshold": 0.565649655286273,
+        "model": "f7b2e86b79664d12c37f13a3fe3a1833d0c98d3056a32ef55cb1d5172489266c",
+        "fit_s": 14.39146258297842,
+        "warnings": [],
+        "rank_bound": {
+          "2018-02-23": {
+            "p": 521,
+            "n": 696624,
+            "tp": 6,
+            "fp": 696
+          },
+          "2018-02-23/Brute Force -Web": {
+            "p": 329,
+            "n": 0,
+            "tp": 3,
+            "fp": 0
+          },
+          "2018-02-23/Brute Force -XSS": {
+            "p": 144,
+            "n": 0,
+            "tp": 3,
+            "fp": 0
+          },
+          "2018-02-23/SQL Injection": {
+            "p": 48,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/twins": {
+            "p": 0,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/other": {
+            "p": 521,
+            "n": 696624,
+            "tp": 6,
+            "fp": 696
+          },
+          "2018-02-28": {
+            "p": 43515,
+            "n": 343415,
+            "tp": 61,
+            "fp": 343
+          },
+          "2018-02-28/Infilteration": {
+            "p": 43515,
+            "n": 0,
+            "tp": 61,
+            "fp": 0
+          },
+          "2018-02-28/twins": {
+            "p": 32897,
+            "n": 50683,
+            "tp": 54,
+            "fp": 56
+          },
+          "2018-02-28/other": {
+            "p": 10618,
+            "n": 292732,
+            "tp": 7,
+            "fp": 287
+          }
+        }
+      },
+      "RF32": {
+        "curve": {
+          "cal": {
+            "p": 352,
+            "n": 705998,
+            "tp": 2,
+            "fp": 703,
+            "ap": 0.002429672484076362
+          },
+          "train": {
+            "p": 49452,
+            "n": 200548,
+            "tp": 48159,
+            "fp": 121,
+            "ap": 0.9995706686400999
+          },
+          "2018-02-23": {
+            "p": 521,
+            "n": 696624,
+            "tp": 1,
+            "fp": 625,
+            "ap": 0.0030162248852413694
+          },
+          "2018-02-23/Brute Force -Web": {
+            "p": 329,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "2018-02-23/Brute Force -XSS": {
+            "p": 144,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/SQL Injection": {
+            "p": 48,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/twins": {
+            "p": 0,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/other": {
+            "p": 521,
+            "n": 696624,
+            "tp": 1,
+            "fp": 625
+          },
+          "2018-02-28": {
+            "p": 43515,
+            "n": 343415,
+            "tp": 80,
+            "fp": 358,
+            "ap": 0.12551393662930535
+          },
+          "2018-02-28/Infilteration": {
+            "p": 43515,
+            "n": 0,
+            "tp": 80,
+            "fp": 0
+          },
+          "2018-02-28/twins": {
+            "p": 32897,
+            "n": 50683,
+            "tp": 79,
+            "fp": 81
+          },
+          "2018-02-28/other": {
+            "p": 10618,
+            "n": 292732,
+            "tp": 1,
+            "fp": 277
+          }
+        },
+        "predict_s": 1.1960485829040408,
+        "bytes": 1571883,
+        "scores": [
+          "27f03c62fd5e7486249a64809be8ab0bfbde5726764e7aee513cd1be87e3fbc9",
+          "08541711b78d3f4ea09cc1a3805ba2a72d2b98fd120b8ac729e3c927c07b40c1",
+          "1d56f82ca8b129cf17a43ed579ff80e660b81237e6474dc9e8341359e9ccefb4"
+        ],
+        "threshold": 0.8262582749807712,
+        "model": "bc3312a150405ad4207a30ef161f5b6d782cb50656326d6594b97c42c527cc5f",
+        "fit_s": 14.923514790949412,
+        "warnings": [],
+        "rank_bound": {
+          "2018-02-23": {
+            "p": 521,
+            "n": 696624,
+            "tp": 1,
+            "fp": 696
+          },
+          "2018-02-23/Brute Force -Web": {
+            "p": 329,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "2018-02-23/Brute Force -XSS": {
+            "p": 144,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/SQL Injection": {
+            "p": 48,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/twins": {
+            "p": 0,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/other": {
+            "p": 521,
+            "n": 696624,
+            "tp": 1,
+            "fp": 696
+          },
+          "2018-02-28": {
+            "p": 43515,
+            "n": 343415,
+            "tp": 77,
+            "fp": 341
+          },
+          "2018-02-28/Infilteration": {
+            "p": 43515,
+            "n": 0,
+            "tp": 77,
+            "fp": 0
+          },
+          "2018-02-28/twins": {
+            "p": 32897,
+            "n": 50683,
+            "tp": 76,
+            "fp": 77
+          },
+          "2018-02-28/other": {
+            "p": 10618,
+            "n": 292732,
+            "tp": 1,
+            "fp": 264
+          }
+        }
+      },
+      "HGB20": {
+        "curve": {
+          "cal": {
+            "p": 352,
+            "n": 705998,
+            "tp": 26,
+            "fp": 685,
+            "ap": 0.007160109765106195
+          },
+          "train": {
+            "p": 49452,
+            "n": 200548,
+            "tp": 49452,
+            "fp": 139,
+            "ap": 0.9999900017326065
+          },
+          "2018-02-23": {
+            "p": 521,
+            "n": 696624,
+            "tp": 10,
+            "fp": 817,
+            "ap": 0.004563371491458823
+          },
+          "2018-02-23/Brute Force -Web": {
+            "p": 329,
+            "n": 0,
+            "tp": 9,
+            "fp": 0
+          },
+          "2018-02-23/Brute Force -XSS": {
+            "p": 144,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/SQL Injection": {
+            "p": 48,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "2018-02-23/twins": {
+            "p": 0,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/other": {
+            "p": 521,
+            "n": 696624,
+            "tp": 10,
+            "fp": 817
+          },
+          "2018-02-28": {
+            "p": 43515,
+            "n": 343415,
+            "tp": 170,
+            "fp": 817,
+            "ap": 0.12716509937427645
+          },
+          "2018-02-28/Infilteration": {
+            "p": 43515,
+            "n": 0,
+            "tp": 170,
+            "fp": 0
+          },
+          "2018-02-28/twins": {
+            "p": 32897,
+            "n": 50683,
+            "tp": 159,
+            "fp": 164
+          },
+          "2018-02-28/other": {
+            "p": 10618,
+            "n": 292732,
+            "tp": 11,
+            "fp": 653
+          }
+        },
+        "predict_s": 4.957855791086331,
+        "bytes": 479778,
+        "scores": [
+          "d72365f7093cbed8f1fc72dd70c6dc7c7660579e3c500d30b5feeba6f8577451",
+          "065970e4d431d9e5c4a06969d824a8cac5785ae7d4062089ff3c563df9c3141e",
+          "ac5a16638079c4a398adc3d5528b18be9387e03a5793c816bf74e041f617cc62"
+        ],
+        "threshold": 0.009827448028353378,
+        "model": "376f49603828bd79c1ac3367a89bbc6572564ccf6a4dc0bfc0ef0d0ea5aa5522",
+        "fit_s": 9.405479917069897,
+        "warnings": [],
+        "rank_bound": {
+          "2018-02-23": {
+            "p": 521,
+            "n": 696624,
+            "tp": 10,
+            "fp": 684
+          },
+          "2018-02-23/Brute Force -Web": {
+            "p": 329,
+            "n": 0,
+            "tp": 9,
+            "fp": 0
+          },
+          "2018-02-23/Brute Force -XSS": {
+            "p": 144,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/SQL Injection": {
+            "p": 48,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "2018-02-23/twins": {
+            "p": 0,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/other": {
+            "p": 521,
+            "n": 696624,
+            "tp": 10,
+            "fp": 684
+          },
+          "2018-02-28": {
+            "p": 43515,
+            "n": 343415,
+            "tp": 48,
+            "fp": 334
+          },
+          "2018-02-28/Infilteration": {
+            "p": 43515,
+            "n": 0,
+            "tp": 48,
+            "fp": 0
+          },
+          "2018-02-28/twins": {
+            "p": 32897,
+            "n": 50683,
+            "tp": 43,
+            "fp": 43
+          },
+          "2018-02-28/other": {
+            "p": 10618,
+            "n": 292732,
+            "tp": 5,
+            "fp": 291
+          }
+        }
+      },
+      "HGB100": {
+        "curve": {
+          "cal": {
+            "p": 352,
+            "n": 705998,
+            "tp": 30,
+            "fp": 704,
+            "ap": 0.008651714322329945
+          },
+          "train": {
+            "p": 49452,
+            "n": 200548,
+            "tp": 49452,
+            "fp": 142,
+            "ap": 0.9999775905629541
+          },
+          "2018-02-23": {
+            "p": 521,
+            "n": 696624,
+            "tp": 12,
+            "fp": 799,
+            "ap": 0.012294106780884747
+          },
+          "2018-02-23/Brute Force -Web": {
+            "p": 329,
+            "n": 0,
+            "tp": 11,
+            "fp": 0
+          },
+          "2018-02-23/Brute Force -XSS": {
+            "p": 144,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/SQL Injection": {
+            "p": 48,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "2018-02-23/twins": {
+            "p": 0,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/other": {
+            "p": 521,
+            "n": 696624,
+            "tp": 12,
+            "fp": 799
+          },
+          "2018-02-28": {
+            "p": 43515,
+            "n": 343415,
+            "tp": 134,
+            "fp": 764,
+            "ap": 0.1249546630056683
+          },
+          "2018-02-28/Infilteration": {
+            "p": 43515,
+            "n": 0,
+            "tp": 134,
+            "fp": 0
+          },
+          "2018-02-28/twins": {
+            "p": 32897,
+            "n": 50683,
+            "tp": 126,
+            "fp": 129
+          },
+          "2018-02-28/other": {
+            "p": 10618,
+            "n": 292732,
+            "tp": 8,
+            "fp": 635
+          }
+        },
+        "predict_s": 4.6127473750384524,
+        "bytes": 479778,
+        "scores": [
+          "03bfe6eda52a652e95623c78e08ee6ed6f4eb69c12f74b94f8c82bbbd28a9937",
+          "f61fe2290489902d1a93693b833d43211f4aa2bb14b9b6bc75b7e3bda2f0f92e",
+          "f3fbbb58d6a4ef3f0d6ad4d1472d1f6931e4da1e37ef0d17c97f27ef4b225c96"
+        ],
+        "threshold": 0.007750804629067076,
+        "model": "a5492903cc0e3fb2fd640920f612e6f1c853b7a1e63d67a7ef3550aacb8342e4",
+        "fit_s": 9.593928207992576,
+        "warnings": [],
+        "rank_bound": {
+          "2018-02-23": {
+            "p": 521,
+            "n": 696624,
+            "tp": 12,
+            "fp": 694
+          },
+          "2018-02-23/Brute Force -Web": {
+            "p": 329,
+            "n": 0,
+            "tp": 11,
+            "fp": 0
+          },
+          "2018-02-23/Brute Force -XSS": {
+            "p": 144,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/SQL Injection": {
+            "p": 48,
+            "n": 0,
+            "tp": 1,
+            "fp": 0
+          },
+          "2018-02-23/twins": {
+            "p": 0,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/other": {
+            "p": 521,
+            "n": 696624,
+            "tp": 12,
+            "fp": 694
+          },
+          "2018-02-28": {
+            "p": 43515,
+            "n": 343415,
+            "tp": 48,
+            "fp": 342
+          },
+          "2018-02-28/Infilteration": {
+            "p": 43515,
+            "n": 0,
+            "tp": 48,
+            "fp": 0
+          },
+          "2018-02-28/twins": {
+            "p": 32897,
+            "n": 50683,
+            "tp": 41,
+            "fp": 41
+          },
+          "2018-02-28/other": {
+            "p": 10618,
+            "n": 292732,
+            "tp": 7,
+            "fp": 301
+          }
+        }
+      },
+      "LR": {
+        "curve": {
+          "cal": {
+            "p": 352,
+            "n": 705998,
+            "tp": 11,
+            "fp": 705,
+            "ap": 0.009601758257600256
+          },
+          "train": {
+            "p": 49452,
+            "n": 200548,
+            "tp": 25828,
+            "fp": 148,
+            "ap": 0.984780197707992
+          },
+          "2018-02-23": {
+            "p": 521,
+            "n": 696624,
+            "tp": 16,
+            "fp": 510,
+            "ap": 0.011581341598759232
+          },
+          "2018-02-23/Brute Force -Web": {
+            "p": 329,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/Brute Force -XSS": {
+            "p": 144,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/SQL Injection": {
+            "p": 48,
+            "n": 0,
+            "tp": 16,
+            "fp": 0
+          },
+          "2018-02-23/twins": {
+            "p": 0,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/other": {
+            "p": 521,
+            "n": 696624,
+            "tp": 16,
+            "fp": 510
+          },
+          "2018-02-28": {
+            "p": 43515,
+            "n": 343415,
+            "tp": 284,
+            "fp": 1097,
+            "ap": 0.12233116638038316
+          },
+          "2018-02-28/Infilteration": {
+            "p": 43515,
+            "n": 0,
+            "tp": 284,
+            "fp": 0
+          },
+          "2018-02-28/twins": {
+            "p": 32897,
+            "n": 50683,
+            "tp": 259,
+            "fp": 260
+          },
+          "2018-02-28/other": {
+            "p": 10618,
+            "n": 292732,
+            "tp": 25,
+            "fp": 837
+          }
+        },
+        "predict_s": 0.03111874999012798,
+        "bytes": 3626,
+        "scores": [
+          "34131a0cd0b63b06a685c905314a2abe539012d760525df95af5cef7bf9e7697",
+          "27927ed0aa96ed7f30cf4f89354089d2f59a8bc7836169fd33f528d4abd992e7",
+          "117074d54ec3b2a81d50b920713e4888d6c12b7dd42a88fc8b780e2e99ddc12b"
+        ],
+        "threshold": 0.9046304633457289,
+        "model": "6f6843df1020db82093a744688cbc3a67f449a70c14b7ef8f28204dac4954760",
+        "fit_s": 9.40366783295758,
+        "warnings": [
+          "lbfgs failed to converge after 500 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=500).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+        ],
+        "rank_bound": {
+          "2018-02-23": {
+            "p": 521,
+            "n": 696624,
+            "tp": 16,
+            "fp": 696
+          },
+          "2018-02-23/Brute Force -Web": {
+            "p": 329,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/Brute Force -XSS": {
+            "p": 144,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/SQL Injection": {
+            "p": 48,
+            "n": 0,
+            "tp": 16,
+            "fp": 0
+          },
+          "2018-02-23/twins": {
+            "p": 0,
+            "n": 0,
+            "tp": 0,
+            "fp": 0
+          },
+          "2018-02-23/other": {
+            "p": 521,
+            "n": 696624,
+            "tp": 16,
+            "fp": 696
+          },
+          "2018-02-28": {
+            "p": 43515,
+            "n": 343415,
+            "tp": 108,
+            "fp": 343
+          },
+          "2018-02-28/Infilteration": {
+            "p": 43515,
+            "n": 0,
+            "tp": 108,
+            "fp": 0
+          },
+          "2018-02-28/twins": {
+            "p": 32897,
+            "n": 50683,
+            "tp": 108,
+            "fp": 108
+          },
+          "2018-02-28/other": {
+            "p": 10618,
+            "n": 292732,
+            "tp": 0,
+            "fp": 235
+          }
+        }
+      }
+    },
+    "pairs": {
+      "RF2-RF2": {
+        "2018-02-23": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/Brute Force -Web": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/Brute Force -XSS": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/SQL Injection": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/twins": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/other": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-28": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-28/Infilteration": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-28/twins": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-28/other": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "RF2-RF32": {
+        "2018-02-23": [
+          0,
+          5,
+          391,
+          463
+        ],
+        "2018-02-23/Brute Force -Web": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "2018-02-23/Brute Force -XSS": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "2018-02-23/SQL Injection": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/twins": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/other": [
+          0,
+          5,
+          391,
+          463
+        ],
+        "2018-02-28": [
+          43,
+          93,
+          186,
+          460
+        ],
+        "2018-02-28/Infilteration": [
+          43,
+          93,
+          0,
+          0
+        ],
+        "2018-02-28/twins": [
+          43,
+          87,
+          43,
+          91
+        ],
+        "2018-02-28/other": [
+          0,
+          6,
+          143,
+          369
+        ]
+      },
+      "RF2-HGB20": {
+        "2018-02-23": [
+          8,
+          4,
+          523,
+          403
+        ],
+        "2018-02-23/Brute Force -Web": [
+          7,
+          1,
+          0,
+          0
+        ],
+        "2018-02-23/Brute Force -XSS": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "2018-02-23/SQL Injection": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/twins": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/other": [
+          8,
+          4,
+          523,
+          403
+        ],
+        "2018-02-28": [
+          118,
+          78,
+          542,
+          357
+        ],
+        "2018-02-28/Infilteration": [
+          118,
+          78,
+          0,
+          0
+        ],
+        "2018-02-28/twins": [
+          114,
+          78,
+          117,
+          82
+        ],
+        "2018-02-28/other": [
+          4,
+          0,
+          425,
+          275
+        ]
+      },
+      "RF2-HGB100": {
+        "2018-02-23": [
+          10,
+          4,
+          566,
+          464
+        ],
+        "2018-02-23/Brute Force -Web": [
+          9,
+          1,
+          0,
+          0
+        ],
+        "2018-02-23/Brute Force -XSS": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "2018-02-23/SQL Injection": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/twins": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/other": [
+          10,
+          4,
+          566,
+          464
+        ],
+        "2018-02-28": [
+          85,
+          81,
+          499,
+          367
+        ],
+        "2018-02-28/Infilteration": [
+          85,
+          81,
+          0,
+          0
+        ],
+        "2018-02-28/twins": [
+          84,
+          81,
+          85,
+          85
+        ],
+        "2018-02-28/other": [
+          1,
+          0,
+          414,
+          282
+        ]
+      },
+      "RF2-LR": {
+        "2018-02-23": [
+          16,
+          6,
+          467,
+          654
+        ],
+        "2018-02-23/Brute Force -Web": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "2018-02-23/Brute Force -XSS": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "2018-02-23/SQL Injection": [
+          16,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/twins": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/other": [
+          16,
+          6,
+          467,
+          654
+        ],
+        "2018-02-28": [
+          279,
+          125,
+          1036,
+          571
+        ],
+        "2018-02-28/Infilteration": [
+          279,
+          125,
+          0,
+          0
+        ],
+        "2018-02-28/twins": [
+          254,
+          118,
+          255,
+          124
+        ],
+        "2018-02-28/other": [
+          25,
+          7,
+          781,
+          447
+        ]
+      },
+      "HGB20-RF2": {
+        "2018-02-23": [
+          4,
+          8,
+          403,
+          523
+        ],
+        "2018-02-23/Brute Force -Web": [
+          1,
+          7,
+          0,
+          0
+        ],
+        "2018-02-23/Brute Force -XSS": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/SQL Injection": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "2018-02-23/twins": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/other": [
+          4,
+          8,
+          403,
+          523
+        ],
+        "2018-02-28": [
+          78,
+          118,
+          357,
+          542
+        ],
+        "2018-02-28/Infilteration": [
+          78,
+          118,
+          0,
+          0
+        ],
+        "2018-02-28/twins": [
+          78,
+          114,
+          82,
+          117
+        ],
+        "2018-02-28/other": [
+          0,
+          4,
+          275,
+          425
+        ]
+      },
+      "HGB20-RF32": {
+        "2018-02-23": [
+          0,
+          9,
+          457,
+          649
+        ],
+        "2018-02-23/Brute Force -Web": [
+          0,
+          8,
+          0,
+          0
+        ],
+        "2018-02-23/Brute Force -XSS": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/SQL Injection": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "2018-02-23/twins": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/other": [
+          0,
+          9,
+          457,
+          649
+        ],
+        "2018-02-28": [
+          61,
+          151,
+          256,
+          715
+        ],
+        "2018-02-28/Infilteration": [
+          61,
+          151,
+          0,
+          0
+        ],
+        "2018-02-28/twins": [
+          61,
+          141,
+          62,
+          145
+        ],
+        "2018-02-28/other": [
+          0,
+          10,
+          194,
+          570
+        ]
+      },
+      "HGB20-HGB20": {
+        "2018-02-23": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/Brute Force -Web": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/Brute Force -XSS": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/SQL Injection": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/twins": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/other": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-28": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-28/Infilteration": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-28/twins": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-28/other": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "HGB20-HGB100": {
+        "2018-02-23": [
+          2,
+          0,
+          152,
+          170
+        ],
+        "2018-02-23/Brute Force -Web": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/Brute Force -XSS": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/SQL Injection": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/twins": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/other": [
+          2,
+          0,
+          152,
+          170
+        ],
+        "2018-02-28": [
+          23,
+          59,
+          176,
+          229
+        ],
+        "2018-02-28/Infilteration": [
+          23,
+          59,
+          0,
+          0
+        ],
+        "2018-02-28/twins": [
+          22,
+          55,
+          22,
+          57
+        ],
+        "2018-02-28/other": [
+          1,
+          4,
+          154,
+          172
+        ]
+      },
+      "HGB20-LR": {
+        "2018-02-23": [
+          16,
+          10,
+          503,
+          810
+        ],
+        "2018-02-23/Brute Force -Web": [
+          0,
+          9,
+          0,
+          0
+        ],
+        "2018-02-23/Brute Force -XSS": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/SQL Injection": [
+          16,
+          1,
+          0,
+          0
+        ],
+        "2018-02-23/twins": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "2018-02-23/other": [
+          16,
+          10,
+          503,
+          810
+        ],
+        "2018-02-28": [
+          277,
+          163,
+          1011,
+          731
+        ],
+        "2018-02-28/Infilteration": [
+          277,
+          163,
+          0,
+          0
+        ],
+        "2018-02-28/twins": [
+          254,
+          154,
+          255,
+          159
+        ],
+        "2018-02-28/other": [
+          23,
+          9,
+          756,
+          572
+        ]
+      }
+    }
+  }
+}

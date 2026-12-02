@@ -1,0 +1,12 @@
+{
+  "seed":42,
+  "RF":{"n_estimators":64,"max_depth":18,"n_jobs":1},
+  "HGB":{"max_iter":100,"max_leaf_nodes":31,"early_stopping":false},
+  "LR":{"C":1,"solver":"lbfgs","max_iter":500,"tol":0.00001},
+  "arms":{"RF2":2,"RF32":32,"HGB20":20,"HGB100":100,"LR":null},
+  "budget":"15 sequential fits and 15 thresholds including failures, one per cell, no retries/search. LR standardizes float64 on fit only. No weighting.",
+  "population":"Same development roles as 09 A (76 fields), 10 and 11 fold 1 Q1. Positive = attack flow or attributed CERT window endpoint. No test. Reject cross-role exact input collisions.",
+  "objective":"Larger leaves reduce overfit: smaller train minus calibration AP gap with higher calibration AP and meaningful assessment gain over smaller leaves of same family. Compare all to RF2 and HGB20 also. No promotion.",
+  "threshold":"score >= next float above (floor(n_background/1000)+1)th largest calibration background probability. Freeze before assessment.",
+  "gain":"FP <= floor(background/1000) per assessment day or CERT fold; CERT scenario 3 +8 TP and total recall >=50%; CIC Infiltration +4 TP without total TP loss; IDS both days strict TP gain and equal-day mean recall +1 pp. Working goal recall >=50% per slice. No pooled AP."
+}
