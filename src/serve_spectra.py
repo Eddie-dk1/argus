@@ -1,4 +1,5 @@
 """Loopback-only Spectra Lab viewer. Only CLI-registered runs are addressable."""
+from inspect import signature
 from pathlib import Path
 import secrets
 from typing import Literal
@@ -16,7 +17,11 @@ def create_app(root: Path, runs: list[Path], port: int):
     assets = PROJECT/'frontend/spectra/dist'
     if not (assets/'index.html').is_file():
         raise ValueError('Build frontend/spectra first (npm ci && npm run build)')
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    options = {}
+    if 'telemetry' in signature(FastAPI).parameters:
+        # Keep the local viewer out of FastAPI's native telemetry and exporter setup.
+        options['telemetry'] = dict(logs=False, metrics=False, tracing=False, auto_configure=False)
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, **options)
     token = secrets.token_urlsafe(32)
     host = f'127.0.0.1:{port}'
 

@@ -1,0 +1,31 @@
+{
+  "id": "ids2018-rf-a-lr-gate-v1",
+  "registered_date": "2026-12-04",
+  "hypothesis": "Saved LR step 16 scores can add detections missed by the fixed RF A alarm while holding the joint false-positive budget.",
+  "candidate": "Fixed RF A (step 9/Q4) OR inclusive LR step 16 alarm",
+  "attempts": 1,
+  "new_fits": 0,
+  "new_inference_calls": 0,
+  "fit_days_read_for_selection": [],
+  "published_fit_days": ["2018-02-15", "2018-02-16", "2018-02-20", "2018-02-21"],
+  "selection_day": "2018-02-22",
+  "assessment_days_if_gate_passes": ["2018-02-23", "2018-02-28"],
+  "false_positive_budget": "floor(background / 1000), on the union of alarms",
+  "selection": "Over distinct inclusive LR score groups on February 22 maximize additional TP beyond RF A, then minimize total FP, then take the highest numerical threshold. Equal scores cannot be split. Disable LR if RF A exceeds budget or no feasible threshold adds a TP.",
+  "assessment": "Verify independently and persist the numerical LR threshold before opening assessment scores. Apply the fixed union exactly once and only after a pass. Report TP/FP/FN, individual RF A TP preservation, both daily limits and equal-day mean recall change. Practical screen: at least +1 percentage point and both budgets respected.",
+  "exposure": "The pair was proposed after February results were already studied. Any assessment is descriptive on reused development days. March test is excluded entirely.",
+  "bindings": {
+    "step9_summary": "11221c4686a43e1d2f75fff98395d54f2c35f6fe3ebbe128a00013b84ac52e94",
+    "q4_summary": "c1f523efbf6ed23e9339c11d57e6892f56856be8b5b2cb417c8b4ca3b66219e8",
+    "step16_results": "4cddf804f793a525a37ce911ec07b7057a144c8bb83347e475299f177d66c213",
+    "step9_cohort": "72ede47be9b2796666d1bcb98a61cd7f76d3aa1f44095dd141c4a1bf36b0a64c",
+    "calibration_indices": "2aecc80626f24137297e8242d65f27bf2fa67ef8f6d2ee7ddafc1f56bf78373f",
+    "calibration_inputs": "9d56769bb55afe5277274364aa26f593539c94fc51db84b2a4483287c24b42f9",
+    "calibration_labels": "838323f1ab21680215d399dd6535869c27c2df81ca07d384144bd00fa3b7c198",
+    "rf_model": "8c8759e1df8c71a227cb13b77e5fe585f17b47063f7edb123f429dcdaca3486b",
+    "rf_threshold": 0.6125539750275961,
+    "rf_calibration_scores": "059ec0bde1e78d0551d4a288c8cc895c3d487c2b178868c581367555bf0755ce",
+    "lr_model": "6f6843df1020db82093a744688cbc3a67f449a70c14b7ef8f28204dac4954760",
+    "lr_calibration_scores": "27927ed0aa96ed7f30cf4f89354089d2f59a8bc7836169fd33f528d4abd992e7"
+  }
+}
