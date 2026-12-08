@@ -55,47 +55,88 @@ async function get(path: string, signal: AbortSignal) {
   return response.json();
 }
 
-type Kind = "fp" | "fn";
-type ErrorPage = {
+// Each caller is keyed by its selection, so a response belongs to one run or page.
+function useRetryableRequest<T>(path: string) {
+  const [attempt, setAttempt] = useState(0);
+  const [result, setResult] = useState<{ data: T } | { error: string } | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    get(path, controller.signal)
+      .then((data: T) => {
+        if (!controller.signal.aborted) setResult({ data });
+      })
+      .catch((error: Error) => {
+        if (!controller.signal.aborted) setResult({ error: error.message });
+      });
+    return () => controller.abort();
+  }, [path, attempt]);
+
+  function retry() {
+    if (!result || !("error" in result)) return;
+    setResult(null);
+    setAttempt(attempt + 1);
+  }
+  return { result, retry, retrying: attempt > 0 && result === null };
+}
+
+function RequestStatus({ error, loading, retry, retrying }: {
+  error?: string; loading: string; retry: () => void; retrying: boolean;
+}) {
+  return <>
+    {error !== undefined ? <p role="alert">{error}</p> : <p role="status">{loading}</p>}
+    {(error !== undefined || retrying) &&
+      <button type="button" disabled={retrying} onClick={retry}>Повторить</button>}
+  </>;
+}
+
+type Kind = "fp" | "fn" | "tp";
+type DecisionRow = { score: number; truth: number; decision: number } &
+  ({ itemId: string } | { rowNumber: number });
+type DecisionPage = {
   source: string;
   total: number;
-  items: { itemId: string; score: number; truth: number; decision: number }[];
+  items: DecisionRow[];
 };
-const errorNames = { fp: "Ложные тревоги", fn: "Пропущенные положительные окна" };
+const decisionNames = {
+  fp: "Ложные тревоги",
+  fn: "Пропущенные положительные окна",
+  tp: "Подтверждённые обнаружения",
+};
 const pageSize = 25;
 
-function Errors({ id, profile, kind }: { id: number; profile: string; kind: Kind }) {
+function Decisions({ id, profile, kind }: { id: number; profile: string; kind: Kind }) {
   const [offset, setOffset] = useState(0);
-  const [page, setPage] = useState<ErrorPage | null>(null);
-  const [failure, setFailure] = useState("");
-  useEffect(() => {
-    const c = new AbortController();
-    const query = new URLSearchParams({ profile, kind, offset: String(offset), limit: String(pageSize) });
-    get("runs/" + id + "/errors?" + query, c.signal)
-      .then((data) => { if (!c.signal.aborted) setPage(data); })
-      .catch((e) => { if (!c.signal.aborted) setFailure(e.message); });
-    return () => c.abort();
-  }, [id, profile, kind, offset]);
-  function go(next: number) {
-    setPage(null);
-    setFailure("");
-    setOffset(next);
-  }
+  return <DecisionResults key={offset} id={id} profile={profile} kind={kind}
+    offset={offset} onPage={setOffset} />;
+}
+
+function DecisionResults({ id, profile, kind, offset, onPage }: {
+  id: number; profile: string; kind: Kind; offset: number; onPage: (offset: number) => void;
+}) {
+  const query = new URLSearchParams({ profile, kind, offset: String(offset), limit: String(pageSize) });
+  const { result, retry, retrying } = useRetryableRequest<DecisionPage>("runs/" + id + "/errors?" + query);
+  const page = result && "data" in result ? result.data : null;
+  const error = result && "error" in result ? result.error : undefined;
+
   return <section className="errors">
-    <h2>{errorNames[kind]}</h2>
-    {failure ? <p role="alert">{failure}</p> : !page ? <p role="status">Загрузка окон…</p> : <>
-      {page.total === 0 ? <p>В этом профиле таких ошибок нет.</p> : <>
+    <h2>{decisionNames[kind]}</h2>
+    {kind === "tp" && <p>История запуска. Подтверждение основано на сохранённой разметке.</p>}
+    {!page ? <RequestStatus error={error} loading="Загрузка окон…" retry={retry} retrying={retrying} /> : <>
+      {page.total === 0 ? <p>{kind === "tp" ? "В этом профиле подтверждённых обнаружений нет." : "В этом профиле таких ошибок нет."}</p> : <>
         <p>Окна {offset + 1}–{offset + page.items.length} из {num(page.total)}</p>
         <table>
-          <thead><tr><th>Идентификатор окна</th><th>Score</th><th>Метка</th><th>Решение</th></tr></thead>
-          <tbody>{page.items.map(row => <tr key={row.itemId}>
-            <td><code>{row.itemId}</code></td><td>{String(row.score)}</td>
-            <td>{row.truth}</td><td>{row.decision}</td>
-          </tr>)}</tbody>
+          <thead><tr><th>{kind === "tp" ? "Строка запуска" : "Идентификатор окна"}</th><th>Score</th><th>Метка</th><th>Решение</th></tr></thead>
+          <tbody>{page.items.map(row => {
+            const reference = "rowNumber" in row ? row.rowNumber : row.itemId;
+            return <tr key={reference}>
+              <td><code>{reference}</code></td><td>{String(row.score)}</td>
+              <td>{row.truth}</td><td>{row.decision}</td>
+            </tr>;
+          })}</tbody>
         </table>
         {page.total > pageSize && <div className="paging">
-          <button disabled={offset === 0} onClick={() => go(offset-pageSize)}>Назад</button>
-          <button disabled={offset+pageSize >= page.total} onClick={() => go(offset+pageSize)}>Далее</button>
+          <button disabled={offset === 0} onClick={() => onPage(offset-pageSize)}>Назад</button>
+          <button disabled={offset+pageSize >= page.total} onClick={() => onPage(offset+pageSize)}>Далее</button>
         </div>}
       </>}
       <p className="source">Источник решений · <code>{page.source}</code></p>
@@ -106,7 +147,7 @@ function Errors({ id, profile, kind }: { id: number; profile: string; kind: Kind
 function Measurements({ p, run, id, profile }: { p: Profile; run: Run; id: number; profile: string }) {
   const [kind, setKind] = useState<Kind | null>(null);
   function cell(k: Kind) {
-    return <button className="error-count" aria-label={errorNames[k] + ", " + p[k]}
+    return <button className="error-count" aria-label={decisionNames[k] + ", " + p[k]}
       aria-pressed={kind === k} onClick={() => setKind(k)}>{num(p[k])}</button>;
   }
   return (
@@ -144,7 +185,7 @@ function Measurements({ p, run, id, profile }: { p: Profile; run: Run; id: numbe
             <tbody>
               <tr>
                 <th>Положительный</th>
-                <td>{num(p.tp)}</td>
+                <td>{cell("tp")}</td>
                 <td>{cell("fn")}</td>
               </tr>
               <tr>
@@ -174,21 +215,96 @@ function Measurements({ p, run, id, profile }: { p: Profile; run: Run; id: numbe
       <p className="source">
         Источник метрик · <code>{run.source}</code>
       </p>
-      {kind && <Errors key={kind} kind={kind} id={id} profile={profile} />}
+      {kind && <Decisions key={kind} kind={kind} id={id} profile={profile} />}
     </>
   );
 }
+function RunOverview({ id }: { id: number }) {
+  const [profile, setProfile] = useState("");
+  const { result, retry, retrying } = useRetryableRequest<Run>("runs/" + id);
+  if (!result || "error" in result) {
+    return <RequestStatus error={result?.error} loading="Загрузка метаданных…"
+      retry={retry} retrying={retrying} />;
+  }
+  const run = result.data;
+  return (
+    <>
+      <div className="identity">
+        <strong>{names[run.model] ?? run.model}</strong>
+        <span>{run.scenario}</span>
+        <span>
+          {run.role === "calibration"
+            ? "Калибровочная часть"
+            : "Валидационная часть"}
+        </span>
+      </div>
+      <h2>Профиль решения</h2>
+      <fieldset>
+        <legend className="sr">Профиль решения</legend>
+        {Object.entries(run.profiles).map(([key, p]) => (
+          <label
+            className={"profile " + (key === profile ? "chosen" : "")}
+            key={key}
+          >
+            <input
+              type="radio"
+              name="profile"
+              value={key}
+              checked={key === profile}
+              onChange={() => setProfile(key)}
+            />
+            <span className="mono">{key}</span>
+            <small>
+              {p.limit === null
+                ? "Цель по F1"
+                : "Лимит " + p.limit + " FP / 1000"}
+            </small>
+          </label>
+        ))}
+      </fieldset>
+      {profile ? (
+        <div aria-live="polite">
+          <p
+            className={
+              run.profiles[profile].eligible === false
+                ? "warning"
+                : "status"
+            }
+          >
+            Критерии пригодности · {status(run.profiles[profile])}
+          </p>
+          <Measurements key={id + "/" + profile} p={run.profiles[profile]} run={run} id={id} profile={profile} />
+        </div>
+      ) : (
+        <p className="hint">
+          Выберите профиль, чтобы увидеть сохранённый порог и метрики.
+        </p>
+      )}
+      <details>
+        <summary>Происхождение данных</summary>
+        <dl>
+          <dt>Запуск</dt>
+          <dd>{run.bundle}</dd>
+          <dt>Подготовка данных</dt>
+          <dd>{run.preparation}</dd>
+          <dt>SHA-256 манифеста</dt>
+          <dd>{run.manifest}</dd>
+        </dl>
+      </details>
+    </>
+  );
+}
+
 function App() {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [id, setId] = useState<number | null>(null);
-  const [run, setRun] = useState<Run | null>(null);
-  const [profile, setProfile] = useState("");
   const [error, setError] = useState("");
   const [empty, setEmpty] = useState(false);
   useEffect(() => {
     const c = new AbortController();
     get("runs", c.signal)
       .then((list: Entry[]) => {
+        if (c.signal.aborted) return;
         setEntries(list);
         setEmpty(!list.length);
         setId(list[0]?.id ?? null);
@@ -198,25 +314,6 @@ function App() {
       });
     return () => c.abort();
   }, []);
-  useEffect(() => {
-    if (id === null) return;
-    const c = new AbortController();
-    get("runs/" + id, c.signal)
-      .then((data: Run) => {
-        if (!c.signal.aborted) setRun(data);
-      })
-      .catch((e) => {
-        if (!c.signal.aborted) setError(e.message);
-      });
-    return () => c.abort();
-  }, [id]);
-  function switchRun(next: number) {
-    if (next === id) return;
-    setProfile("");
-    setRun(null);
-    setError("");
-    setId(next);
-  }
   return (
     <div className="shell">
       <aside>
@@ -241,7 +338,7 @@ function App() {
               Запуск
               <select
                 value={id ?? ""}
-                onChange={(e) => switchRun(Number(e.target.value))}
+                onChange={(e) => setId(Number(e.target.value))}
               >
                 {entries.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -251,79 +348,10 @@ function App() {
               </select>
             </label>
           )}
-          {error ? (
-            <p role="alert">{error}</p>
-          ) : !run ? (
-            <p role="status">
-              {empty
-                ? "Нет зарегистрированных запусков."
-                : "Загрузка метаданных…"}
-            </p>
+          {error ? <p role="alert">{error}</p> : id !== null ? (
+            <RunOverview key={id} id={id} />
           ) : (
-            <>
-              <div className="identity">
-                <strong>{names[run.model] ?? run.model}</strong>
-                <span>{run.scenario}</span>
-                <span>
-                  {run.role === "calibration"
-                    ? "Калибровочная часть"
-                    : "Валидационная часть"}
-                </span>
-              </div>
-              <h2>Профиль решения</h2>
-              <fieldset>
-                <legend className="sr">Профиль решения</legend>
-                {Object.entries(run.profiles).map(([key, p]) => (
-                  <label
-                    className={"profile " + (key === profile ? "chosen" : "")}
-                    key={key}
-                  >
-                    <input
-                      type="radio"
-                      name="profile"
-                      value={key}
-                      checked={key === profile}
-                      onChange={() => setProfile(key)}
-                    />
-                    <span className="mono">{key}</span>
-                    <small>
-                      {p.limit === null
-                        ? "Цель по F1"
-                        : "Лимит " + p.limit + " FP / 1000"}
-                    </small>
-                  </label>
-                ))}
-              </fieldset>
-              {profile ? (
-                <div aria-live="polite">
-                  <p
-                    className={
-                      run.profiles[profile].eligible === false
-                        ? "warning"
-                        : "status"
-                    }
-                  >
-                    Критерии пригодности · {status(run.profiles[profile])}
-                  </p>
-                  <Measurements key={id + "/" + profile} p={run.profiles[profile]} run={run} id={id!} profile={profile} />
-                </div>
-              ) : (
-                <p className="hint">
-                  Выберите профиль, чтобы увидеть сохранённый порог и метрики.
-                </p>
-              )}
-              <details>
-                <summary>Происхождение данных</summary>
-                <dl>
-                  <dt>Запуск</dt>
-                  <dd>{run.bundle}</dd>
-                  <dt>Подготовка данных</dt>
-                  <dd>{run.preparation}</dd>
-                  <dt>SHA-256 манифеста</dt>
-                  <dd>{run.manifest}</dd>
-                </dl>
-              </details>
-            </>
+            <p role="status">{empty ? "Нет зарегистрированных запусков." : "Загрузка метаданных…"}</p>
           )}
         </article>
       </main>

@@ -60,7 +60,7 @@ def create_app(root: Path, runs: list[Path], port: int):
             raise HTTPException(422, 'Не удалось проверить сохранённые метаданные запуска.')
 
     @app.get('/api/v1/runs/{index}/errors')
-    def get_errors(index: int, profile: str, kind: Literal['fp', 'fn'],
+    def get_errors(index: int, profile: str, kind: Literal['fp', 'fn', 'tp'],
                    offset: int = Query(0, ge=0), limit: int = Query(25, ge=1, le=100)):
         if not 0 <= index < len(entries):
             raise HTTPException(404, 'Запуск не найден.')

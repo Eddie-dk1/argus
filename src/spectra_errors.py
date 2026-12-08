@@ -8,10 +8,13 @@ import numpy as np
 from spectra_overview import overview, sealed_files
 
 
+DECISION_CELL = {'fp': 1, 'fn': 2, 'tp': 3}
+
+
 def error_page(root, entry, profile, kind, offset=0, limit=25):
     run = overview(root, entry)
-    if profile not in run['profiles'] or kind not in ('fp', 'fn'):
-        raise ValueError('Unknown profile or error type')
+    if profile not in run['profiles'] or kind not in DECISION_CELL:
+        raise ValueError('Unknown profile or decision type')
     if offset < 0 or not 1 <= limit <= 100:
         raise ValueError('Invalid page')
     _, folder, _ = entry
@@ -44,10 +47,17 @@ def error_page(root, entry, profile, kind, offset=0, limit=25):
     if (not np.isfinite(comparison_scores).all()
             or not np.array_equal(decisions, comparison_scores >= metrics['threshold'])):
         raise ValueError('Saved decisions differ from the profile threshold')
-    counts = np.bincount(labels.astype(int)*2 + decisions.astype(int), minlength=4)
+    cells = labels.astype(int)*2 + decisions.astype(int)
+    counts = np.bincount(cells, minlength=4)
     if counts.tolist() != [metrics[k] for k in ('tn', 'fp', 'fn', 'tp')]:
         raise ValueError('Prediction counts differ from sealed metrics')
-    indexes = np.flatnonzero((labels == int(kind == 'fn')) & (decisions == int(kind == 'fp')))
-    items = [dict(itemId=str(ids[i]), score=float(scores[i]), truth=int(labels[i]), decision=int(decisions[i]))
-             for i in indexes[offset:offset+limit]]
+    indexes = np.flatnonzero(cells == DECISION_CELL[kind])
+    items = []
+    for i in indexes[offset:offset+limit]:
+        row = dict(score=float(scores[i]), truth=int(labels[i]), decision=int(decisions[i]))
+        if kind == 'tp':
+            row['rowNumber'] = int(i) + 1
+        else:
+            row['itemId'] = str(ids[i])
+        items.append(row)
     return dict(source=source, total=len(indexes), items=items)
